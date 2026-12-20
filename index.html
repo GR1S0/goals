@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "f9d55e7f3eb7";</script>
+<script>window.KAIROS_VER = "b81a4de5893e";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -686,6 +686,7 @@ select.fi{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .mgrid.mwk .mc .dn{display:grid;place-items:center;width:24px;height:24px;margin:0 0 3px -2px;border-radius:50%;font-size:12.5px;padding:0;font-variant-numeric:tabular-nums;flex:none}   /* flex:none: nei giorni pieni la casella lo schiacciava in un ovale */
 .mgrid.mwk .mc.today .dn{align-self:flex-start;background:var(--acc);color:#17171B;border-radius:50%;padding:0}
 .mad{flex:none;height:18px;line-height:18px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px;padding:0 7px;background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--ink)}
+.mad .emo{margin-right:4px}   /* 19 dicembre 2026: l'emoji degli eventi di tutto il giorno nella vista Mese */
 .mgrid.mwk .mad.msp.cl{margin-left:-7px;border-top-left-radius:0;border-bottom-left-radius:0} .mgrid.mwk .mad.msp.cr{margin-right:-7px;border-top-right-radius:0;border-bottom-right-radius:0}   /* un evento di più giorni attraversa le caselle */
 .mln{flex:none;display:flex;align-items:center;gap:6px;height:18px;line-height:18px;font-size:11.5px;white-space:nowrap;min-width:0;padding:0 2px;border-radius:5px}
 .mln i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -1871,6 +1872,7 @@ body[data-azi=bordo] .az .rw:hover .aico,body[data-azi=fuori] .az .rw:hover .aic
 .dl{padding:0 16px 120px}
 .dgh{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)} .dgh span{color:var(--muted)}
 .dcard{background:var(--col);border-radius:16px;padding:4px}
+.dcard.dim{background:color-mix(in srgb,var(--col) 60%,var(--bg))}   /* Da pianificare (20 dicembre 2026), come «Senza scadenza» delle Azioni sul Mac (.az .card.dim) */
 .drow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px}
 .drow + .drow{box-shadow:0 -1px 0 var(--line)}
 .drow .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -2558,6 +2560,25 @@ html.wco body.nbar{--tb:48px}
 .ntb .ntsb,.ntb .ntk,.ntb .ntrs,.ntb .ibtn.rsbo{height:30px;width:30px} .ntb .ntsb svg,.ntb .ntk svg,.ntb .ntrs svg{width:18px;height:18px}
 .ntb .cvbtn{height:30px;font-size:12.5px} .ntb .cvbtn svg{width:15px;height:15px}
 .ntb .nav3.pillola .ibtn,body .ntb .nav3.pillola > .oggi:only-child{height:30px;font-size:12.5px}
+/* 19 dicembre 2026 (Francesco, versione B di mockup/cerca-mac.html): sul Mac Cerca è un campo nella barra, a sinistra della vista;
+   cliccandoci si allarga e i risultati scendono sotto, gli stessi del telefono */
+.ntsw{position:relative;flex:none}
+.ntsq{display:flex;align-items:center;gap:7px;width:200px;height:30px;padding:0 12px;border-radius:999px;background:var(--col);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);color:var(--faint);cursor:text;transition:width .18s cubic-bezier(.2,.7,.2,1)}
+.ntsq svg{flex:none;width:15px;height:15px}
+.ntsq input{flex:1;min-width:0;height:100%;border:0;padding:0;background:none;outline:none;color:var(--ink);font:inherit;font-size:12.5px}
+.ntsq input::placeholder{color:var(--faint)}
+.ntsq kbd{font:inherit;font-size:11px;color:var(--faint)}
+.ntsw:hover .ntsq{background:var(--hover)}
+.ntsw.on .ntsq{width:300px;background:var(--col);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cal) 60%,transparent)} .ntsw.on .ntsq kbd{display:none}
+.ntsr{position:absolute;left:0;top:calc(100% + 6px);width:max(100%,380px);max-height:min(480px,calc(100vh - 80px));overflow-y:auto;scrollbar-width:thin;padding:4px 10px;border-radius:12px;background:var(--float);z-index:200;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.1),0 12px 30px rgba(14,14,18,.55)}
+.ntsr .schd{grid-template-columns:52px minmax(0,1fr);gap:0 8px;padding:8px 0}
+.ntsr .schd:last-child{border-bottom:0}
+.ntsr .schdate{flex-direction:column;gap:1px;padding:3px 0;margin:0}
+.ntsr .schdate small{order:0;font-size:10.5px} .ntsr .schdate b{width:auto;height:auto;font-size:16px} .ntsr .schdate em{font-style:normal;font-size:10.5px;color:var(--faint)}
+.ntsr .sev{display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:6px 10px 7px 12px} .ntsr .sev.ad{padding:5px 10px 6px 12px}
+.ntsr .sev small{order:0} .ntsr .sev b{font-size:13px}
+.ntsr .csh0{margin:10px 2px;color:var(--faint);font-size:12.5px}
+body.light .ntsr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.1),0 12px 30px rgba(20,20,32,0.22)}   /* come i menu (body.light .pmenu) */
 /* sul chiaro l'oro di Finance sotto il mouse è più scuro: il giallo di Finance sul grigio chiaro del pulsante si perdeva (scelto il 2 di 4 ori intermedi) */
 body.light .ntb .ntf:hover{color:#E8B023}
 .capp.nb > .csb,.capp.nb > .cmain,.capp.nb > .rsb,.kapp.nb > .rail,.kapp.nb > main,.kapp.nb > .day,.kapp.nb > .gside{border-top:0!important;grid-row:2}
@@ -7561,14 +7582,30 @@ function calSchedule(){
   return `<div class="sch" id="sch">${h}</div>`;
 }
 /* Cerca: tra gli appuntamenti delle prossime settimane (e delle due passate) */
-function calSearchFill(q){
-  const out = $("#csr"); if (!out) return; q = q.trim().toLowerCase();
+function calSearchFill(q, sel = "#csr"){
+  const out = $(sel); if (!out) return; q = q.trim().toLowerCase();
   if (!q) { out.innerHTML = `<p class="csh0">${T("Cerca per titolo: palestra, call, compleanno…", "Search by title: gym, call, birthday…")}</p>`; return; }
   let h = "";
   for (let k = -14; k < 56; k++) { const d = addD(TD, k), {ad, list} = schedOn(d), hit = [...ad, ...list].filter(x => x.t.toLowerCase().includes(q));
     if (hit.length) h += `<div class="schd"><button class="schdate" data-csd="${key(d)}"><small>${GG[(d.getDay()+6)%7]}</small><b>${d.getDate()}</b><em>${MESI[d.getMonth()].slice(0,3)}</em></button><div class="schl">${hit.map(schCard).join("")}</div></div>`; }
   out.innerHTML = h || `<p class="csh0">${T(`Nessun appuntamento con “${esc(q)}”.`, `No events matching “${esc(q)}”.`)}</p>`;
-  out.querySelectorAll("[data-csd]").forEach(b => b.onclick = () => { state.csearch = false; state.anchor = fromKey(b.dataset.csd); state.calView = "giorno"; syncDay(); render(); });
+  out.querySelectorAll("[data-csd]").forEach(b => b.onclick = () => { state.csearch = false; state.msq = null; state.anchor = fromKey(b.dataset.csd); state.calView = "giorno"; syncDay(); render(); });
+  if (sel !== "#csr") out.querySelectorAll(".sev[data-gi]").forEach(el => el.onclick = e => { e.stopPropagation(); state.msq = null; gevOpen(+el.dataset.gi); });   // sul Mac un evento trovato si apre
+}
+/* 19 dicembre 2026 (versione B di mockup/cerca-mac.html): sul Mac il campo Cerca nella barra; state.msq è quello che hai scritto,
+   null a ricerca chiusa. Il riquadro dei risultati si apre e si chiude senza ridisegnare la pagina; se la pagina si ridisegna
+   mentre cerchi, campo e risultati tornano com'erano */
+const NTSQ = () => `<div class="ntsw ${state.msq != null ? "on" : ""}"><label class="ntsq">${SRCH(15)}<input id="ntsq" placeholder="${T("Cerca", "Search")}" aria-label="${T("Cerca negli appuntamenti", "Search events")}" autocomplete="off" spellcheck="false"><kbd>⌘F</kbd></label></div>`;
+function bindNtsq(){
+  const q = $("#ntsq"); if (!q) return; const w = q.closest(".ntsw");
+  const apri = () => { w.classList.add("on"); let r = $("#ntsr"); if (!r) { r = document.createElement("div"); r.className = "ntsr"; r.id = "ntsr"; r.onmousedown = e => e.preventDefault(); w.appendChild(r); } calSearchFill(state.msq || "", "#ntsr"); };
+  const chiudi = () => { state.msq = null; q.value = ""; w.classList.remove("on"); $("#ntsr")?.remove(); };
+  q.onfocus = () => { if (state.msq == null) state.msq = ""; apri(); };
+  q.onblur = () => setTimeout(() => { if (q.isConnected && document.activeElement !== q) chiudi(); });   // quando la pagina si ridisegna il campo vecchio perde il fuoco prima di sparire: non conta
+  q.oninput = () => { state.msq = q.value; calSearchFill(q.value, "#ntsr"); };
+  q.onkeydown = e => { if (e.key === "Escape") { e.stopPropagation(); q.blur(); }
+    if (e.key === "Enter") { const f = $("#ntsr [data-csd]"); if (f) { e.preventDefault(); f.click(); } } };
+  if (state.msq != null) { q.value = state.msq; q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 /* cambio di periodo con le frecce, "Oggi" o lo scorrimento: il contenuto esce dal lato da cui vieni ed entra dall'altro */
 /* 6 dicembre 2026: di domenica la Settimana di oggi parte da oggi e arriva a sabato prossimo (sette colonne: la domenica e la
@@ -7661,9 +7698,11 @@ function calMonth(){
   const start = monday(new Date(y, mo, 1)), lastMon = monday(new Date(y, mo+1, 0));
   const byDay = d => itemsOn(d).sort((p, q) => (q.ad ? 1 : 0) - (p.ad ? 1 : 0) || (p.ad && q.ad ? bySpan(p.ev, q.ev) : 0) || p.s - q.s);
   /* 5 dicembre 2026: un evento di più giorni continua da una casella all'altra; il titolo al primo giorno e a ogni lunedì */
-  const madOf = (x, i) => { if (!(x.of > 1)) return `<span class="mad" style="--c:${x.c || areaColor(x.acc)}">${esc(x.t)}</span>`;
+  /* 19 dicembre 2026 (Francesco: «nella visuale a mese per gli eventi di tutto il giorno voglio vedere l'emoji»): davanti al titolo l'emoji dell'evento, come nella settimana */
+  const madT = x => `${x.ev ? emo(x.ev) : ""}${esc(x.t)}`;
+  const madOf = (x, i) => { if (!(x.of > 1)) return `<span class="mad" style="--c:${x.c || areaColor(x.acc)}">${madT(x)}</span>`;
     const l = x.n > 1 && i > 0, r = x.n < x.of && i < 6;
-    return `<span class="mad msp ${l ? "cl" : ""} ${r ? "cr" : ""}" style="--c:${x.c || areaColor(x.acc)}" title="${esc(x.t)} · ${x.n}${T(" di ", " of ")}${x.of}">${l ? "&nbsp;" : esc(x.t)}</span>`; };
+    return `<span class="mad msp ${l ? "cl" : ""} ${r ? "cr" : ""}" style="--c:${x.c || areaColor(x.acc)}" title="${esc(x.t)} · ${x.n}${T(" di ", " of ")}${x.of}">${l ? "&nbsp;" : madT(x)}</span>`; };
   let rows = ""; const wkn = !phoneMQ.matches;   /* 3 dicembre 2026: sul Mac il numero della settimana dell'anno a sinistra */
   for (let w = start; w <= lastMon; w = addD(w, 7)) {
     rows += `<div class="mrow">${wkn ? `<button class="mwn ${sameD(monday(TD), w) ? "cur" : ""}" data-wk="${key(w)}" title="${T("Apri la settimana", "Open week")} ${isoWeek(w)}">${isoWeek(w)}</button>` : ""}${Array.from({length:7}, (_,i) => {
@@ -7780,11 +7819,11 @@ function renderCalFace(){
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
   const ntk = `<button class="ibtn ntk" data-flip title="${T("Apri Kairos Goals", "Open Kairos Goals")}" aria-label="${T("Apri Kairos Goals", "Open Kairos Goals")}">${FIN_KAI}</button>${FINBTN()}`;
-  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>`}${ntrs}</div>` : "";
+  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>`}${ntrs}</div>` : "";
   $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
     <header class="top"><h1>${calTitle()}</h1>${chip}<span class="sp"></span>
       ${NB ? "" : ph ? `${state.cbar === "c" ? `<button class="ibtn todayic" data-nav="0" title="${T("Oggi", "Today")}" aria-label="${T("Torna a oggi", "Back to today")}">${TODAYIC()}</button>` : ""}<button class="ibtn csb2 csrch" data-csearch title="${T("Cerca", "Search")}" aria-label="${T("Cerca", "Search")}">${SRCH(25)}</button><button class="ibtn csb2" data-cset title="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 20, 1.7)}</button>`
-      : CVSEL(v)}
+      : NTSQ() + CVSEL(v)}
       ${ph || NB ? "" : `<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>${"" /* 4 dicembre 2026: niente frecce accanto a Oggi; avanti e indietro si va col trackpad (due dita) */}`}
       ${NB ? "" : rsbBtn}</header>
     <div id="cbody">${body}</div>${ph && !state.evDraft ? `${state.cfab ? `<div class="cfback" data-cfx></div><div class="cfdial mid"><button data-cfnew="ad"><span>${T("Tutto il giorno", "All day")}</span><i>${ICO("calchk", 18, 1.9)}</i></button><button data-cfnew="ev"><span>${T("Evento", "Event")}</span><i>${ICO("clock", 18, 1.9)}</i></button></div>` : ""}${(() => { const vbtn = `<button class="ctb ${state.cvSheet ? "on" : ""}" data-cvsheet aria-label="${T("Vista", "View")}: ${CVLAB[v]}">${CVIC(v, 21)}${CVLAB[v]}</button>`;
@@ -7842,6 +7881,7 @@ function renderCalFace(){
   $$("[data-csearch]").forEach(b => b.onclick = () => { clearPops(); state.cvSheet = false; state.csearch = true; render(); });
   $$("[data-csx]").forEach(b => b.onclick = () => { state.csearch = false; render(); });
   { const q = $("#csq"); if (q) { calSearchFill(""); q.oninput = () => calSearchFill(q.value); q.focus(); } }
+  bindNtsq();
   if (!state.cvSheet && !state.ripSheet) state.sheetShown = false;
   $$("[data-cvsheet]").forEach(b => b.onclick = e => { e.stopPropagation(); state.cfab = false; state.ripSheet = false; state.cvSheet = !state.cvSheet; K.suono.premi(); render(); });
   $$("[data-cvx]").forEach(b => b.onclick = () => { state.cvSheet = false; render(); });
@@ -8206,9 +8246,10 @@ function bindCreate(){
       addEventListener("touchmove", mv, {passive: false}); addEventListener("touchend", end); addEventListener("touchcancel", end); }, {passive: true});
     el.addEventListener("contextmenu", e => e.preventDefault()); });
   // un evento di Google si apre nella stessa scheda
-  $$(".capp .ev.g[data-gi], .capp .adev[data-gi], .capp .sev[data-gi], .capp .mi[data-gi]").forEach(el => el.onclick = e => { e.stopPropagation(); const i = +el.dataset.gi, x = gevents[i];
-    state.sel = null; state.evDraft = {...newDraft(x.d, x.s, x.dur), ...JSON.parse(JSON.stringify(x)), cal: calOfEvent(x), ref: i}; state.exScroll = 0; state.evFocus = false; state.evAnim = true; if (phoneMQ.matches) K.suono.premi(); render(); });
+  $$(".capp .ev.g[data-gi], .capp .adev[data-gi], .capp .sev[data-gi], .capp .mi[data-gi]").forEach(el => el.onclick = e => { e.stopPropagation(); gevOpen(+el.dataset.gi); });
 }
+function gevOpen(i){ const x = gevents[i]; if (!x) return;
+  state.sel = null; state.evDraft = {...newDraft(x.d, x.s, x.dur), ...JSON.parse(JSON.stringify(x)), cal: calOfEvent(x), ref: i}; state.exScroll = 0; state.evFocus = false; state.evAnim = true; if (phoneMQ.matches) K.suono.premi(); render(); }
 /* 5 dicembre 2026: uscire da una scheda con modifiche non salvate chiede prima conferma, nel piede della scheda */
 const evDsig = d => JSON.stringify([d.ans || "", d.t, d.emoji, d.d, d.s, d.dur, d.allDay, d.days, d.rep, d.nrep || "", d.cal, d.link, d.guests, d.perm, d.meet, d.loc, d.desc, d.notif, d.busy, d.vis, d.links || []]);
 const evDirty = d => d._o != null && evDsig(d) !== d._o;
@@ -9905,15 +9946,29 @@ function renderDue(){
   // 9 dicembre 2026: anche i promemoria, mescolati alle azioni per ora; quelli passati e non spuntati stanno tra le scadute
   const PX = promList().map(p => ({late: promLate(p), day: promDay(p), at: promAt(p), html: promRow(p)}));
   PX.forEach(x => x.days = Math.round((x.day - TD) / 864e5));
-  const L = dueList(), grp = [[T("Scadute", "Overdue"), a => dueDays(a) < 0, x => x.late], [T("Oggi", "Today"), a => dueDays(a) === 0, x => !x.late && x.days === 0], [T("Domani", "Tomorrow"), a => dueDays(a) === 1, x => !x.late && x.days === 1], [T("Questa settimana", "This week"), a => dueDays(a) > 1 && dueDate(a.due) <= addD(WEEK0, 6), x => !x.late && x.days > 1 && x.day <= addD(WEEK0, 6)], [T("Più avanti", "Later"), a => dueDays(a) > 1 && dueDate(a.due) > addD(WEEK0, 6), x => !x.late && x.days > 1 && x.day > addD(WEEK0, 6)]];   // 14 dicembre 2026: di domenica quello che scade domani (lunedì) stava anche qui
-  const inGrp = (fa, fp) => [...L.filter(fa).map(a => [dueDate(a.due).getTime() + (a.time || 0) * 60e3, row(a), 1]), ...PX.filter(fp).map(x => [x.at, x.html, x.fatto ? 0 : 1])].sort((x, y) => x[0] - y[0]);
   const lbl = a => { const n = dueDays(a), d = dueDate(a.due); return n < 0 ? (EN ? `${-n} ${-n === 1 ? "day" : "days"} overdue` : `scaduta ${-n === 1 ? "ieri" : `da ${-n} giorni`}`) : n === 0 ? T("oggi", "today") : n === 1 ? T("domani", "tomorrow") : dayShort(d); };
   const row = a => { const [ar, link] = linkOf(a);
     return `<div class="act drow ${a.stato}" data-a="${a.id}" data-aedit="${a.id}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span>
       <span class="dmain"><span class="t">${esc(a.t)}</span><small><i style="background:${ar ? areaColor(ar) : "var(--faint)"}"></i>${esc(link)}</small></span>
       <span class="dd ${dueDays(a) < 0 ? "late" : ""} ${dueDays(a) > 1 && annoD(dueDate(a.due)) ? "yr" : ""}">${lbl(a)}${a.time != null ? ` · ${hhmm(a.time)}` : ""}${a.rip && a.rip.unit ? ICO("rep", 11, 2.2) : ""}${a.rem ? ICO("bell", 11, 2.2) : ""}</span></div>`; };
+  /* 20 dicembre 2026 (Francesco, versione D di mockup/scadenze-gruppi.html): Scadute · Da pianificare · Oggi · Domani · Questa settimana
+     (da dopodomani a domenica) · Questo mese · i mesi che restano di quest'anno, col nome · un gruppo per ogni anno dopo, senza i mesi
+     («2027»): il 1 gennaio quel gruppo si apre da solo nei suoi mesi. Prima: Scadute · Oggi · Domani · Questa settimana · Più avanti.
+     Prima, di domenica, quello che scade domani (lunedì) stava anche in Questa settimana (corretto il 14 dicembre 2026) */
+  const L = dueList(), Y = TD.getFullYear(), MM = m => MESI[m][0].toUpperCase() + MESI[m].slice(1);
+  const dove = (d, late) => { const n = Math.round((d - TD) / 864e5);
+    return late ? [0, T("Scadute", "Overdue")] : n === 0 ? [2, T("Oggi", "Today")] : n === 1 ? [3, T("Domani", "Tomorrow")]
+      : d <= addD(WEEK0, 6) ? [4, T("Questa settimana", "This week")] : d.getFullYear() === Y && d.getMonth() === TD.getMonth() ? [5, T("Questo mese", "This month")]
+      : d.getFullYear() === Y ? [10 + d.getMonth(), MM(d.getMonth())] : [100 + d.getFullYear(), String(d.getFullYear())]; };
+  const G = new Map(), metti = ([o, t], at, html) => { if (!G.has(o)) G.set(o, {t, xs: []}); G.get(o).xs.push([at, html]); };
+  L.forEach(a => { const d = dueDate(a.due); metti(dove(d, dueDays(a) < 0), d.getTime() + (a.time || 0) * 60e3, row(a)); });
+  PX.forEach(x => metti(dove(x.day, x.late), x.at, x.html));
+  const PZ = promDaPian();
+  const blocco = (t, xs, cls = "") => `<div class="dgh">${t}<span>${xs.length}</span></div><div class="dcard ${cls}">${xs.join("")}</div>`;
+  const gruppi = [...G].sort((x, y) => x[0] - y[0]).map(([o, g]) => [o, blocco(g.t, g.xs.sort((x, y) => x[0] - y[0]).map(x => x[1]))]);
+  if (PZ.length) gruppi.splice(gruppi.findIndex(([o]) => o > 0) < 0 ? gruppi.length : gruppi.findIndex(([o]) => o > 0), 0, [1, blocco(PIAN_LBL, PZ.map(promRow), "dim")]);
   $("#main").innerHTML = `<header class="top"><h1>${T("Scadenze", "Deadlines")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
-    ${L.length || PX.length ? grp.map(([t, fa, fp]) => { const xs = inGrp(fa, fp), n = xs.reduce((s, x) => s + x[2], 0); return xs.length ? `<div class="dgh">${t}${n ? `<span>${n}</span>` : ""}</div><div class="dcard">${xs.map(x => x[1]).join("")}</div>` : ""; }).join("")
+    ${gruppi.length ? gruppi.map(([, html]) => html).join("")
       : `<div class="dempty"><b>${T("Niente in scadenza", "Nothing due")}</b><span>${T("Le azioni con una data e i promemoria compaiono qui, anche quelli senza obiettivo.", "Actions with a date and reminders show up here, even those without a goal.")}</span></div>`}
     <button class="darch" data-darch><span>${T("Archivio", "Archive")}</span>${ICO("chev", 16, 2)}</button></div>`;
   // un tocco sulla riga riapre l'azione per modificarla (5 dicembre 2026); il cerchio la spunta come prima
@@ -10046,7 +10101,7 @@ function renderDatePick(q){
   const back = () => { Object.assign(q, q.prev || {}); q.prev = null; q.pick = false; q.dpScroll = null; render(); };
   $("#qback").onclick = back; $("[data-dpx]").onclick = back;
   $("[data-dpok]").onclick = () => { K.suono.premi(); q.prev = null; q.pick = false; q.dpScroll = null; render(); };
-  const pickDays = () => $$("[data-dpd]").forEach(b => b.onclick = () => { q.due = b.dataset.dpd; K.suono.scelta(1, 1.3); render(); });
+  const pickDays = () => $$("[data-dpd]").forEach(b => b.onclick = () => { q.due = b.dataset.dpd; q.senza = false; K.suono.scelta(1, 1.3); render(); });
   pickDays();
   const t = $("#dpt"); if (t) t.onchange = e => { q.time = e.target.value === "" ? null : +e.target.value; if (q.rem && (q.time == null) !== q.rem.startsWith("d")) q.rem = ""; render(); };
   const r = $("#dpr"); if (r) r.onchange = e => { q.rep = e.target.value; render(); };
@@ -10071,7 +10126,7 @@ const repKeyOf = r => !r || !r.unit ? "" : r.unit === "giorno" ? "g" : r.unit ==
 const qDi = {
   azione: a => { const d = a.due ? dueDate(a.due) : null; return {t: a.t, due: d ? promKey(d) : "", time: a.time != null ? a.time : null, rep: repKeyOf(a.rip),
     rem: a.rem || "", link: linkKey(a), dur: a.dur, stato: a.stato, nota: a.nota || ""}; },
-  promemoria: p => { const d = promDay(p); return {t: p.t, desc: p.desc || "", due: d ? promKey(d) : "", time: promMin(p), rep: repKeyOf(p.rip), area: p.area || "P"}; }};
+  promemoria: p => { const d = promDay(p); return {t: p.t, desc: p.desc || "", due: d ? promKey(d) : "", time: d ? promMin(p) : null, rep: repKeyOf(p.rip), area: p.area || "P", senza: !d}; }};
 function qAggiorna(){
   const q = state.qadd; if (!q || !q.edit || !q.o) return;
   const x = q.type === "azione" ? A(q.edit) : PR(q.edit); if (!x) return;
@@ -10396,7 +10451,7 @@ const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T
   obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare il journey?", "Save this journey?")};
 function qAskHtml(q){
   const riga = !q.t.trim() ? `<p>${T("Manca il titolo: con Salva torni a scriverlo.", "The title is missing: Save takes you back to write it.")}</p>`
-    : q.type === "promemoria" && !q.due ? `<p>${T("Manca il giorno: con Salva lo scegli.", "The day is missing: Save lets you pick it.")}</p>`
+    : q.type === "promemoria" && !q.due && !q.senza ? `<p>${T("Manca il giorno: con Salva lo scegli.", "The day is missing: Save lets you pick it.")}</p>`
     : q.type === "progetto" && !q.due ? `<p>${T("Manca la consegna: con Salva la scegli.", "The due date is missing: Save lets you pick it.")}</p>`
     : `<p class="exn"><span>${T("Se elimini, perdi «", "If you delete, you lose “")}</span><span class="nt">${esc(q.t.trim())}</span><span>${T("».", "”.")}</span></p>`;
   return `<div class="exconf" id="qask" role="alertdialog" aria-labelledby="qaskt"><div class="exconfb cdel"><b id="qaskt">${QASK[q.type]}</b>${riga}
@@ -10503,10 +10558,10 @@ function renderQuickAdd(){
       fondo = `<div class="qfnota" id="qnotaEd"></div>${edit ? `<div class="qfdel"><button class="btn ghost danger" data-via="azione:${q.edit}">${T("Elimina", "Delete")}</button></div>` : ""}`;   // la nota a blocchi (noteEditor, 15 dicembre 2026)
     } else {
       ring = `<span class="ring qfring ${edit && q.fatto ? "done" : ""}" ${edit ? `data-qring role="checkbox" aria-checked="${!!q.fatto}" aria-label="${T("Segna come fatto", "Mark as done")}"` : `aria-hidden="true"`}></span>`;
-      pills = `<button class="qpill data${vuota(q.due)}" data-qpick>${ICO("bell", 16, 1.8)}${q.due ? `${dayName(dueDate(q.due))} · ${hhmm(q.time != null ? q.time : 540)}` : T("Quando", "When")}</button>
+      pills = `<button class="qpill data${vuota(q.due || q.senza)}" data-qpick>${ICO("bell", 16, 1.8)}${q.due ? `${dayName(dueDate(q.due))} · ${hhmm(q.time != null ? q.time : 540)}` : q.senza ? PIAN_LBL : T("Quando", "When")}</button>
         <button class="qpill${vuota(q.rep)}" data-qpick>${ICO("rep", 16, 1.8)}${esc(repL)}</button>
         <label class="qpill">${adot(q.area)}<span>${AREA[q.area]}</span>${sel("qarea", [["L", AREA.L], ["P", AREA.P]], q.area)}</label>`;
-      mid = `<div class="qchips qfst">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}</div>`;
+      mid = `<div class="qchips qfst">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}${pzChip(q)}</div>`;
       fondo = `<div class="qfnota" id="qdescEd"></div>${edit ? `<div class="qfdel"><button class="btn ghost danger" data-pdel>${T("Elimina", "Delete")}</button></div>` : ""}`;
     }
     const lbl = prom ? T("Modifica promemoria", "Edit reminder") : T("Modifica azione", "Edit action");
@@ -10533,8 +10588,8 @@ function renderQuickAdd(){
       <div class="qlab">${T("Nota", "Note")}</div><div class="nbsheet" id="qnotaEd"></div>`; })() : ""}`
     : q.type === "promemoria" ? `<input class="qin" id="qt" placeholder="${T("Cosa devi ricordarti?", "What should you remember?")}" value="${esc(q.t)}" autocomplete="off">
       <div class="nbsheet" id="qdescEd"></div>
-      <div class="qlab">${T("Quando", "When")}</div><div class="qchips">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}</div>
-      <button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("bell", 17, 1.8)}<span>${q.due ? dueSummary(q) : T("Scegli giorno e ora", "Pick day and time")}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
+      <div class="qlab">${T("Quando", "When")}</div><div class="qchips">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}${pzChip(q)}</div>
+      <button class="qdate ${q.due || q.senza ? "set" : ""}" data-qpick>${ICO("bell", 17, 1.8)}<span>${q.due ? dueSummary(q) : q.senza ? PIAN_LBL : T("Scegli giorno e ora", "Pick day and time")}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
       ${areaChips}`
     : q.type === "traguardo" ? `<input class="qin" id="qt" placeholder="${T("Il traguardo, per esempio: video 7 e 8 montati", "The milestone, e.g. videos 7 and 8 edited")}" value="${esc(q.t)}" autocomplete="off">
       <div class="qlab">${T("Di quale obiettivo", "Which goal")}</div><select class="qsel" id="qgoal">${goals.filter(g => g.stato !== "abbandonato").map(g => `<option value="${g.id}" ${q.goal === g.id ? "selected" : ""}>${esc(g.breve || g.titolo)}</option>`).join("")}</select>
@@ -10569,7 +10624,7 @@ function renderQuickAdd(){
   qFullBack = !full ? null : !q.edit ? qEsci : () => {
     if (qPulita(q)) return close();
     if (!q.t.trim()) { close(); toast(T("Senza titolo resta com'era", "Without a title it stays as it was")); return; }
-    if (q.type === "promemoria" && !q.due) { close(); toast(T("Senza giorno resta com'era", "Without a day it stays as it was")); return; }
+    if (q.type === "promemoria" && !q.due && !q.senza) { close(); toast(T("Senza giorno resta com'era", "Without a day it stays as it was")); return; }
     save(false); };
   if (full) {
     // il titolo va a capo e cresce col testo; Invio salva (qui sopra)
@@ -10585,7 +10640,7 @@ function renderQuickAdd(){
       if (pr ? q.fatto : q.stato === "fatta") { if (pr) q.fatto = false; else q.stato = q.stato0 && q.stato0 !== "fatta" ? q.stato0 : "da_fare"; K.suono.scelta(1, 1.3); return render(); }
       if (pr) q.fatto = true; else q.stato = "fatta";
       // senza titolo o senza giorno non si potrebbe salvare: restano quelli di prima
-      const x = pr ? PR(q.edit) : A(q.edit); if (x && !q.t.trim()) q.t = x.t; if (pr && !q.due) { q.due = q.due0; q.time = x ? promMin(x) : q.time; }
+      const x = pr ? PR(q.edit) : A(q.edit); if (x && !q.t.trim()) q.t = x.t; if (pr && !q.due && !q.senza) { q.due = q.due0; q.time = x ? promMin(x) : q.time; }
       if (document.activeElement && sh.contains(document.activeElement)) document.activeElement.blur();   // la tastiera si abbassa
       const bt = document.createElement("div"); bt.className = "qfbt"; bt.textContent = q.t; t.after(bt); t.style.display = "none";
       rg.className = "ring qfring km"; sh.inert = true;
@@ -10601,7 +10656,7 @@ function renderQuickAdd(){
   // cambiando tipo resta quello che hai scritto
   $$("#qsheet [data-qtype]").forEach(b => b.onclick = () => { if (b.dataset.qtype === q.type) return; Object.assign(q, qDefaults(b.dataset.qtype), {t: q.t, area: q.area}); state.qfocus = true; K.suono.scelta(1, 1.3); render(); });
   $$("#qsheet [data-qk]").forEach(b => b.onclick = () => { q[b.dataset.qk] = b.dataset.qv; K.suono.scelta(1, 1.3); render(); if (b.dataset.qk === "mis" && q.mis === "numero") $("#qnum")?.focus(); });
-  $$("#qsheet [data-qpick]").forEach(b => b.onclick = () => { q.prev = {due: q.due, time: q.time, rep: q.rep, rem: q.rem}; q.pick = true; q.dpScroll = null; q.dpWeeks = 0; K.suono.premi(); render(); });
+  $$("#qsheet [data-qpick]").forEach(b => b.onclick = () => { q.prev = {due: q.due, time: q.time, rep: q.rep, rem: q.rem, senza: q.senza}; q.pick = true; q.dpScroll = null; q.dpWeeks = 0; K.suono.premi(); render(); });
   const ql = $("#qlink"); if (ql) ql.onchange = e => { q.link = e.target.value; };
   const qu0 = sh.querySelector("[data-qunplan]"); if (qu0) qu0.onclick = () => { q.unplan = !q.unplan; K.suono.scelta(1, 1.3); render(); };
   const qg = $("#qgoal"); if (qg) qg.onchange = e => { q.goal = e.target.value; };
@@ -10616,12 +10671,21 @@ function renderQuickAdd(){
   const nEd = $("#qnotaEd"); if (nEd) noteEditor(nEd, q.nota || "", {memo: q, onChange: v => { q.nota = v; }, onSubmit: () => save(),
     ph: q.stato === "in_attesa" ? T("Cosa aspetti? Es. le foto da Anna", "What are you waiting for? E.g. the photos from Anna") : T("Una nota, se serve", "A note, if you need one")});
   const dEd = $("#qdescEd"); if (dEd) noteEditor(dEd, q.desc || "", {memo: q, ph: T("Descrizione", "Description"), onChange: v => { q.desc = v; }, onSubmit: () => save()});
-  $$("#qsheet [data-qpq]").forEach(b => b.onclick = () => { const [, d, m] = promQuick()[+b.dataset.qpq]; q.due = dueKey(d); q.time = m; K.suono.scelta(1, 1.3); render(); });
+  $$("#qsheet [data-qpq]").forEach(b => b.onclick = () => { const [, d, m] = promQuick()[+b.dataset.qpq]; q.due = dueKey(d); q.time = m; q.senza = false; K.suono.scelta(1, 1.3); render(); });
+  $$("#qsheet [data-qpz]").forEach(b => b.onclick = () => { q.senza = true; q.due = ""; q.time = null; q.rep = ""; K.suono.scelta(1, 1.3); render(); });   // Da pianificare (20 dicembre 2026)
   const pdel = sh.querySelector("[data-pdel]"); if (pdel) pdel.onclick = () => { const p = PR(q.edit); if (p) reminders.splice(reminders.indexOf(p), 1); state.qadd = null; render(); toast(T("Promemoria eliminato", "Reminder deleted")); };
   function save(andOpen){
     if (!q.t.trim()) return t && t.focus();
     if (q.type === "promemoria") {
-      if (!q.due) { sh.querySelector("[data-qpick]").click(); return; }
+      if (!q.due && !q.senza) { sh.querySelector("[data-qpick]").click(); return; }
+      if (!q.due) {   // Da pianificare: niente giorno, ora né ripetizione (20 dicembre 2026)
+        const desc = (q.desc || "").trim() || undefined;
+        if (q.edit) { const p = PR(q.edit);
+          if (p) { Object.assign(p, {t: q.t.trim(), desc, area: q.area}); delete p.due; delete p.time; delete p.rip; if (!desc) delete p.desc; }
+          if (p && q.fatto) promDone(p);
+          state.qadd = null; if (!q.fatto) K.suono.premi(); render(); toast(p && q.fatto ? T("Fatto · è nell'Archivio di Scadenze", "Done · it's in the Deadlines archive") : T("Promemoria aggiornato · è in Da pianificare", "Reminder updated · it's in To plan")); return; }
+        reminders.push({id: newId("p"), t: q.t.trim(), ...(desc ? {desc} : {}), area: q.area});
+        state.qadd = null; render(); sorrisoMini(T("Promemoria aggiunto", "Reminder added"), PIAN_LBL); return; }
       const d = dueDate(q.due), time = q.time != null ? q.time : 540, rip = q.rep ? repFromKey(q.rep, d) : undefined;
       if (q.edit) { const p = PR(q.edit);
         if (p) Object.assign(p, {t: q.t.trim(), desc: (q.desc || "").trim() || undefined, due: q.due === q.due0 ? p.due : iso(d), time, area: q.area, rip: !q.rep ? undefined : q.rep !== q.rep0 || q.due !== q.due0 ? rip : p.rip});
@@ -10716,6 +10780,14 @@ function promOn(p, dt){ let d = promDay(p); const t = new Date(dt.getFullYear(),
   return false; }
 const promOpen = p => !!p.due && !p.fatto;
 const promList = () => reminders.filter(p => promOpen(p) && okArea(p.area || "P")).sort((x, y) => promAt(x) - promAt(y));
+/* 20 dicembre 2026 (Francesco: «fai in modo che ci sia una sezione a parte per i promemoria senza data»): un promemoria può non avere
+   giorno né ora. Sta in «Da pianificare», subito sotto le Scadute in Scadenze (D di mockup/scadenze-gruppi.html) e sotto i Promemoria
+   nella colonna di destra delle Azioni sul Mac, sempre aperta. Non suona, non è nel Calendario, non conta sull'icona di Scadenze
+   (promOpen resta solo per quelli con un giorno). Si spunta come gli altri e va nell'Archivio; con un giorno va al suo posto.
+   Nell'ordine in cui li hai aggiunti */
+const promSenza = p => !p.due && !p.fatto;
+const promDaPian = () => reminders.filter(p => promSenza(p) && okArea(p.area || "P"));
+const PIAN_LBL = T("Da pianificare", "To plan");
 const promLblD = (d, m) => { const n = Math.round((d - TD) / 864e5);
   return `${n === -1 ? T("ieri", "yesterday") : n === 0 ? T("oggi", "today") : n === 1 ? T("domani", "tomorrow") : dayShort(d)} · ${hhmm(m)}`; };
 const promLbl = p => promLblD(promDay(p), promMin(p));
@@ -10724,8 +10796,10 @@ const hmOf = ms => { const x = new Date(ms); return x.getHours() * 60 + x.getMin
 const promQuick = () => { const t1 = Math.ceil((NOW_MIN + 60) / 15) * 15, out = [[T("Tra un'ora", "In an hour"), t1 >= 1440 ? addD(TD, 1) : TD, t1 % 1440]];
   if (NOW_MIN < 17 * 60) out.push([T("Stasera", "Tonight"), TD, 18 * 60]);
   out.push([T("Domani mattina", "Tomorrow morning"), addD(TD, 1), 540]); return out; };
+/* la scelta rapida «Da pianificare» nel «+», dopo le altre (20 dicembre 2026) */
+const pzChip = q => `<button data-qpz class="${q.senza ? "on" : ""}">${PIAN_LBL}</button>`;
 function promDone(p){
-  const now = Date.now(); p.fatti = [...(p.fatti || []), {due: p.due, time: promMin(p), at: now}];
+  const now = Date.now(); p.fatti = [...(p.fatti || []), p.due ? {due: p.due, time: promMin(p), at: now} : {at: now}];   // senza data: solo quando l'hai fatto
   let d = promDay(p);
   if (p.rip && p.rip.unit) do d = promNext(p, d); while (d && promAtD(p, d) <= now); else d = null;
   if (d) p.due = iso(d); else p.fatto = now;
@@ -10734,11 +10808,11 @@ function promDone(p){
 function promUndo(p){
   const f = (p.fatti || []).at(-1); if (!f) return;
   p.fatti = p.fatti.slice(0, -1); if (!p.fatti.length) delete p.fatti;
-  delete p.fatto; p.due = f.due;
+  delete p.fatto; if (f.due) p.due = f.due; else { delete p.due; delete p.time; }   // uno senza data torna in Da pianificare
 }
 /* i tasselli delle proprietà: oggi solo la descrizione (un tocco la copia) */
 const promTas = p => p.desc ? `<span class="ptas"><button class="ptile" data-pcopy="${p.id}" aria-label="${T("Copia la descrizione", "Copy the description")}">${ICO("note", 14, 2)}</button></span>` : "";
-const promRow = p => { const dd = `<span class="dd ${promLate(p) ? "late" : ""} ${annoD(promDay(p)) ? "yr" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
+const promRow = p => { const dd = !p.due ? "" : `<span class="dd ${promLate(p) ? "late" : ""} ${annoD(promDay(p)) ? "yr" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
   return `<div class="act drow prom ${tas ? "pt" : ""}" data-pedit="${p.id}"><span class="ring" data-pdone="${p.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatto", "Mark as done")}"></span>
   <span class="dmain"><span class="t">${esc(p.t)}</span><small>${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}</small></span>
   ${tas ? `<span class="ptx">${dd}${tas}</span>` : dd}</div>`; };
@@ -10813,9 +10887,13 @@ function renderActions(onlyRip){
   const plan = vis.filter(a => a.stato === "pianificata"), done = vis.filter(a => a.stato === "fatta");
   // i promemoria sul Mac (9 dicembre 2026): in cima a destra, i prossimi sei; sul telefono stanno in Scadenze
   const pl = phoneMQ.matches ? [] : promList(), arch = !phoneMQ.matches && archItems().length;
-  const promAside = pl.length || arch ? `<div class="gh">${T("Promemoria", "Reminders")}${pl.length ? `<span class="n">${pl.length}</span>` : ""}${arch ? `<button class="parch" data-darch><span>${T("Archivio", "Archive")}</span>${ICO("chev", 13, 2)}</button>` : ""}</div>${pl.length ? `<div class="card">${pl.map(p => { const du = `<span class="du ${promLate(p) ? "late" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
+  // 20 dicembre 2026: sotto, «Da pianificare» (i promemoria senza data), sempre aperta come ha chiesto Francesco per il Mac
+  const pz = phoneMQ.matches ? [] : promDaPian();
+  const promRw = p => { const du = !p.due ? `<span></span>` : `<span class="du ${promLate(p) ? "late" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
       return `<div class="rw nog prom ${tas ? "pt" : ""}" data-pedit="${p.id}"><span class="ring" data-pdone="${p.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatto", "Mark as done")}"></span>
-      <div><div class="tt">${esc(p.t)}</div></div>${tas ? `<span class="ptx">${du}${tas}</span>` : du}</div>`; }).join("")}</div>` : ""}` : "";
+      <div><div class="tt">${esc(p.t)}</div></div>${tas ? `<span class="ptx">${du}${tas}</span>` : du}</div>`; };
+  const promAside = (pl.length || arch ?`<div class="gh">${T("Promemoria", "Reminders")}${pl.length ? `<span class="n">${pl.length}</span>` : ""}${arch ? `<button class="parch" data-darch><span>${T("Archivio", "Archive")}</span>${ICO("chev", 13, 2)}</button>` : ""}</div>${pl.length ? `<div class="card">${pl.map(promRw).join("")}</div>` : ""}` : "")
+    + (pz.length ? `<div class="gh">${PIAN_LBL}<span class="n">${pz.length}</span></div><div class="card dim">${pz.map(promRw).join("")}</div>` : "");
   const aside = onlyRip ? "" : `<div class="aside">
     ${promAside}
     ${sec(T("In corso", "In progress"), prog, {h:"", row:{nog:true, noplus:true}})}
@@ -11496,6 +11574,9 @@ document.addEventListener("click", e => {
   const t = e.target; if (!t.closest || !t.closest(".capp .cmain") || t.closest("#evx, #emopop, #reppop, #exconf, .ev.nev") || (MENU.el && MENU.el.contains(t))) return;
   e.preventDefault(); e.stopPropagation(); evClose();
 }, true);
+/* 19 dicembre 2026: ⌘F (Ctrl+F) porta nel campo Cerca della barra del Mac */
+document.addEventListener("keydown", e => { if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "f") return;
+  const q = $("#ntsq"); if (!q || state.face !== "cal" || state.evDraft) return; e.preventDefault(); q.focus(); q.select(); });
 document.addEventListener("keydown", e => { if (e.key !== "Escape") return;
   if (state.qadd) qEsci();
   else if (state.face === "cal" && state.calScreen) { state.calScreen = null; render(); }
@@ -11560,7 +11641,7 @@ const qPulita = q => { if (!q) return true; if (q.pick || q.unplan) return false
   if (q.type === "azione") { const a = A(q.edit); return !!a && t === (a.t || "").trim() && q.due === q.due0 && q.rep === q.rep0 && q.stato === q.stato0
     && q.dur === a.dur && (q.nota || "") === (a.nota || "") && q.link === linkKey(a) && (q.rem || "") === (a.rem || "") && q.time === (a.time != null ? a.time : null); }
   if (q.type === "promemoria") { const p = PR(q.edit); return !!p && t === (p.t || "").trim() && q.due === q.due0 && q.rep === q.rep0
-    && (q.desc || "") === (p.desc || "") && q.time === promMin(p) && q.area === (p.area || "P") && !q.fatto; }
+    && (q.desc || "") === (p.desc || "") && q.time === (p.due ? promMin(p) : null) && !!q.senza === !p.due && q.area === (p.area || "P") && !q.fatto; }   // uno senza data non ha ora (20 dicembre 2026)
   return false; };
 let apriDopo = null;   // il tag di una cosa che sul dispositivo non c'è ancora: si riprova quando arrivano i dati da GitHub
 function apriNotifica(tag){
