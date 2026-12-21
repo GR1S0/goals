@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "d10aed4a3669";</script>
+<script>window.KAIROS_VER = "16c716ff0797";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -6892,9 +6892,13 @@ function statoA(x, v){ if (v === "raggiunto") { if (x.stato !== v || !x.raggiunt
 /* «Rimetti in corso»: dal dettaglio di un obiettivo raggiunto e dall'anello pieno nell'Archivio */
 function rimetti(id){ const g = G(id), x = g || M(id); if (!x) return; statoA(x, "in_linea"); if (g) g.proposto = completoG(g) ? "raggiunto" : "in_linea";
   K.suono.premi(); toast(g ? T("Di nuovo tra gli obiettivi", "Back with your goals") : T("Di nuovo tra i progetti", "Back with your projects")); render(); }
+/* 21 dicembre 2026: un blocco nasce già col suo id e col dispositivo che l'ha messo (dev). Prima li prendeva al salvataggio (collect), un attimo
+   dopo: se in quell'attimo partiva una lettura da Google, l'evento nasceva senza kblock, al giro dopo sembrava di un blocco tolto e veniva
+   cancellato, e l'azione usciva dal calendario senza dirlo. dove: {d} in questa settimana, {date} nelle altre */
+const bloccoNuovo = (a, dove, s) => ({id: newId("b"), dev: DEV, a: a.id, ...dove, s, dur: a.dur});
 function schedule(a, d, s){
   blocks = blocks.filter(b => !(b.a === a.id && a.stato === "da_ripianificare"));
-  blocks.push({a:a.id, d, s, dur:a.dur}); a.stato = "pianificata";
+  blocks.push(bloccoNuovo(a, {d}, s)); a.stato = "pianificata";
 }
 /* togliere un'azione dal calendario (5 dicembre 2026): spariscono i suoi blocchi da oggi in poi (gsync cancella
    l'evento su Google) e l'azione torna "da fare", con la sua scadenza. I blocchi passati restano come storia. */
@@ -6919,7 +6923,7 @@ function placeAt(a, date, s){
   const i = baseIdx(date);
   if (i >= 0) { schedule(a, i, s); return; }
   if (a.stato === "da_ripianificare") blocks = blocks.filter(b => b.a !== a.id);   // 14 dicembre 2026: il blocco saltato se ne va anche ripianificando in un'altra settimana (come in schedule): prima restava, e l'azione aveva due blocchi
-  FUT.push({a: a.id, date: key(date), s, dur: a.dur}); a.stato = "pianificata";
+  FUT.push(bloccoNuovo(a, {date: key(date)}, s)); a.stato = "pianificata";
 }
 /* «oggi» e il «+» del pannello: il primo posto libero dal giorno d (contato da lunedì di questa settimana) in avanti. Se quel giorno non ne
    ha più (la sera), è domani, anche quando domani è nella settimana dopo; n dice di quanti giorni si è andati avanti */
