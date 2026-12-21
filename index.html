@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "fae6d8032cb7";</script>
+<script>window.KAIROS_VER = "0b31a0d6e630";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -6770,6 +6770,7 @@ const ORFANI = [];
 function legami(){
   for (let i = milestones.length - 1; i >= 0; i--) if (milestones[i].goal && !G(milestones[i].goal)) milestones.splice(i, 1);
   milestones.forEach(m => { if (m.cliente && !C(m.cliente)) m.cliente = undefined; if (m.journey && !J(m.journey)) m.journey = undefined; });
+  goals.forEach(g => { const p = g.progetto && M(g.progetto); if (g.progetto && (!p || p.goal)) g.progetto = undefined; if (g.journey && !J(g.journey)) g.journey = undefined; });
   actions.forEach(a => { if (a.ms && !M(a.ms)) { a.ms = undefined; a.fase = undefined; } if (a.goal && !G(a.goal)) a.goal = undefined; });
   const solo = b => { if (A(b.a)) return true; if (b.gid && b.gcal) ORFANI.push([b.gcal, b.gid, "", 1]); return false; };
   blocks = blocks.filter(solo); for (let i = FUT.length - 1; i >= 0; i--) if (!solo(FUT[i])) FUT.splice(i, 1);
@@ -7398,7 +7399,7 @@ function bindCommon(){
   });
   $$("[data-go]").forEach(h => h.onclick = () => { const id = h.dataset.go; state.screen = "obiettivi";
     if (isProj(id)) { vt(1, "x", () => { state.gtab = "progetti"; state.gopen = false; state.projOpen = id; render(); }); return; }
-    state.gsel = id; state.gtab = "obiettivi"; state.gopen = true; render(); });
+    state.gsel = id; state.gtab = "obiettivi"; state.gopen = true; state.projOpen = null; render(); });
 }
 
 /* ================= Fasce del giorno (1 dicembre 2026): vivono in Kairos, non su Google Calendar =========
@@ -9206,13 +9207,19 @@ function renderNewGoal(){
     toast(T("Obiettivo creato · ora aggiungi le prime azioni", "Goal created · now add the first actions"));
   };
 }
+/* 21 dicembre 2026 (chiesto da Francesco): un obiettivo può stare dentro un progetto della sua area (g.progetto) o, se è Personale, dentro un
+   journey (g.journey); uno solo dei due, o niente. Nel foglio la scelta è "p:id" o "j:id" */
+const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: area === "P" ? journeys : []});
+const dentroOk = (v, area) => { const d = dentroDi(area), id = String(v || "").slice(2); return !!id && d[v[0]]?.some(x => x.id === id); };
+const dentroNome = g => g.progetto && isProj(g.progetto) ? [g.progetto, M(g.progetto).breve || M(g.progetto).titolo] : g.journey && J(g.journey) ? [g.journey, J(g.journey).nome] : null;
 /* crea l'obiettivo dal modulo completo o dal foglio del "+" (3 dicembre 2026) */
 function createGoal(n){
     const id = "g" + (++uid), titolo = n.titolo.trim();
     const num = parseInt(n.num, 10);
     goals.push({id, area:n.area, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo,
       misura: n.mis === "numero" && num > 0 ? {fatto:0, totale:num, unita:n.unita.trim() || "fatti"} : null,
-      perche:n.perche.trim(), cal:n.cal, stato:"in_linea", proposto:"in_linea", ore:[null, null, null, null]});
+      perche:n.perche.trim(), cal:n.cal, stato:"in_linea", proposto:"in_linea", ore:[null, null, null, null],
+      ...(dentroOk(n.dentro, n.area) ? {[n.dentro[0] === "p" ? "progetto" : "journey"]: n.dentro.slice(2)} : {})});
     n.ms.filter(m => m.t.trim()).forEach((m, i, list) => milestones.push({id:`${id}m${i}`, goal:id, titolo:m.t.trim(), da: i ? (fmtD(list[i-1].a) || ddMon(TD)) : ddMon(TD), a: fmtD(m.a) || SEASON.a, stato:"in_linea", futuro: i > 0}));
     return id;
 }
@@ -9280,7 +9287,7 @@ function renderGoalSide(){
     $("#day").innerHTML = `<div class="shd"><button class="ibtn" id="gx" title="${T("Chiudi", "Close")}">${I.x}</button></div>
       <div class="gdet">${G(id) ? goalDetail(G(id)) : M(id) ? msDetail(M(id)) : J(id) ? journeyDetail(J(id)) : clientDetail(C(id))}</div>`;
     $$("#day [data-g], #day [data-cl]").forEach(b => b.onclick = () => { const id = b.dataset.g || b.dataset.cl;
-      if (isProj(id)) { state.gopen = false; state.projOpen = id; state.screen = "obiettivi"; render(); return; }
+      if (isProj(id)) { state.gopen = false; state.projOpen = id; state.screen = "obiettivi"; state.gtab = "progetti"; render(); return; }
       state.gsel = id; state.addTo = null; state.msSel = null; render(); });
     $("#gx").onclick = closePanel; const bk = $("#bk"); if (bk) bk.onclick = closePanel;
     $$("[data-conf]").forEach(b => b.onclick = () => { const g = G(b.dataset.conf); g.stato = g.proposto; render(); });
@@ -9371,6 +9378,7 @@ function projDash(m, page){
       <section class="pcard"><div class="sect">Roadmap</div>${road}</section>
       <section class="pcard pside">${cl ? `<div class="ph">${T("Cliente", "Client")}</div><div class="cn">${esc(cl.nome)}</div><div class="cr">${T("Referente", "Contact")}: ${esc(cl.referente)}</div><button class="cl" data-cl="${cl.id}">${T("Apri il cliente", "Open client")}</button><hr>` : ""}<div class="ph">${T("Note", "Notes")}</div><textarea id="pnote" placeholder="${T("Accordi, materiali, cose da ricordare", "Agreements, materials, things to remember")}">${esc(m.note || "")}</textarea></section>
     </div>
+    ${(gs => gs.length ? `<div class="sect" style="margin:22px 0 10px">${T("Obiettivi", "Goals")}</div>${gs.map(g => goalRiga(g, "data-go")).join("")}` : "")(goals.filter(g => g.progetto === m.id && g.stato !== "abbandonato"))}
     <div class="sect" style="margin:22px 0 10px">${hasF ? T("Azioni per fase", "Actions by phase") : T("Azioni", "Actions")}</div>
     <div class="fcols">${cols}${state.newFase === m.id
       ? `<section class="fcol fnew"><input class="fi" id="fnt" placeholder="${hasF ? T("La fase, in breve", "The phase, in short") : T("La prima fase (prende le azioni che ci sono)", "The first phase (takes the existing actions)")}" autocomplete="off"><label>${T("fino al", "until")} <input class="fi" type="date" id="fna" value="${iso(end || addD(TD, 28))}"></label><div class="mnb"><button class="btn ann" data-fnx>${T("Annulla", "Cancel")}</button><button class="btn main" data-fnok>${T("Aggiungi", "Add")}</button></div></section>`
@@ -9450,7 +9458,7 @@ function goalDetail(g){
   const curId = ms.find(m => !["raggiunto","abbandonato"].includes(m.stato) && !m.futuro)?.id;
   const selId = state.msSel && ms.some(m => m.id === state.msSel) ? state.msSel : (curId || ms[0]?.id);
   return `<button class="back" id="bk">‹ ${T("Obiettivi", "Goals")}</button>
-    <div class="gk">${adot(g.area)}${AREA[g.area]} · ${esc(SEASON.nome)}<span style="margin-left:auto">${st(g.stato, STATI_OB)}</span></div>
+    <div class="gk">${adot(g.area)}${AREA[g.area]} · ${esc(SEASON.nome)}${(d => d ? ` · <button class="cl" data-cl="${esc(d[0])}">${esc(d[1])}</button>` : "")(dentroNome(g))}<span style="margin-left:auto">${st(g.stato, STATI_OB)}</span></div>
     <h2>${esc(g.titolo)}</h2>
     <p class="why">${esc(g.perche) || '<span style="color:var(--faint)">' + T("Nessun perché scritto.", "No why written yet.") + '</span>'}</p>
     ${g.cal ? `<p class="gcal">${T(`I blocchi vanno nel calendario <b>${esc(g.cal)}</b>`, `Blocks go in the <b>${esc(g.cal)}</b> calendar`)}</p>` : ""}
@@ -9479,14 +9487,18 @@ function msDetail(m){
     <div class="stats"><div><b>${d}/${t}</b><span>${esc(u)}</span></div><div><b>${ore(minsOf(a => a.ms === m.id)/60)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div><b>${showD(m.a)}</b><span>${T("consegna", "due")}</span></div></div>
     <div class="sect">${T("Azioni", "Actions")}</div>${msActs(m)}${viaBtn(m.goal ? "traguardo" : "progetto", m.id)}`;
 }
+/* un obiettivo in una riga, dentro il journey o il progetto di cui fa parte; at: come si apre da lì */
+const goalRiga = (g, at) => { const [d,t,u] = goalProgress(g); return `<button class="prow" ${at}="${g.id}"><span><b>${esc(g.titolo)}</b><small>${t ? `${d}/${t} ${esc(u)}` : T("ancora nessun traguardo", "no milestones yet")}</small></span>${st(g.stato, STATI_OB)}</button>`; };
 function journeyDetail(j){
-  const ps = milestones.filter(m => m.journey === j.id);
-  const week = minsOf(a => a.ms && M(a.ms).journey === j.id)/60;
+  const ps = milestones.filter(m => m.journey === j.id), gs = goals.filter(g => g.journey === j.id && g.stato !== "abbandonato");
+  const week = minsOf(a => { const g = goalOf(a); return g ? g.journey === j.id : !!a.ms && M(a.ms).journey === j.id; })/60;
   return `<button class="back" id="bk">‹ ${T("Indietro", "Back")}</button>
     <div class="gk">${adot("P")}${T("Personale", "Personal")} · Journey</div>
-    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Un percorso che porti avanti: i progetti che ne fanno parte.", "A path you are following: the projects that belong to it.")}</p>
-    <div class="stats"><div><b>${ps.length}</b><span>${ps.length===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
-    <div class="sect">${T("Progetti", "Projects")}</div>
+    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Un percorso che porti avanti: gli obiettivi e i progetti che ne fanno parte.", "A path you are following: the goals and projects that belong to it.")}</p>
+    <div class="stats"><div><b>${gs.length}</b><span>${gs.length===1?T("obiettivo", "goal"):T("obiettivi", "goals")}</span></div><div><b>${ps.length}</b><span>${ps.length===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
+    <div class="sect">${T("Obiettivi", "Goals")}</div>
+    ${gs.map(g => goalRiga(g, "data-g")).join("") || `<p class="why">${T("Nessun obiettivo ancora.", "No goals yet.")}</p>`}
+    <div class="sect" style="margin-top:22px">${T("Progetti", "Projects")}</div>
     ${ps.map(m => { const [d,t,u] = msProgress(m); return `<button class="prow" data-g="${m.id}"><span><b>${esc(m.titolo)}</b><small>${T("entro", "by")} ${showD(m.a)} · ${d}/${t} ${esc(u)}</small></span>${st(m.stato, STATI_OB)}</button>`; }).join("") || `<p class="why">${T("Nessun progetto ancora.", "No projects yet.")}</p>`}
     ${viaBtn("journey", j.id)}`;
 }
@@ -10126,7 +10138,7 @@ const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x =>
   return `<div class="invito"><p class="why">${frase}</p><button class="ghost" data-qnew="${tipo}">${ico}<span>${nuovo}<small>${cosa}</small></span></button></div>`; };
 const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per un journey
 const qDefaults = type => ({type, t:"", due: type === "traguardo" ? todayStr(14) : "", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
-  goal: (goals.find(g => g.stato !== "abbandonato") || goals[0] || {}).id, area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", jico:"route"});
+  goal: (goals.find(g => g.stato !== "abbandonato") || goals[0] || {}).id, area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", jico:"route"});
 /* modificare un'azione già creata (5 dicembre 2026): la stessa finestra del "+", già compilata */
 const linkKey = a => a.ms ? a.ms : a.goal ? "g:" + a.goal : "off:" + areaOf(a);
 const repKeyOf = r => !r || !r.unit ? "" : r.unit === "giorno" ? "g" : r.unit === "mese" ? "m" : r.unit === "anno" ? "a"
@@ -10160,7 +10172,7 @@ const URTI_L = {t: T("Il titolo", "The title"), titolo: T("Il titolo", "The titl
   rem: T("Il promemoria", "The reminder"), link: T("Di cosa fa parte", "What it's part of"), ms: T("Di cosa fa parte", "What it's part of"), dur: T("La durata", "The duration"), stato: T("Lo stato", "The status"), nota: T("La nota", "The note"), desc: T("La descrizione", "The description"),
   area: T("L'area", "The area"), perche: T("Il perché", "The why"), misura: T("La misura", "The measure"), cal: T("Il calendario", "The calendar"), da: T("L'inizio", "The start"), a: T("La fine", "The end"), date: T("Il momento in calendario", "The time in the calendar"),
   quando: T("Il giorno e l'ora", "The day and time"), loc: T("Il luogo", "The location"), busy: T("Occupato o libero", "Busy or free"), vis: T("La visibilità", "The visibility"), ans: T("La tua risposta", "Your answer"),
-  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("Il journey", "The journey"),
+  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("Il journey", "The journey"), progetto: T("Il progetto", "The project"),
   c: "La cifra", usd: "La cifra in dollari", ogni: "Ogni quanto", dom: "Di chi è", cat: "La categoria", data: "La prossima volta", d: "La data", m: "Il mese", y: "L'anno", at: "L'attività", cl: "Il cliente", con: "Il modo di pagare", avviso: "L'avviso", arch: "Se la paghi ancora", varia: "Se varia", bm: "Il mese"};
 const URTI_LUNGHI = ["nota", "desc", "perche"];
 /* un valore scritto per essere letto; undefined: non si sa dire in una parola, e l'avviso nomina solo il campo */
@@ -10174,7 +10186,7 @@ function urtoVal(k, v, x){
   if (k === "time") return hhmm(v); if (k === "dur") return dur(v); if (k === "stato") return STATI_AZ[v];
   if (k === "rep") { const r = REPS.find(y => y[0] === v); return r ? r[1] : undefined; } if (k === "rip") return repShort(v);
   if (k === "rem") { const r = [...REMS_T, ...REMS_D].find(y => y[0] === v); return r ? r[1] : undefined; }
-  if (k === "area") return AREA[v]; if (k === "cliente") return (C(v) || {}).nome; if (k === "journey") return (J(v) || {}).nome;
+  if (k === "area") return AREA[v]; if (k === "cliente") return (C(v) || {}).nome; if (k === "journey") return (J(v) || {}).nome; if (k === "progetto") return (M(v) || {}).titolo;
   if (URTI_LUNGHI.includes(k)) return mdPiano(v);
   return typeof v === "object" || typeof v === "boolean" ? undefined : String(v);
 }
@@ -10488,11 +10500,14 @@ const delAz = (k, id) => k === "azione" ? actions.filter(a => a.id === id) : k =
 function delDice(k, id){
   const via = new Set(delAz(k, id).map(a => a.id)), n = via.size, b = allBlocks().filter(x => via.has(x.a)).length, pr = milestones.filter(m => m[k] === id).length;
   if (k === "azione") return [b ? T(` sparisce, con ${b === 1 ? "il suo blocco" : `i suoi ${b} blocchi`} nel calendario.`, ` will be deleted, with its ${b === 1 ? "block" : `${b} blocks`} on the calendar.`) : T(" sparisce.", " will be deleted."), ""];
-  if (k === "journey" || k === "cliente") return [T(" sparisce.", " will be deleted."), pr ? T(pr === 1 ? "Il suo progetto resta." : `I suoi ${pr} progetti restano.`, pr === 1 ? "Its project stays." : `Its ${pr} projects stay.`) : ""];
+  const ob = k === "progetto" || k === "journey" ? goals.filter(g => g[k] === id).length : 0;   // gli obiettivi dentro un progetto o un journey restano
+  if (k === "journey" || k === "cliente") { const c = [ob && T(ob === 1 ? "il suo obiettivo" : `i suoi ${ob} obiettivi`, ob === 1 ? "its goal" : `its ${ob} goals`), pr && T(pr === 1 ? "il suo progetto" : `i suoi ${pr} progetti`, pr === 1 ? "its project" : `its ${pr} projects`)].filter(Boolean).join(T(" e ", " and "));
+    return [T(" sparisce.", " will be deleted."), c ? c[0].toUpperCase() + c.slice(1) + T(ob + pr === 1 ? " resta." : " restano.", ob + pr === 1 ? " stays." : " stay.") : ""]; }
   const ms = k === "obiettivo" ? milestones.filter(m => m.goal === id).length : 0;
   const con = [ms && T(ms === 1 ? "il suo traguardo" : `i suoi ${ms} traguardi`, ms === 1 ? "its milestone" : `its ${ms} milestones`), n && T(n === 1 ? "la sua azione" : `le sue ${n} azioni`, n === 1 ? "its action" : `its ${n} actions`)].filter(Boolean).join(T(" e ", " and "));
   return [con ? T(` sparisce, con ${con}.`, ` will be deleted, with ${con}.`) : T(" sparisce.", " will be deleted."),
-    b ? T(b === 1 ? "Dal calendario esce 1 blocco." : `Dal calendario escono ${b} blocchi.`, b === 1 ? "1 block leaves the calendar." : `${b} blocks leave the calendar.`) : ""];
+    [b ? T(b === 1 ? "Dal calendario esce 1 blocco." : `Dal calendario escono ${b} blocchi.`, b === 1 ? "1 block leaves the calendar." : `${b} blocks leave the calendar.`) : "",
+      ob ? T(ob === 1 ? "Il suo obiettivo resta." : `I suoi ${ob} obiettivi restano.`, ob === 1 ? "Its goal stays." : `Its ${ob} goals stay.`) : ""].filter(Boolean).join(" ")];
 }
 function delFai(k, id){
   const via = new Set(delAz(k, id).map(a => a.id));
@@ -10608,11 +10623,13 @@ function renderQuickAdd(){
       <div class="qlab">${T("Entro", "Due by")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>`
     : q.type === "obiettivo" ? `<input class="qin" id="qt" placeholder="${T(`Cosa vuoi ottenere entro il ${showD(SEASON.a)}?`, `What do you want to achieve by ${showD(SEASON.a)}?`)}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
+      ${(() => { const d = dentroDi(q.area), op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${q.dentro === k + ":" + x.id ? "selected" : ""}>${l}</option>`; if (!dentroOk(q.dentro, q.area)) q.dentro = "";
+        return `<div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qdentro"><option value="">${q.area === "P" ? T("Nessun progetto o journey", "No project or journey") : T("Nessun progetto", "No project")}</option>${d.p.length ? `<optgroup label="${T("Progetti", "Projects")}">${d.p.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="Journey">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}</select>`; })()}
       <div class="qlab">${T("Come lo misuri", "How you measure it")}</div>${chips("mis", [["traguardi", T("Con i traguardi", "With milestones")], ["numero", T("Con un numero", "With a number")]])}
       ${q.mis === "numero" ? `<div class="qrow"><input class="qsel num" id="qnum" type="number" min="1" placeholder="10" value="${esc(q.num)}"><input class="qsel" id="qunit" placeholder="${T("video, clienti, km…", "videos, clients, km…")}" value="${esc(q.unita)}" autocomplete="off"></div>` : ""}`
     : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("Il percorso, per esempio: Corpo e testa", "The path, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
       <div class="qlab">${T("Icona", "Icon")}</div><div class="qchips qicons">${JICONS.map(k => `<button data-qk="jico" data-qv="${k}" class="${q.jico === k ? "on" : ""}" aria-label="${k}">${ICO(k, 18, 1.8)}</button>`).join("")}</div>
-      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Un journey è personale: raccoglie i progetti personali, come il cliente per il lavoro.", "A journey is personal: it gathers personal projects, the way a client does for work.")}</p>`
+      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Un journey è personale: raccoglie obiettivi e progetti personali, come il cliente per il lavoro.", "A journey is personal: it gathers personal goals and projects, the way a client does for work.")}</p>`
     : `<input class="qin" id="qt" placeholder="${T("Cosa devi consegnare?", "What do you need to deliver?")}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
       ${q.area === "L" ? `<div class="qlab">${T("Cliente", "Client")}</div><select class="qsel" id="qcl"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${q.cliente === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select>`
@@ -10675,6 +10692,7 @@ function renderQuickAdd(){
   const qn = $("#qnum"); if (qn) qn.oninput = e => { q.num = e.target.value; };
   const qu = $("#qunit"); if (qu) { qu.oninput = e => { q.unita = e.target.value; }; qu.onkeydown = e => { if (e.key === "Enter") save(e.metaKey || e.ctrlKey); }; }
   const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; };
+  const qde = $("#qdentro"); if (qde) qde.onchange = e => { q.dentro = e.target.value; };
   const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; };
   // 9 dicembre 2026: in Modifica anche durata e stato (e cosa aspetti, se è in attesa)
   $$("#qsheet [data-qdur]").forEach(b => b.onclick = () => { q.dur = +b.dataset.qdur; K.suono.scelta(1, 1.3); render(); });
@@ -10736,7 +10754,7 @@ function renderQuickAdd(){
     if (q.type === "progetto" && !q.due) { sh.querySelector("[data-qpick]").click(); return; }
     const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico}), journeys[journeys.length - 1].id)
       : q.type === "obiettivo"
-      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, ms: []})
+      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, dentro: q.dentro, ms: []})
       : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.area === "P" ? q.journey : "", consLbl: q.due, az: []});
     state.qadd = null;
     if (andOpen) { K.suono.premi(); guardForm(() => openItem(id)); return; }
