@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "bd8ffbfa364e";</script>
+<script>window.KAIROS_VER = "d10aed4a3669";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1199,9 +1199,11 @@ body .ev.k.cc.fatta[data-fam]{background:color-mix(in srgb,var(--c) 8%,transpare
 .capp .tl:not(.ro) .ev{cursor:pointer}
 /* 5 dicembre 2026: mentre disegni un evento la croce resta ovunque; a scheda aperta l'evento nuovo ha la manina e si sposta trascinandolo */
 body.kdraw,body.kdraw *{cursor:crosshair !important}
-.capp .ev.g.kdrag{z-index:103 !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}   /* 7 dicembre 2026: l'evento che stai trascinando */
-body.light .capp :is(.ev.g.cc,.ev.g).kdrag:not(.ghost):not(.da_ripianificare):not(.fatta){box-shadow:0 4px 12px rgba(20,20,32,.16),0 1px 3px rgba(20,20,32,.10) !important}
+.capp .ev:is(.g,.k).kdrag{z-index:103 !important;box-shadow:0 8px 22px rgba(0,0,0,.38) !important}   /* 7 dicembre 2026: l'evento che stai trascinando; dal 21 dicembre anche il blocco che stai allungando */
+body.light .capp :is(.ev.g.cc,.ev.g,.ev.k.cc).kdrag:not(.ghost):not(.da_ripianificare):not(.fatta){box-shadow:0 4px 12px rgba(20,20,32,.16),0 1px 3px rgba(20,20,32,.10) !important}
 .ev.nev.nmov{pointer-events:auto} .capp .tl:not(.ro) .ev.nev.nmov,.capp .tl:not(.ro) .ev.nev.nmov *{cursor:grab} body.kmove,body.kmove *{cursor:grabbing !important}
+/* 21 dicembre 2026: sui bordi sopra e sotto di un evento la freccia doppia dice che lo allunghi o lo accorci (evBordi) */
+.capp .tl .ev.evrs.evrs,.capp .tl .ev.evrs.evrs *,body.kmove.krs.krs,body.kmove.krs.krs *{cursor:ns-resize !important}
 .ev.nev{z-index:103 !important;pointer-events:none;color:var(--ink);box-shadow:0 10px 26px rgba(10,10,14,.5),0 0 0 2px var(--lav)}
 .ev.nev[data-fam=P]{box-shadow:0 10px 26px rgba(10,10,14,.5),0 0 0 2px var(--pers)}
 .ev .n .ico{vertical-align:-1px;margin-right:4px;opacity:.85} .ev .tm .ico{vertical-align:-1px;margin-left:5px;opacity:.9}
@@ -6050,19 +6052,20 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
     const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span></button>`;
     const tb = (k, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${IC[k]}${n}</button>`;
+    const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola;   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
     const ps = prossimi(), fine = new Date(TODAY); fine.setDate(fine.getDate() + 29);
-    face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${S.pr ? "withday" : ""}">
+    face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${pr ? "withday" : ""}">
       <div class="ntb"><span class="ntl"></span>
         <button class="ibtn ntsb" data-fpin="l" title="${S.pl ? "Chiudi la barra" : "Tienila aperta"}" aria-label="Barra delle pagine">${H.PANEL(true, S.pl, 18)}</button>
         <button class="ibtn ntk" data-face="kai" title="Apri Kairos Goals" aria-label="Apri Kairos Goals">${H.KAI}</button>
         <button class="ibtn ntk ntc" data-face="cal" title="Apri Kairos Calendar" aria-label="Apri Kairos Calendar">${H.CAL31}</button>
-        <span class="sp"></span>${fsel}
-        <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>
+        <span class="sp"></span>${sola ? "" : `${fsel}
+        <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
       </div>
-      ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr ? "" : `<span class="nbedge r"></span>`}
+      ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
       <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">F</span>`, "av")}</nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
-      <aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>
+      ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
       <nav class="ftab">${tb("pan", "Panoramica")}${tb("ent", "Entrate")}<button class="mid" data-add aria-label="Aggiungi"><span>${IC.plus}</span></button>${tb("spese", "Ricorrenti")}${tb("tasse", "Tasse")}</nav>
     </div>`;
@@ -7499,9 +7502,9 @@ function timeline(d, H, opts={}){
      Tutti e due hanno il titolo e l'orario intero. Prima il blocco usciva dal fondo della giornata */
   const gOk = e => !longEv(e) && okArea(e.acc) && !calHidden(calOfEvent(e)) && (e.me !== false || state.board === "tutto");
   const gDiv = (e, top, mins, tail) => { const h = Math.max(EVMIN, mins/60*H-1);
-    return `<div class="ev g ${evCls(e)} ${tail ? "tail" : ""} ${evPast(e) ? "past" : ""} ${e.me === false ? "ghost" : evSt(e)} ${mins <= 45 ? "sh" : ""} ${state.evDraft && state.evDraft.ref === gevents.indexOf(e) ? "editing" : ""}" data-gi="${gevents.indexOf(e)}" title="${esc(calName(calOfEvent(e)))}${e.me === false ? T(" · senza di te", " · without you") : ""}" data-fam="${calFam(calOfEvent(e))}" style="top:${(top-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(top/15)};--c:${calCol(calOfEvent(e))}">${evIn(emo(e) + esc(e.t), evAt(e).s, e.dur, h)}${tfold(e)}</div>`; };
-  const ev = gevents.filter(e => gOk(e) && evAt(e).d === d).map(e => gDiv(e, evAt(e).s, Math.min(e.dur, 1440 - evAt(e).s))).join("")
-    + gevents.filter(e => gOk(e) && evAt(e).d === d - 1 && evAt(e).s + e.dur > 1440).map(e => gDiv(e, 0, evAt(e).s + e.dur - 1440, true)).join("");
+    return `<div class="ev g ${evCls(e)} ${tail ? "tail" : ""} ${evPast(e) ? "past" : ""} ${e.me === false ? "ghost" : evSt(e)} ${mins <= 45 ? "sh" : ""} ${state.evDraft && state.evDraft.ref === gevents.indexOf(e) ? "editing" : ""}" data-gi="${gevents.indexOf(e)}" title="${esc(calName(calOfEvent(e)))}${e.me === false ? T(" · senza di te", " · without you") : ""}" data-fam="${calFam(calOfEvent(e))}" style="top:${(top-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(top/15)};--c:${calCol(calOfEvent(e))}">${evIn(emo(e) + esc(e.t), evAt(e).s, evAt(e).dur, h)}${tfold(e)}</div>`; };
+  const ev = gevents.filter(e => gOk(e) && evAt(e).d === d).map(e => gDiv(e, evAt(e).s, Math.min(evAt(e).dur, 1440 - evAt(e).s))).join("")
+    + gevents.filter(e => gOk(e) && evAt(e).d === d - 1 && evAt(e).s + evAt(e).dur > 1440).map(e => gDiv(e, 0, evAt(e).s + evAt(e).dur - 1440, true)).join("");
   const kb = blocks.map((b,i) => [b,i]).filter(([b]) => b.d === d && okArea(areaOf(A(b.a))) && !calHidden(calOfAction(A(b.a)))).map(([b,i]) => {
     const a = A(b.a), h = Math.max(EVMIN, b.dur/60*H - 1), kc = CMODE.v === "aree" ? areaColor(areaOf(a)) : calCol(calOfAction(a));
     return `<div class="ev k ${b.dur <= 45 ? "sh" : ""} ${a.stato} ${isOff(a)?"off":""} ${state.sel===i?"sel":""} cc" draggable="true" data-b="${i}" title="${esc(calOfAction(a))}" data-fam="${calFam(calOfAction(a))}" style="top:${(b.s-START*60)/60*H + 1}px;height:${h}px;z-index:${Math.round(b.s/15)};--c:${kc}">${evIn(emo(a) + esc(a.t), b.s, b.dur, h)}</div>`;
@@ -7860,8 +7863,8 @@ function renderCalFace(){
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
   const ntk = `<button class="ibtn ntk" data-flip title="${T("Apri Kairos Goals", "Open Kairos Goals")}" aria-label="${T("Apri Kairos Goals", "Open Kairos Goals")}">${FIN_KAI}</button>${FINBTN()}`;
-  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>`}${ntrs}</div>` : "";
-  $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
+  const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}${state.calScreen && SHEAD.v === "c" ? `<button class="ibtn ntback" data-calback title="${T("Torna al Calendario", "Back to Calendar")}">${ICO("al", 15, 1.9)}${T("Calendario", "Calendar")}</button>` : ""}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>${ntrs}`}</div>` : "";   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo neanche il pulsante e il bordo di «Da ripianificare»; state.rsbOpen non si tocca
+  $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen && !state.calScreen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
     <header class="top"><h1>${calTitle()}</h1>${chip}<span class="sp"></span>
       ${NB ? "" : ph ? `${state.cbar === "c" ? `<button class="ibtn todayic" data-nav="0" title="${T("Oggi", "Today")}" aria-label="${T("Torna a oggi", "Back to today")}">${TODAYIC()}</button>` : ""}<button class="ibtn csb2 csrch" data-csearch title="${T("Cerca", "Search")}" aria-label="${T("Cerca", "Search")}">${SRCH(25)}</button><button class="ibtn csb2" data-cset title="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 20, 1.7)}</button>`
       : NTSQ() + CVSEL(v)}
@@ -8134,8 +8137,9 @@ const emoK = e => { if (EMS.has(e)) return EMS.get(e); let k = 1;
     if (b >= 0) { const mx = Math.max(rt - l + 1, b - t + 1) / S, cov = px / S / S, hull = hullArea(pts) / S / S, p = Math.pow(Math.sqrt(hull), .7) * Math.pow(Math.sqrt(cov), .3);
       k = Math.max(.8, Math.min(.79 / p, 1.08, .92 / mx)); } } catch (er) {}
   if (!(k > .5 && k < 1.5)) k = 1; EMS.set(e, k); return k; };
+const evNL = hpx => Math.max(1, phoneMQ.matches ? Math.floor((hpx - EVP[0] - EVP[2] - 16) / 16.5) : Math.floor((hpx - EVP[0] - EVP[2] - 15) / 15.6));   // quante righe di titolo ci stanno
 const evIn = (tit, s, dur, hpx) => { const m = /^<span class="emo">([\s\S]*?)<\/span>/.exec(tit); if (m) tit = tit.slice(m[0].length);
-  return `${m ? `<span class="emo" style="--ek:${emoK(m[1]).toFixed(3)}">${m[1]}</span>` : ""}<div class="n" style="--nl:${Math.max(1, phoneMQ.matches ? Math.floor((hpx - EVP[0] - EVP[2] - 16) / 16.5) : Math.floor((hpx - EVP[0] - EVP[2] - 15) / 15.6))}">${tit}</div><div class="tm">${hrange(s, endM(s, dur))}</div>`; };   // 7 dicembre 2026: l'emoji davanti al titolo esce dal titolo, in una colonna sua · 2 dicembre 2026: un evento corto occupa comunque due righe, così titolo e orario si leggono senza cliccare
+  return `${m ? `<span class="emo" style="--ek:${emoK(m[1]).toFixed(3)}">${m[1]}</span>` : ""}<div class="n" style="--nl:${evNL(hpx)}">${tit}</div><div class="tm">${hrange(s, endM(s, dur))}</div>`; };   // 7 dicembre 2026: l'emoji davanti al titolo esce dal titolo, in una colonna sua · 2 dicembre 2026: un evento corto occupa comunque due righe, così titolo e orario si leggono senza cliccare
 function wdOf(d){ return ((d % 7) + 7) % 7; }   // 10 dicembre 2026: d conta da lunedì di questa settimana; per gli altri giorni serve il giorno della settimana
 const inFascia = (d, s) => wdOf(d) < 5 && FASCE.some(f => s >= f.a * 60 && s < f.b * 60);
 /* 4 dicembre 2026 · un evento che si ripete va su Google come serie (RRULE, senza fine): con Google Meet, Google dà un solo link
@@ -8165,9 +8169,9 @@ function mvDone(how){ const m = state.mvAsk; if (!m) return; state.mvAsk = null;
   const i = gFind(m.ev), x = gevents[i]; if (!x) { render(); return; }   // 13 dicembre 2026: l'evento della domanda, non il posto dove stava (cambia a ogni rilettura da Google)
   if (how === "edit" || (x.rep === "serie" && x.series) || (x.guests || []).length) {
     const dr = {...newDraft(x.d, x.s, x.dur), ...JSON.parse(JSON.stringify(x)), cal: calOfEvent(x), ref: i}; dr._o = evDsig(dr);
-    Object.assign(dr, {d: m.d, s: m.s, mv: true}); if (how !== "edit") Object.assign(dr, {ask: "save", scope: "uno"});
+    Object.assign(dr, {d: m.d, s: m.s, dur: m.dur, mv: true}); if (how !== "edit") Object.assign(dr, {ask: "save", scope: "uno"});
     state.evDraft = dr; state.exScroll = 0; state.evFocus = false; state.evAnim = true; render(); return; }
-  x.d = m.d; x.s = m.s; render(); }
+  x.d = m.d; x.s = m.s; x.dur = m.dur; render(); }
 /* 7 dicembre 2026: le domande mettono il fuoco sul pulsante giusto (Invio lo preme) senza l'anello blu del browser;
    l'anello torna, viola, quando ti muovi coi tasti */
 /* 7 dicembre 2026: "oggi, lunedì 7 dicembre · 12:00 – 13:00", il giorno per esteso */
@@ -8183,12 +8187,58 @@ addEventListener("pointerdown", e => { if (!state.mvAsk || e.target.closest("#mv
   const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 400);
   mvShake(); }, true);
 addEventListener("keydown", e => { if (state.mvAsk && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); mvShake(); } }, true);
+/* 21 dicembre 2026 (Francesco, dalla Bacheca) · sul Mac un evento o il blocco di un'azione si allunga e si accorcia dai bordi: quello sopra sposta
+   l'inizio, quello sotto la fine, a quarti d'ora. Basta passarci sopra (freccia doppia), senza cliccare prima. Un evento chiede «Stai ancora
+   modificando?» come quando lo sposti; un blocco cambia subito, come quando lo sposti, e la durata dell'azione resta quella che era.
+   Gli eventi in cui sei solo invitato e quelli di tutto il giorno non hanno bordi. Un evento che passa mezzanotte si allunga in alto dal primo
+   pezzo e in basso dal secondo */
+const EVB = 6;   // quanto è alto, in px, il bordo che si prende
+const evLato = (el, e) => { const g = el.dataset.gi != null, x = g ? gevents[+el.dataset.gi] : blocks[+el.dataset.b], tail = el.classList.contains("tail");
+  if (!x || state.evDraft || state.mvAsk || g && (x.allDay || x.guest)) return "";
+  const r = el.getBoundingClientRect();
+  return !tail && e.clientY - r.top < EVB ? "su" : r.bottom - e.clientY <= EVB && (tail || x.s + x.dur <= 1440) ? "giu" : ""; };
+function evBordo(el, lato, y0){
+  const g = el.dataset.gi != null, x = g ? gevents[+el.dataset.gi] : blocks[+el.dataset.b], tail = el.classList.contains("tail"), H = +el.parentElement.dataset.h;
+  const s0 = x.s, f0 = x.s + x.dur, n = el.querySelector(".n"), tms = g ? $$(`.capp .tl .ev[data-gi="${el.dataset.gi}"] .tm`) : [el.querySelector(".tm")];
+  let sc = el.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+  if (sc === document.body) sc = null;
+  const st0 = sc ? sc.scrollTop : 0; let s = s0, f = f0, cy = y0, raf = 0;
+  document.body.classList.add("kmove", "krs"); el.classList.add("kdrag");
+  const place = () => { const k = Math.round((cy - y0 + (sc ? sc.scrollTop - st0 : 0)) / H * 60 / 15) * 15;
+    if (lato === "su") s = Math.max(TL0*60, Math.min(Math.max(s0, f0 - 15), s0 + k));   // resta almeno un quarto d'ora
+    else f = Math.max(tail ? 1440 + 15 : Math.min(f0, s0 + 15), Math.min(tail ? s0 + 1440 - 15 : TL1*60, f0 + k));
+    const m = tail ? f - 1440 : Math.min(f, 1440) - s, h = Math.max(EVMIN, m / 60 * H - 1);
+    el.style.top = `${tail ? 1 : (s - TL0*60) / 60 * H + 1}px`; el.style.height = `${h}px`; el.classList.toggle("sh", m <= 45); if (n) n.style.setProperty("--nl", evNL(h));
+    tms.forEach(t => { if (t) t.textContent = hrange(s, endM(s, f - s)); }); };
+  const auto = () => { raf = 0; if (!sc) return; const r = sc.getBoundingClientRect(), v = cy < r.top + 48 ? -Math.ceil((r.top + 48 - cy) / 5) : cy > r.bottom - 48 ? Math.ceil((cy - r.bottom + 48) / 5) : 0; if (!v) return;
+    const b = sc.scrollTop; sc.scrollTop += v; if (sc.scrollTop !== b) place(); raf = requestAnimationFrame(auto); };
+  return {
+    move(ny) { cy = ny; place(); if (!raf) raf = requestAnimationFrame(auto); },
+    end(cancel) { cancelAnimationFrame(raf); document.body.classList.remove("kmove", "krs"); el.classList.remove("kdrag");
+      const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 0);
+      const j = g ? gFind(x) : blocks.indexOf(x);   // se nel frattempo Google l'ha tolto o cambiato, non si tocca niente
+      if (cancel || j < 0 || (s === s0 && f === f0)) { render(); return; }
+      state.sel = null; K.suono.posato();
+      if (g) state.mvAsk = {i: j, ev: gevents[j], d: x.d, s, dur: f - s}; else { x.s = s; x.dur = f - s; }
+      render(); } }; }
+function evBordi(){
+  $$(".capp .tl:not(.ro) :is(.ev.g[data-gi]:not(.ghost), .ev.k[data-b])").forEach(el => {
+    const segna = e => { const l = e.pointerType !== "touch" && !document.body.classList.contains("kmove") ? evLato(el, e) : ""; el.classList.toggle("evrs", !!l); if (el.dataset.b != null) el.draggable = !l; return l; };
+    el.addEventListener("pointermove", segna);
+    el.addEventListener("pointerleave", () => { el.classList.remove("evrs"); if (el.dataset.b != null) el.draggable = true; });
+    el.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || e.pointerType === "touch") return; const lato = segna(e); if (!lato) return;
+      e.preventDefault(); const y0 = e.clientY; let g = null;
+      const mv = ev => { if (!g) { if (Math.abs(ev.clientY - y0) < 4) return; g = evBordo(el, lato, y0); } g.move(ev.clientY); };
+      const up = ev => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (g) g.end(ev.type === "pointercancel"); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); }); });
+}
 function bindCreate(){
   { const o = $("#mvask"); if (o) o.remove(); }
   if (state.mvAsk) { const m = state.mvAsk, x = gevents[m.i = gFind(m.ev)];
     if (!x || !$(`.capp .tl:not(.ro) [data-gi="${m.i}"]`)) setTimeout(() => mvDone("save"));
     else { document.body.insertAdjacentHTML("beforeend", `<div class="mvask" id="mvask" role="alertdialog" aria-labelledby="mvaskt"><div class="exconfb cdel"><b id="mvaskt">${T("Stai ancora modificando?", "Still editing?")}</b>
-      <p class="exn"><span>${T("Hai spostato «", "You moved “")}</span><span class="nt">${esc(x.t)}</span><span>${T("»", "”")}</span><span class="rest">${T(" a ", " to ")}${mvWhenB(m.d, m.s, x.dur)}.</span></p>
+      <p class="exn"><span>${m.dur > x.dur ? T("Hai allungato «", "You extended “") : m.dur < x.dur ? T("Hai accorciato «", "You shortened “") : T("Hai spostato «", "You moved “")}</span><span class="nt">${esc(x.t)}</span><span>${T("»", "”")}</span><span class="rest">${m.dur !== x.dur ? ": " : T(" a ", " to ")}${mvWhenB(m.d, m.s, m.dur)}.</span></p>
       <div class="exconfa big xl"><button class="btn ptxt" data-mv="edit">${T("Continua a modificare", "Keep editing")}</button><button class="btn main" data-mv="save">${T("Salva", "Save")}</button></div></div></div>`); fitExn($("#mvask"));
       $$("#mvask [data-mv]").forEach(bt => bt.onclick = e => { e.stopPropagation(); K.suono.premi(); mvDone(bt.dataset.mv); });
       requestAnimationFrame(() => { const bm = $("#mvask .btn.main"); if (bm) kFocus(bm); }); } }
@@ -8264,10 +8314,10 @@ function bindCreate(){
         const k = ev2 => { ev2.stopPropagation(); ev2.preventDefault(); }; addEventListener("click", k, {capture: true, once: true}); setTimeout(() => removeEventListener("click", k, true), 0);   // col dito il clic non arriva (touchend fermato): niente attesa, se no si perdeva un tocco veloce su Salva
         if (cancel || (d === d0 && s1 === s0)) { render(); return; }
         const j = gFind(x); if (j < 0) { render(); return; }   // 13 dicembre 2026: l'evento non c'è più (tolto su Google mentre lo trascinavi)
-        state.sel = null; state.mvAsk = {i: j, ev: gevents[j], d, s: s1}; K.suono.posato(); render(); } }; };
+        state.sel = null; state.mvAsk = {i: j, ev: gevents[j], d, s: s1, dur: gevents[j].dur}; K.suono.posato(); render(); } }; };
   $$(".capp .tl:not(.ro) .ev.g[data-gi]:not(.ghost):not(.tail)").forEach(el => {
     el.addEventListener("pointerdown", e => {
-      if (e.button !== 0 || e.pointerType === "touch" || state.evDraft || state.mvAsk) return;
+      if (e.button !== 0 || e.pointerType === "touch" || state.evDraft || state.mvAsk || evLato(el, e)) return;   // sul bordo si allunga, non si sposta (evBordi)
       const x = gevents[+el.dataset.gi]; if (!x || x.allDay || x.guest) return;
       e.preventDefault();
       const x0 = e.clientX, y0 = e.clientY; let g = null;
@@ -8287,6 +8337,7 @@ function bindCreate(){
       const end = ev => { off(); if (g) { ev.preventDefault(); g.end(ev.type === "touchcancel"); } };
       addEventListener("touchmove", mv, {passive: false}); addEventListener("touchend", end); addEventListener("touchcancel", end); }, {passive: true});
     el.addEventListener("contextmenu", e => e.preventDefault()); });
+  evBordi();
   // un evento di Google si apre nella stessa scheda
   $$(".capp .ev.g[data-gi], .capp .adev[data-gi], .capp .sev[data-gi], .capp .mi[data-gi]").forEach(el => el.onclick = e => { e.stopPropagation(); gevOpen(+el.dataset.gi); });
 }
@@ -8709,24 +8760,27 @@ function renderKaiFace(){
   const KNB = KBAR.v === "notion" && !phoneMQ.matches; document.body.classList.toggle("nbar", KNB); document.body.classList.toggle("nowl", NOWL.v === "notion");
   /* 5 dicembre 2026, prova: Kairos con la stessa struttura del Calendario. La barra delle sezioni ha i nomi scritti; chiusa sparisce
      e scivola fuori da sinistra passandoci sopra. La giornata c'è in ogni pagina: chiusa esce da destra, il pulsante resta sempre lì */
-  const withDay = !withDet && (KNB ? !!state.right || (projPage && state.projDay) : ((state.screen === "piano" && state.right) || (projPage && state.projDay)));
+  /* 21 dicembre 2026 (Francesco, dalla Bacheca): in Impostazioni e nel Profilo niente giornata a destra, né pulsante, né bordo che la chiama, né filtro.
+     state.right non si tocca: uscendo torna com'era */
+  const sola = ["impostazioni", "profilo"].includes(state.screen);
+  const withDay = !withDet && !sola && (KNB ? !!state.right || (projPage && state.projDay) : ((state.screen === "piano" && state.right) || (projPage && state.projDay)));
   const ksbOpen = state.ksbOpen ?? LS("kairos-ksb", "open") === "open";
   const nl = l => KNB ? `<span class="nl">${l}</span>` : "";
   /* 5 dicembre 2026: l'icona del Calendario ridotta all'essenziale, la cornice del foglio senza fascia col 31 centrato a occhio;
      stessa larghezza, tratto e angoli dell'icona della barra laterale, così hanno lo stesso peso */
   const CAL31 = FIN_31;
-  const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button></div>` : "";
-  $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet ? `<span class="nbedge r"></span>` : ""}
+  const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${sola ? "" : `${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button>`}</div>` : "";
+  $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet && !sola ? `<span class="nbedge r"></span>` : ""}
     <nav class="rail">${NAV.map(([k,l,ic]) => `<button class="nav ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${k==="azioni"&&ripCount()?`<span class="b"></span>`:""}</button>`).join("")}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 18, 1.7)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(28)}${nl(T("Profilo", "Profile"))}</button></nav>
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
-    <aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>
+    ${sola ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
     <nav class="tabbar t3"><button class="${state.screen !== "scadenze" ? "on" : ""}" data-s="home">${ICO("home", 20, 1.8)}Home</button><button class="fab" data-qadd aria-label="${T("Aggiungi", "Add")}">${ICO("plus", 24, 2.4)}</button><button class="${state.screen === "scadenze" ? "on" : ""}" data-s="scadenze">${ICO(DUEIC.v, 20, 1.8)}${T("Scadenze", "Deadlines")}${(n => n ? `<i class="bdg">${n}</i>` : "")(dueList().filter(a => dueDays(a) <= 0).length + promList().filter(p => promDays(p) <= 0).length)}</button></nav>
   </div>`;
   ({impostazioni:renderSettings, profilo:renderProfile, home:renderHome, ripianifica:() => renderActions(true), scadenze:renderDue, piano:renderPlan, obiettivi: projPage ? renderProjPage : renderGoals, azioni:renderActions, revisione:renderReview})[state.screen]();
   if (state.qadd) renderQuickAdd();
   if (projOn && !projPage) renderProjModal();
-  if (withDay || (KNB && !withDet)) renderDay();
+  if (withDay || (KNB && !withDet && !sola)) renderDay();
   if (withDet) { renderGoalSide(); placePeek(); }
   placeFab();
   state.peekIn = false;
@@ -8777,7 +8831,7 @@ const actRow = a => `<div class="act" draggable="true" data-a="${a.id}" title="$
    al campo apre la creazione completa col nome già scritto e l'obiettivo, il traguardo o la fase già scelti (azDettagli) */
 const aaIn = id => `<span class="aain"><input class="fi" id="${id}" placeholder="${T("Nuova azione", "New action")}" autocomplete="off"><button type="button" class="aago" data-aago="${id}" data-tip="${T("Apri i dettagli", "Open details")}" aria-label="${T("Apri i dettagli", "Open details")}">${ICO("ar", 15, 2)}</button></span>`;
 const aaDur = id => `<select class="fi dur" id="${id}" aria-label="${T("Durata", "Duration")}">${DURS.map(([v, l]) => `<option value="${v}" ${v===60?"selected":""}>${l}</option>`).join("")}</select>`;
-/* dove nasce un'azione scritta nella colonna «key»: obiettivo (va nel traguardo in corso, se c'è), progetto o «il resto» */
+/* dove nasce un'azione scritta nella colonna «key»: obiettivo (va nel traguardo in corso, se c'è) o «il resto» */
 const planLink = key => { if (key.startsWith("off")) return "off:" + (key.slice(4) || (state.filter === "L" || state.filter === "P" ? state.filter : "P"));
   if (!G(key)) return key; const cur = milestones.find(m => m.goal === key && !["raggiunto","abbandonato"].includes(m.stato) && !m.futuro); return cur ? cur.id : "g:" + key; };
 function azDettagli(inp){
@@ -8791,7 +8845,7 @@ function azDettagli(inp){
 const actList = (key, open) => { return `${open.map(actRow).join("")}${state.addTo === "plan:" + key
     ? `<div class="aadd"><span class="ring"></span>${aaIn("pat")}${aaDur("pad")}</div><div class="hint3">${T("Invio per aggiungerla · Esc per chiudere", "Enter to add it · Esc to close")}</div>`
     : `<button class="add" data-addplan="${key}"><span class="ring"></span>${T("Nuova azione", "New action")}</button>`}`; };
-/* 4 dicembre 2026: «Nuova azione» nel Piano scrive nella colonna in cui sta (obiettivo, progetto o senza obiettivo) */
+/* 4 dicembre 2026: «Nuova azione» nel Piano scrive nella colonna in cui sta (obiettivo o senza obiettivo) */
 function planAdd(key, t, dur){
   const a = {id: "a" + (++uid), t, dur, stato: "da_fare"};
   const l = planLink(key); if (l.startsWith("off:")) a.area = l.slice(4); else if (l.startsWith("g:")) a.goal = l.slice(2); else a.ms = l;
@@ -8839,9 +8893,8 @@ function planGroups(){
     const [d,t,u] = goalProgress(g), mins = minsOf(a => goalOf(a) === g);
     out.push({key:g.id, go:g.id, area:g.area, titolo:g.breve, meta:`${t ? `${d}/${t} ${esc(u)}` : T("ancora nessun traguardo", "no milestones yet")} · ${ore(mins/60)}${T(" h in settimana", " h this week")}`, warn:!mins && g.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(g.stato), open:actions.filter(a => goalOf(a) === g && OPEN.includes(a.stato))});
   });
-  byArea(milestones.filter(m => !m.goal && okArea(m.area) && !chiusoP(m))).forEach(m => { const [d,t] = msProgress(m);
-    const mins = minsOf(a => a.ms === m.id);
-    out.push({key:m.id, go:m.id, area:m.area, titolo:m.breve, meta:`${m.cliente ? esc(C(m.cliente).nome) : T("Progetto", "Project")}${T(" · entro ", " · by ")}${showD(m.a)}`, warn:!mins && m.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(m.stato), open:actions.filter(a => a.ms === m.id && OPEN.includes(a.stato))}); });
+  // i progetti non ci sono (Francesco, 21 dicembre 2026: «lì ci sono solo gli obiettivi della settimana»): le loro azioni si mettono in
+  // calendario dalla pagina del progetto e da Azioni e Promemoria; quelle saltate restano nella fascia «Da ripianificare» in cima al Piano
   // le azioni senza obiettivo: "il resto" di ogni area, in fondo alla sua area. Senza azioni aperte non c'è (chiesto da Francesco il 21 dicembre 2026);
   // resta solo finché ci stai scrivendo dentro una nuova azione
   const res = [];
@@ -9295,7 +9348,7 @@ function renderNewProj(){
     <div class="row"><span class="lab">${T("Consegna", "Due date")}</span><input class="fi dt" type="date" id="pd" min="${iso(TD)}" value="${esc(n.cons)}"></div>
     <div class="row"><span class="lab">${T("Blocchi in", "Blocks in")}</span><select class="fi" id="pcal">${CALS[n.area].map(c => `<option ${c===n.cal?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="sect" style="margin-top:24px">${T("Prime azioni", "First actions")}</div>
-    <p class="hint2" style="margin-top:-4px">${T("Le prime cose da fare, con quanto tempo pensi che serva. Poi le trascini nel calendario dal Piano.", "The first things to do, with how long you think each one takes. Then drag them onto the calendar from the Plan.")}</p>
+    <p class="hint2" style="margin-top:-4px">${T("Le prime cose da fare, con quanto tempo pensi che serva. Poi le trascini nel calendario dalla pagina del progetto.", "The first things to do, with how long you think each one takes. Then drag them onto the calendar from the project page.")}</p>
     <div>${n.az.map((a, i) => `<div class="msr"><span class="ring" style="position:absolute;left:0;top:50%;margin-top:-6.5px"></span><input class="fi" data-at="${i}" placeholder="${T("Azione", "Action")} ${i+1}" value="${esc(a.t)}"><select class="fi dur" data-ad="${i}">${DURS.map(([v, l]) => `<option value="${v}" ${v===a.dur?"selected":""}>${l}</option>`).join("")}</select>${n.az.length > 1 ? `<button class="ibtn" data-ax="${i}" title="${T("Togli", "Remove")}">${I.x}</button>` : ""}</div>`).join("")}</div>
     <div class="msr gh"><span class="ring" style="position:absolute;left:0;top:50%;margin-top:-6.5px"></span><button class="gbtn" id="padd">${T("Un'altra azione", "Another action")}</button></div>
   </div>
@@ -9320,7 +9373,7 @@ function renderNewProj(){
     if (!okNow()) return;
     const id = createProj(n);
     state.newProj = null; state.gopen = false; state.gsel = null; state.gtab = "progetti"; state.projOpen = id;
-    toast(T("Progetto creato · le azioni sono già nel Piano", "Project created · the actions are already in the Plan"));
+    toast(T("Progetto creato · le azioni sono nella sua pagina", "Project created · its actions are on its page"));
   };
 }
 /* crea il progetto dal modulo completo o dal foglio del "+"; dal foglio la consegna arriva già come "d mmm" (consLbl) */
@@ -9401,7 +9454,7 @@ const closeProj = () => vt(-1, "x", () => { state.projOpen = null; state.addTo =
 const actLine = a => { const b = blockOf(a);
   const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : a.stato === "in_attesa" ? T("in attesa", "waiting") : dur(a.dur);
   const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : a.stato === "in_attesa" ? "var(--wait)" : "";
-  return `<div class="act" ${OPEN.includes(a.stato)||a.stato==="da_ripianificare"?'draggable="true"':""} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span></div>`; };
+  return `<div class="act" ${OPEN.includes(a.stato)||a.stato==="da_ripianificare"?'draggable="true"':""} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span>${phoneMQ.matches && (OPEN.includes(a.stato) || a.stato === "da_ripianificare") ? `<button class="plus" data-plus="${a.id}">${I.calIn}${state.day===TODAY?T("oggi", "today"):EN ? DAYS[state.day][0] : DAYS[state.day][0].toLowerCase()}</button>` : ""}</div>`; };   // sul telefono «oggi», come nel Piano: qui non si trascina (21 dicembre 2026)
 function projDash(m, page){
   const cl = m.cliente && C(m.cliente), as = actions.filter(a => a.ms === m.id && a.stato !== "scartata");
   const done = as.filter(a => a.stato === "fatta").length;
