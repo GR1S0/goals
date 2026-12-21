@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "b81a4de5893e";</script>
+<script>window.KAIROS_VER = "fae6d8032cb7";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -168,6 +168,13 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .ghost{display:block;width:100%;border:1px dashed #3C3C45;border-radius:12px;padding:11px 16px;color:var(--faint);font-size:13.5px;font-weight:600;transition:color .15s,border-color .15s}
 .ghost small{display:block;font-weight:400;font-size:12px;margin-top:1px}
 .ghost:hover{color:var(--ink);border-color:var(--faint)}
+/* 21 dicembre 2026 (chiesto da Francesco): Obiettivi, Progetti e Azioni vuote invitano a creare la prima voce, col pulsante tratteggiato di quello che nasce */
+.invito{padding:12px 0} .invito .why{margin:0 0 12px}
+.invito .ghost{display:flex;align-items:center;gap:12px;text-align:left;width:min(340px,100%);border-radius:14px;padding:15px 16px}
+.invito .ghost svg{flex:none}
+.az .invito{padding-bottom:20px} .az .invito .why{margin-left:5px}   /* allineata alle scritte sopra i riquadri */
+@media (max-width:720px){ .invito .ghost{width:100%} }
+.invito .ghost,body.light .invito .ghost{border-color:color-mix(in srgb,var(--faint) 60%,transparent)} .invito .ghost:hover,body.light .invito .ghost:hover{border-color:var(--faint)}
 .gbtn{flex:1;min-width:0;height:32px;border-radius:8px;border:1px dashed #3C3C45;color:var(--faint);padding:0 10px;font-size:13px;transition:color .15s,border-color .15s}
 .gbtn:hover{color:var(--ink);border-color:var(--faint)}
 .msr.gh .node,.msr.gh .ring{border-style:dashed}
@@ -187,7 +194,6 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .board.cbar .pcm,.board.cbar .pch .bar,.board.cbar .pch .seg{margin-left:0}
 .pc .pch{padding:0 6px}
 .pc .act:hover{background:var(--card)}
-.pc.off{background:color-mix(in srgb,var(--col) 60%,var(--bg))}
 .pch h3{margin:0;font-size:14px;font-weight:600;display:flex;gap:9px;align-items:center;cursor:pointer;line-height:1.3}
 .pch h3:hover span,.board .pc.hov:hover .pch h3[data-go] span,#main .gc:hover .gt{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent);text-underline-offset:4px}
 .pcm{font-size:12px;color:var(--faint);margin:5px 0 8px 16px}
@@ -8799,10 +8805,12 @@ function planGroups(){
   byArea(milestones.filter(m => !m.goal && okArea(m.area))).forEach(m => { const [d,t] = msProgress(m);
     const mins = minsOf(a => a.ms === m.id);
     out.push({key:m.id, go:m.id, area:m.area, titolo:m.breve, meta:`${m.cliente ? esc(C(m.cliente).nome) : T("Progetto", "Project")}${T(" · entro ", " · by ")}${showD(m.a)}`, warn:!mins && m.stato !== "raggiunto", pct:t?d/t:0, n:t, f:d, sc:stCol(m.stato), open:actions.filter(a => a.ms === m.id && OPEN.includes(a.stato))}); });
-  // le azioni senza obiettivo: "il resto" di ogni area, in fondo alla sua area
+  // le azioni senza obiettivo: "il resto" di ogni area, in fondo alla sua area. Senza azioni aperte non c'è (chiesto da Francesco il 21 dicembre 2026);
+  // resta solo finché ci stai scrivendo dentro una nuova azione
   const res = [];
   ["L", "P"].filter(okArea).forEach(ar => {
     const off = actions.filter(a => isOff(a) && areaOf(a) === ar && OPEN.includes(a.stato));
+    if (!off.length && state.addTo !== "plan:off:" + ar) return;
     const mins = blocks.reduce((t, b) => { const a = A(b.a); return a && isOff(a) && areaOf(a) === ar && a.stato !== "da_ripianificare" ? t + b.dur : t; }, 0);
     res.push({key:"off:" + ar, off:true, area:ar, titolo:`${AREA[ar]} · ${T("il resto", "the rest")}`, meta:`${ore(mins/60)}${T(" h in settimana", " h this week")}`, open:off});
   });
@@ -8826,7 +8834,7 @@ function renderPlan(){
     ? `<div class="board pfoto">${["L","P"].map(ar => { const gs = groups.filter(g => !g.off && g.area === ar); if (!gs.length) return "";
         return `<div class="pgrp"><div class="ph" style="${fotoBg(ar, "linear-gradient(180deg,rgba(14,14,18,.10),rgba(14,14,18,.35) 40%,rgba(14,14,18,.80))")}"></div><div class="pgl"><b>${AREA[ar]}</b><span class="cn">${gs.length}</span></div><div class="pgc">${gs.map(gr => `<section class="pc hov"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section>`).join("")}</div></div>`; }).join("")}
         ${groups.filter(g => g.off).map(gr => `<div class="pgrp off"><div class="pgc"><section class="pc hov off"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section></div></div>`).join("")}</div>`
-    : `<div class="board nocol">${groups.map(gr => `<section class="pc hov ${gr.off?"off":""}" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="pcb" data-col="${gr.key}">${planBody(gr)}</div>${gr.off ? "" : `<div class="pcico" title="${AREA[gr.area]}">${AICON(gr.area, 220)}</div>`}</section>`).join("")}</div>`;
+    : `<div class="board nocol">${groups.map(gr => `<section class="pc hov ${gr.off?"off":""}" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="pcb" data-col="${gr.key}">${planBody(gr)}</div><div class="pcico" title="${AREA[gr.area]}">${AICON(gr.area, 220)}</div></section>`).join("")}</div>`;
   $("#main").innerHTML = `
     <header class="top"><h1>${T("Questa settimana", "This week")}</h1>${hmeta(EN ? `${MS3[WEEK0.getMonth()]} ${DAYS[0][1]} – ${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? MS3[addD(WEEK0, 6).getMonth()] + " " : ""}${DAYS[6][1]}${annoD(addD(WEEK0, 6))}` : `${DAYS[0][1]}${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? " " + MS3[WEEK0.getMonth()] : ""} – ${DAYS[6][1]} ${MS3[addD(WEEK0, 6).getMonth()]}${annoD(addD(WEEK0, 6))}`, SEASON.settimana ? T(`Settimana ${SEASON.settimana} di ${SN}`, `Week ${SEASON.settimana} of ${SN}`) : T(`${esc(SEASON.nome)} dal ${showD(SEASON.da)}`, `${esc(SEASON.nome)} from ${showD(SEASON.da)}`))}<span class="sp"></span>
       <span class="hrs desk"><b>${ore(tg/60)} h</b> ${T("obiettivi", "goals")} · <b>${ore(tr/60)} h</b> ${T("altro", "other")}</span>${phoneMQ.matches ? ordBtn("piano") : ""}${pills()}${state.right ? "" : dayBtn()}</header>
@@ -9100,8 +9108,9 @@ function renderGoals(){
       ${tab === "obiettivi" ? `
       <div class="season"><b>${esc(SEASON.nome)}</b><span>${showD(SEASON.da)} → ${showD(SEASON.a)}</span><span class="weeks">${Array.from({length:SN},(_,i)=>`<span class="${i<SEASON.settimana-1?"past":i===SEASON.settimana-1?"cur":""}"></span>`).join("")}</span><span>${SEASON.settimana ? (SN - SEASON.settimana === 1 ? T("manca 1 settimana", "1 week left") : T(`mancano ${SN - SEASON.settimana} settimane`, `${SN - SEASON.settimana} weeks left`)) : TD < S0 ? T(`comincia il ${showD(SEASON.da)}`, `starts ${showD(SEASON.da)}`) : T("finita", "ended")}</span></div>
       ${["L","P"].filter(okArea).map(ar => { const gs = active.filter(g => g.area === ar); return gs.length ? rowWrap(ar, gs.length, gs.length === 1 ? T("obiettivo", "goal") : T("obiettivi", "goals"), gs.map(card).join("")) : ""; }).join("")}
+      ${active.length ? "" : invito("obiettivo", T("Nuovo obiettivo", "New goal"), goals.some(g => g.stato !== "abbandonato") ? T("Nessun obiettivo in quest'area.", "No goals in this area.") : T("Nessun obiettivo ancora.", "No goals yet."))}
       ${ab.length ? `<div class="gh2">${T("Lasciati andare", "Let go")}</div><div class="gcards">${ab.map(card).join("")}</div>` : ""}`
-      : (projBody ? consegne(sola) + projBody : `<p class="why" style="margin-top:12px">${T("Nessun progetto in quest'area.", "No projects in this area.")}</p>`)}
+      : (projBody ? consegne(sola) + projBody : invito("progetto", T("Nuovo progetto", "New project"), milestones.some(m => !m.goal) ? T("Nessun progetto in quest'area.", "No projects in this area.") : T("Nessun progetto ancora.", "No projects yet.")))}
     </div></div>`;
   $$("[data-gt]").forEach(b => b.onclick = () => guardForm(() => { state.gtab = b.dataset.gt; state.gopen = false; render(); }));
   $$("#main [data-pick]").forEach(el => el.onclick = e => { e.stopPropagation(); const k = el.dataset.pick;
@@ -10112,6 +10121,9 @@ function renderDatePick(q){
 const QTYPES = [["azione",T("Azione", "Action")],["promemoria",T("Promemoria", "Reminder")],["traguardo",T("Traguardo", "Milestone")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey","Journey"]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
 const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey","Journey",T("un percorso personale", "a personal path"),ICO("route", 18, 1.8)],"-",
   ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["traguardo",T("Traguardo", "Milestone"),T("una tappa di un obiettivo", "a step toward a goal"),ICO("flag", 18, 1.8)],["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)]];   // dall'alto: l'azione resta la più vicina al "+"
+/* l'invito di una pagina vuota: le parole e l'icona sono quelle del "+", e il pulsante apre la stessa creazione (area già scelta dal filtro) */
+const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x => x[0] === tipo);
+  return `<div class="invito"><p class="why">${frase}</p><button class="ghost" data-qnew="${tipo}">${ico}<span>${nuovo}<small>${cosa}</small></span></button></div>`; };
 const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per un journey
 const qDefaults = type => ({type, t:"", due: type === "traguardo" ? todayStr(14) : "", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
   goal: (goals.find(g => g.stato !== "abbandonato") || goals[0] || {}).id, area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", jico:"route"});
@@ -10881,7 +10893,8 @@ function renderActions(onlyRip){
     sec(T("Settimana prossima", "Next week"), b2),
     sec(T("Più avanti", "Later"), b3),
     sec(T("Senza scadenza", "No deadline"), none, {card:"dim", h:"", row:{nog:true}}),
-  ].join("") || `<div class="card"><div class="empty">${T("Niente da mettere in calendario.", "Nothing to schedule.")}</div></div>`;
+  ].join("") || (vis.some(a => a.stato !== "fatta") ? `<div class="card"><div class="empty">${T("Niente da mettere in calendario.", "Nothing to schedule.")}</div></div>`
+    : invito("azione", T("Nuova azione", "New action"), actions.some(a => !["fatta","scartata"].includes(a.stato)) ? T("Nessuna azione da fare in quest'area.", "No actions to do in this area.") : T("Nessuna azione da fare.", "No actions to do.")));
 
   const prog = vis.filter(a => a.stato === "in_corso"), wait = vis.filter(a => a.stato === "in_attesa");
   const plan = vis.filter(a => a.stato === "pianificata"), done = vis.filter(a => a.stato === "fatta");
