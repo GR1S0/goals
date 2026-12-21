@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "6bec6512d215";</script>
+<script>window.KAIROS_VER = "bd8ffbfa364e";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1841,6 +1841,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
   .top{flex-wrap:nowrap}
   .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .top .hbtn + .hbtn{margin-left:-2px}
+  .top .sp:has(+ [data-darch]){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
   .arow.rdc .head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;min-height:0;gap:10px}
   .arow.rdc .head .hl{order:1} .arow.rdc .head .obj{order:2;margin:-12px -4px -12px 0}
   .arow.rdc .head .obj .aimg{width:72px;height:72px}
@@ -2023,7 +2024,8 @@ body.light .qpass{color:var(--ink)!important}   /* in chiaro il corallo non regg
 .az .aside .rw.pt{align-items:start} .az .aside .rw.pt > .ring{margin-top:3px} .az .aside .rw.pt .tt{padding-top:2px}
 .az .aside .rw.pt .du{display:inline-flex;align-items:center;gap:4px} .az .aside .rw.pt .du .ico{margin:0}
 .ring[data-pdone],.ring[data-pundo]{cursor:pointer}
-.darch{display:flex;align-items:center;justify-content:center;gap:4px;margin:22px auto 0;padding:10px 14px;background:none;color:var(--muted);font-size:15px}
+/* 21 dicembre 2026 (Francesco): «Archivio ›» sulla riga del titolo, a destra; prima era in fondo alla pagina, al centro */
+.darch{display:inline-flex;align-items:center;gap:2px;flex:none;height:36px;padding:0 2px 0 8px;background:none;color:var(--muted);font-size:13px;white-space:nowrap}
 .darch svg{flex:none} .darch:hover{color:var(--ink)}
 .dsq{display:block;width:100%;height:44px;margin:4px 0 6px;border:0;border-radius:14px;background:var(--col);color:var(--ink);font:inherit;font-size:15px;padding:0 14px;outline:none}
 .arkt{width:max-content;max-width:100%;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none} .arkt::-webkit-scrollbar{display:none} .arkt button{flex:none}
@@ -8063,6 +8065,7 @@ const ICP = {
   tray:'<path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5"/><path d="M6 5.5h12l2.5 8v5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5v-5z"/>',
   hour:'<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5-9 8.5s9 3.5 9 8.5"/>',
   calchk:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  arch:'<path d="M3.5 4.5h17v4.5h-17zM5 9v10.5h14V9M10 13h4"/>',
   chev:'<path d="M9 6l6 6-6 6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   al:'<path d="M19 12H5.5M11 6l-6 6 6 6"/>',
@@ -9145,7 +9148,7 @@ function renderGoals(){
     return rowWrap(ar, n || k, n ? n === 1 ? T("progetto", "project") : T("progetti", "projects") : k === 1 ? T("Grande Rotta", "journey") : T("Grandi Rotte", "journeys"), inArea(ar).map(msCard).join("") + rotteRiga(ar)); }).join("");
   $("#main").innerHTML = `
     <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
-      <span class="sp"></span>${pills()}</header>
+      <span class="sp"></span>${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}${pills()}</header>
     <div class="scroll"><div class="gwrap">
       ${tab === "obiettivi" ? `
       <div class="season"><b>${esc(SEASON.nome)}</b><span>${showD(SEASON.da)} → ${showD(SEASON.a)}</span><span class="weeks">${Array.from({length:SN},(_,i)=>`<span class="${i<SEASON.settimana-1?"past":i===SEASON.settimana-1?"cur":""}"></span>`).join("")}</span><span>${SEASON.settimana ? (SN - SEASON.settimana === 1 ? T("manca 1 settimana", "1 week left") : T(`mancano ${SN - SEASON.settimana} settimane`, `${SN - SEASON.settimana} weeks left`)) : TD < S0 ? T(`comincia il ${showD(SEASON.da)}`, `starts ${showD(SEASON.da)}`) : T("finita", "ended")}</span></div>
@@ -9154,7 +9157,6 @@ function renderGoals(){
       ${vivi.length ? "" : invito("obiettivo", T("Nuovo obiettivo", "New goal"), goals.some(vivoG) ? T("Nessun obiettivo in quest'area.", "No goals in this area.") : goals.some(g => g.stato === "raggiunto") ? T("Nessun obiettivo in corso.", "No goals in progress.") : T("Nessun obiettivo ancora.", "No goals yet."))}
       ${ab.length ? `<div class="gh2">${T("Lasciati andare", "Let go")}</div><div class="gcards">${ab.map(card).join("")}</div>` : ""}`
       : consegne(sola) + projBody + (sola.length ? "" : invito("progetto", T("Nuovo progetto", "New project"), milestones.some(m => !m.goal && !chiusoP(m)) ? T("Nessun progetto in quest'area.", "No projects in this area.") : milestones.some(m => !m.goal) ? T("Nessun progetto in corso.", "No projects in progress.") : T("Nessun progetto ancora.", "No projects yet.")))}
-      ${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}
     </div></div>`;
   bindProm();
   $$("[data-gt]").forEach(b => b.onclick = () => guardForm(() => { state.gtab = b.dataset.gt; state.gopen = false; render(); }));
@@ -10052,10 +10054,9 @@ function renderDue(){
   const blocco = (t, xs, cls = "") => `<div class="dgh">${t}<span>${xs.length}</span></div><div class="dcard ${cls}">${xs.join("")}</div>`;
   const gruppi = [...G].sort((x, y) => x[0] - y[0]).map(([o, g]) => [o, blocco(g.t, g.xs.sort((x, y) => x[0] - y[0]).map(x => x[1]))]);
   if (PZ.length) gruppi.splice(gruppi.findIndex(([o]) => o > 0) < 0 ? gruppi.length : gruppi.findIndex(([o]) => o > 0), 0, [1, blocco(PIAN_LBL, PZ.map(promRow), "dim")]);
-  $("#main").innerHTML = `<header class="top"><h1>${T("Scadenze", "Deadlines")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
+  $("#main").innerHTML = `<header class="top"><h1>${T("Scadenze", "Deadlines")}</h1><span class="sp"></span>${archBtn("tutto")}${pills()}</header><div class="dl">
     ${gruppi.length ? gruppi.map(([, html]) => html).join("")
-      : `<div class="dempty"><b>${T("Niente in scadenza", "Nothing due")}</b><span>${T("Le azioni con una data e i promemoria compaiono qui, anche quelli senza obiettivo.", "Actions with a date and reminders show up here, even those without a goal.")}</span></div>`}
-    ${archBtn("tutto")}</div>`;
+      : `<div class="dempty"><b>${T("Niente in scadenza", "Nothing due")}</b><span>${T("Le azioni con una data e i promemoria compaiono qui, anche quelli senza obiettivo.", "Actions with a date and reminders show up here, even those without a goal.")}</span></div>`}</div>`;
   // un tocco sulla riga riapre l'azione per modificarla (5 dicembre 2026); il cerchio la spunta come prima
   $$("#main [data-aedit]").forEach(r => r.onclick = e => { if (e.target.closest("[data-done]")) return; openEdit(r.dataset.aedit); });
   bindProm();
@@ -10064,8 +10065,8 @@ function renderDue(){
    per titolo. Promemoria (ogni volta fatta) e azioni fatte; quelle fatte prima di oggi non hanno il momento e stanno nel giorno
    della scadenza (senza scadenza non ci sono). Vale il filtro Tutto / Personale / Lavoro. Un tocco sull'anello pieno di un
    promemoria lo rimette da fare. */
-/* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta in
-   fondo a Obiettivi, Progetti, Azioni e Scadenze e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
+/* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta sulla
+   riga del titolo di Obiettivi, Progetti, Azioni e Scadenze, a destra (prima era in fondo alla pagina), e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
 const ARCHK = [["tutto", T("Tutto", "All")], ["obiettivo", T("Obiettivi", "Goals")], ["progetto", T("Progetti", "Projects")], ["traguardo", T("Traguardi", "Milestones")], ["azione", T("Azioni", "Actions")], ["promemoria", T("Promemoria", "Reminders")]];
 const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o raggiungi sta qui, nel giorno in cui l'hai fatto.", "What you tick off or reach stays here, on the day you did it.")],
   obiettivo: [T("Nessun obiettivo raggiunto", "No goals reached"), T("Quando un obiettivo è raggiunto lo trovi qui.", "When you reach a goal, you'll find it here.")],
@@ -10073,7 +10074,8 @@ const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o
   traguardo: [T("Nessun traguardo raggiunto", "No milestones reached"), T("I traguardi raggiunti stanno qui, anche se l'obiettivo è in corso.", "Milestones you reach stay here, even while the goal is in progress.")],
   azione: [T("Nessuna azione fatta", "No actions done"), T("Quando spunti un'azione, la trovi qui.", "When you tick off an action, you'll find it here.")],
   promemoria: [T("Nessun promemoria fatto", "No reminders done"), T("Quando spunti un promemoria, lo trovi qui.", "When you tick off a reminder, you'll find it here.")]};
-const archBtn = k => `<button class="darch" data-darch="${k}"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 16, 2)}</button>`;
+// sul telefono è un tondo con la scatola, come il filtro accanto: scritto, tagliava «Progetti e Rotte»
+const archBtn = k => phoneMQ.matches ? `<button class="hbtn" data-darch="${k}" aria-label="${T("Archivio", "Archive")}">${ICO("arch", 16, 2)}</button>` : `<button class="darch" data-darch="${k}"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 14, 2)}</button>`;
 const archGiorno = at => { const d = new Date(at); return `${d.getDate()} ${MS3[d.getMonth()]}${annoD(d)}`; };
 function archApri(k){ guardForm(() => { state.archFrom = state.screen; state.gopen = false; state.screen = "scadenze"; state.dueArch = true; state.archK = k || "tutto"; state.dueQ = ""; K.suono.premi(); render(); }); }
 function archChiudi(){ state.dueArch = false; state.dueQ = ""; state.screen = state.archFrom || (phoneMQ.matches ? "scadenze" : "azioni"); render(); }
@@ -11021,9 +11023,9 @@ function renderActions(onlyRip){
   </div>`;
   const n = todo.length + rip.length;
   $("#main").innerHTML = `
-    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni e Promemoria", "Actions & Reminders")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
+    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni e Promemoria", "Actions & Reminders")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${onlyRip ? "" : archBtn("azione")}${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
     ${onlyRip ? `<p class="ripnote">${T("Il blocco in calendario è passato senza che le facessi. Rimettile oggi o scegli tu quando.", "Their calendar block passed without you doing them. Put them back today or choose when.")}</p>` : ""}
-    <div class="scroll azs"><div class="az ${onlyRip ? "solo" : ""}"><div>${left}${onlyRip ? "" : archBtn("azione")}</div>${aside}</div></div>`;
+    <div class="scroll azs"><div class="az ${onlyRip ? "solo" : ""}"><div>${left}</div>${aside}</div></div>`;
   bindProm();
   const sd = $("#sd"); if (sd) sd.onclick = () => { state.showDone = !state.showDone; render(); };
   const ac = $("#azcal"); if (ac) ac.onclick = () => flip();
