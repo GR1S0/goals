@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "4fba53515663";</script>
+<script>window.KAIROS_VER = "6bec6512d215";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -596,6 +596,11 @@ body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.
 .fi.dur{flex:none;width:96px}
 .hint3{font-size:11.5px;color:var(--faint);padding:4px 0 2px 31px}
 /* timeline dei traguardi */
+/* le Grandi Rotte di un'area, sotto i suoi progetti (21 dicembre 2026, mockup/percorsi-lavoro.html) */
+.grotte{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px} .grotte .sect{flex:0 0 100%;margin:0 0 2px}
+.grotta{display:flex;align-items:center;gap:9px;max-width:100%;min-width:0;padding:9px 15px 9px 12px;border-radius:999px;background:var(--col);color:var(--ink);font-size:13.5px;border:1px solid transparent}
+.grotta:hover{background:var(--hover)} .grotta.on{border-color:var(--ink)} .grotta svg{flex:none;color:var(--acc)}
+.grotta b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .grotta small{flex:none;font-size:12px;color:var(--muted)}
 .sect.sh2{display:flex;align-items:center;justify-content:space-between}
 .tabs.mini{padding:2px}
 .tabs.mini button{padding:2px 9px;font-size:11px;letter-spacing:0;text-transform:none}
@@ -1850,7 +1855,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
   .capp > .cmain{flex:1;min-height:0}
   .wk.p3 .wkb{padding-bottom:90px}
 }
-/* Progetti: lo stato in alto a sinistra; il journey come il cliente */
+/* Progetti: lo stato in alto a sinistra; la Grande Rotta come il cliente */
 .gc .gtop.pj{height:18px;min-height:0;align-items:center;line-height:18px}
 .gc .gtop.pj .pst{font-style:normal;font-size:12px;font-weight:600;color:var(--sc)}
 /* Azioni: illustrazione sul bordo della bolla (Sul bordo) o appena fuori (Fuori); la riga resta l'unica cosa che si accende */
@@ -2306,7 +2311,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 .kfab svg{transition:transform 240ms cubic-bezier(.1,.75,.15,1)} .kfab.open svg{transform:rotate(45deg)} .kfabw.show .kfab svg{transform:rotate(45deg)}
 @media (max-width:720px){ .kfabw{display:none} }
 /* Mac: passando sopra il "+" si apre una finestra con tutto quello che si può aggiungere (scelta A, 3 dicembre 2026, prove in piu.html).
-   Progetto e Journey in alto, poi le cose della stagione; l'azione resta la più vicina al "+".
+   Progetto e Grande Rotta in alto, poi le cose della stagione; l'azione resta la più vicina al "+".
    Il padding sotto la finestra fa da ponte: il puntatore ci passa senza che si chiuda. */
 .kdial{position:absolute;right:0;bottom:100%;padding-bottom:12px;visibility:hidden;pointer-events:none;transition:visibility 0s linear 160ms}
 .kfabw.show .kdial{visibility:visible;pointer-events:auto;transition-delay:0s}
@@ -2322,7 +2327,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 .kit:hover,.kit:focus-visible{background:#2D2D35;outline:0} .kit:hover .ic,.kit:focus-visible .ic{background:var(--acc);color:#17171B}
 .kit kbd{font:inherit;font-size:10px;font-weight:400;color:var(--muted);padding:0 5px;border-radius:5px;box-shadow:inset 0 0 0 1px #45454F}
 @media (prefers-reduced-motion:reduce){ .kpanel,.kfabw.show .kpanel{transition:opacity 120ms;transform:none} }
-/* journey: l'icona scelta, nel foglio e nel dettaglio */
+/* Grande Rotta: l'icona scelta, nel foglio e nel dettaglio */
 .qicons button{width:40px;height:36px;padding:0;display:grid;place-items:center} .qicons button.on{color:var(--acc)}
 .jh{display:flex;align-items:center;gap:10px} .jh .ico{color:var(--acc);flex:none}
 /* nel foglio: obiettivo e progetto, il minimo per crearli subito */
@@ -2335,7 +2340,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
   .qback{background:transparent}
   .qsheet{width:448px;border-radius:20px;padding:12px 16px 16px;box-shadow:0 26px 60px rgba(8,8,12,.6),0 0 0 1px rgba(255,255,255,.06)}
   .qsheet .qgrab{display:none}
-  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center}   /* sei tipi in una riga, senza scorrere (9 dicembre 2026, col promemoria; erano cinque, gap 4 e 8 px ai lati) */
+  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center}   /* i tipi in una riga, senza scorrere: cinque dal 21 dicembre 2026, senza il traguardo */
   .qsheet.dps{max-height:calc(100vh - 140px)}
 }
 /* puntatori come quelli del Mac (freccia, manina, testo, mirino), più grandi; due serie da provare (3 dicembre 2026) */
@@ -3071,8 +3076,10 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 /* la barra di sinistra coi colori di quella del Calendario: scritte chiare e ogni sezione con la sua tessera colorata
    (?rail=neutra: le scritte chiare, le icone senza colore) */
 .nci{display:grid;place-items:center;flex:none}
-.kapp.nb.ko{grid-template-columns:188px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:188px minmax(0,1fr) 280px}
-.kapp.nb:not(.ko) > .rail{width:188px}
+/* 210 px dal 21 dicembre 2026 (era 188): «Azioni e Promemoria» sta su una riga, anche col pallino. Più larga no: su tablet i titoli delle azioni scenderebbero sotto i 160 px */
+.kapp.nb.ko{grid-template-columns:210px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:210px minmax(0,1fr) 280px}
+.kapp.nb:not(.ko) > .rail{width:210px}
+.kapp.nb > .rail .nav .nl{white-space:nowrap;margin-right:-6px}
 .kapp.nb > .rail{gap:3px}
 .kapp.nb > .rail .nav,body[data-sfo] .kapp.nb > .rail .nav:not(.on){height:40px;padding:0 6px 0 5px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 60%,var(--muted))}
 .kapp.nb > .rail .nav.on{color:var(--ink)}
@@ -6522,6 +6529,9 @@ const STATI_OB = EN ? {in_linea:"On track", da_correggere:"Needs adjusting", fuo
 
 const goals = KD.obiettivi, milestones = KD.traguardi, journeys = KD.journey, clients = KD.clienti;
 const J = id => journeys.find(j => j.id === id);
+/* 21 dicembre 2026 (Francesco, mockup/percorsi-lavoro.html): il journey si chiama Grande Rotta e sta nel Lavoro o nel Personale (j.area).
+   Nei dati e nel codice resta «journey». Quelle nate prima non hanno l'area: sono Personali */
+const areaJ = j => j.area === "L" ? "L" : "P", rotteDi = area => journeys.filter(j => areaJ(j) === area);
 let actions = KD.azioni;
 /* i promemoria (9 dicembre 2026): un elenco loro, accanto alle azioni; collect() li salva con il resto di KD */
 const reminders = KD.promemoria = Array.isArray(KD.promemoria) ? KD.promemoria : [];
@@ -7130,8 +7140,9 @@ function vt(dir, axis, fn, seq){
 const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab === "progetti" ? "progetti" : "obiettivi") : state.screen;
 const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","obiettivi","progetti","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","obiettivi","progetti","progetto","azioni","revisione","impostazioni","profilo"];
 const navDir = (from, to) => Math.sign(NAVORD().indexOf(to) - NAVORD().indexOf(from));
-const NAVP = [["progetti",T("Progetti", "Projects"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
-const NAV = [["piano",T("Piano", "Plan"),I.board],["obiettivi",T("Obiettivi", "Goals"),I.target],["progetti",T("Progetti", "Projects"),I.folder],["azioni",T("Azioni", "Actions"),I.list],["revisione",T("Revisione", "Review"),I.review]];
+const NAVP = [["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
+// 21 dicembre 2026 (Francesco): «Progetti» è diventato «Progetti e Rotte», «Azioni» è diventato «Azioni e Promemoria»
+const NAV = [["piano",T("Piano", "Plan"),I.board],["obiettivi",T("Obiettivi", "Goals"),I.target],["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["azioni",T("Azioni e Promemoria", "Actions & Reminders"),I.list],["revisione",T("Revisione", "Review"),I.review]];
 const navOn = k => k === "progetti" ? state.screen === "obiettivi" && state.gtab === "progetti" : k === "obiettivi" ? state.screen === "obiettivi" && state.gtab !== "progetti" : state.screen === k;
 const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").length;
 
@@ -9117,7 +9128,7 @@ function renderGoals(){
     const days = daysTo(m.a), fasi = m.fasi || [], fi = fasi.findIndex(f => f.stato !== "raggiunto"), prop = [];   // proposta tolta dai riquadri (1 dic 2026)
     const gp = fasi.length ? fasi.filter(f => f.stato === "raggiunto").length / fasi.length : d / Math.max(1, t);
     return `<button class="gc ${isOn(m.id)} ${m.stato==="raggiunto"?"ok":""}" data-g="${m.id}" data-ar="${m.area}" data-st="${m.stato}" style="--a:${areaColor(m.area)};--gp:${Math.round(gp * 100)}%">
-      <span class="gtop pj">${stCol(m.stato) ? `<i class="pst" style="--sc:${stCol(m.stato)}">${STATI_OB[m.stato].toLowerCase()}</i>` : `<i></i>`}${cl ? `<span class="cl" data-cl="${cl.id}">${esc(cl.nome)}</span>` : m.journey && J(m.journey) ? `<span class="cl" data-cl="${m.journey}" title="Journey">${esc(J(m.journey).nome)}</span>` : ""}</span>
+      <span class="gtop pj">${stCol(m.stato) ? `<i class="pst" style="--sc:${stCol(m.stato)}">${STATI_OB[m.stato].toLowerCase()}</i>` : `<i></i>`}${cl ? `<span class="cl" data-cl="${cl.id}">${esc(cl.nome)}</span>` : m.journey && J(m.journey) ? `<span class="cl" data-cl="${m.journey}" title="${T("Grande Rotta", "Journey")}">${esc(J(m.journey).nome)}</span>` : ""}</span>
       <span class="gbig"><b>${days}</b><span>${EN ? `${days === 1 ? "day" : "days"} until due` : `${days === 1 ? "giorno" : "giorni"} alla consegna`}</span></span>
       ${fasi.length ? segs(fasi.length, fasi.filter(f => f.stato === "raggiunto").length, fi, stCol(m.stato)) : segs(t, d, -1, stCol(m.stato))}
       <span class="gt">${esc(m.titolo)}</span>
@@ -9125,9 +9136,15 @@ function renderGoals(){
       ${prop.length ? propRow(m.id, prop) : ""}</button>`; };
   const vivi = vis.filter(vivoG), setup = vivi.filter(daSetup), active = vivi.filter(g => !setup.includes(g)), sola = milestones.filter(m => !m.goal && okArea(m.area) && !chiusoP(m)), ab = vis.filter(g => g.stato === "abbandonato");
   const tab = state.gtab, inArea = ar => sola.filter(m => m.area === ar);
-  const projBody = ["L","P"].filter(okArea).map(ar => inArea(ar).length ? rowWrap(ar, inArea(ar).length, inArea(ar).length === 1 ? T("progetto", "project") : T("progetti", "projects"), inArea(ar).map(msCard).join("")) : "").join("");
+  // le Grandi Rotte di ogni area sotto i suoi progetti, anche quelle ancora vuote: da qui si aprono (21 dicembre 2026)
+  const rotta = j => { const o = goals.filter(g => g.journey === j.id && vivoG(g)).length, p = milestones.filter(m => m.journey === j.id && !chiusoP(m)).length;
+    const n = [o && `${o} ${o === 1 ? T("obiettivo", "goal") : T("obiettivi", "goals")}`, p && `${p} ${p === 1 ? T("progetto", "project") : T("progetti", "projects")}`].filter(Boolean).join(" · ") || T("ancora vuota", "still empty");
+    return `<button class="grotta ${isOn(j.id)}" data-g="${j.id}">${ICO(j.ico || "compass", 18, 1.8)}<b>${esc(j.nome)}</b><small>${n}</small></button>`; };
+  const rotteRiga = ar => { const l = rotteDi(ar); return l.length ? `<div class="grotte"><div class="sect">${T("Grandi Rotte", "Journeys")}</div>${l.map(rotta).join("")}</div>` : ""; };
+  const projBody = ["L","P"].filter(okArea).map(ar => { const n = inArea(ar).length, k = rotteDi(ar).length; if (!n && !k) return "";
+    return rowWrap(ar, n || k, n ? n === 1 ? T("progetto", "project") : T("progetti", "projects") : k === 1 ? T("Grande Rotta", "journey") : T("Grandi Rotte", "journeys"), inArea(ar).map(msCard).join("") + rotteRiga(ar)); }).join("");
   $("#main").innerHTML = `
-    <header class="top"><h1>${tab === "progetti" ? T("Progetti", "Projects") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
+    <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
       <span class="sp"></span>${pills()}</header>
     <div class="scroll"><div class="gwrap">
       ${tab === "obiettivi" ? `
@@ -9136,7 +9153,7 @@ function renderGoals(){
       ${["L","P"].filter(okArea).map(ar => { const gs = active.filter(g => g.area === ar); return gs.length ? rowWrap(ar, gs.length, gs.length === 1 ? T("obiettivo", "goal") : T("obiettivi", "goals"), gs.map(card).join("")) : ""; }).join("")}
       ${vivi.length ? "" : invito("obiettivo", T("Nuovo obiettivo", "New goal"), goals.some(vivoG) ? T("Nessun obiettivo in quest'area.", "No goals in this area.") : goals.some(g => g.stato === "raggiunto") ? T("Nessun obiettivo in corso.", "No goals in progress.") : T("Nessun obiettivo ancora.", "No goals yet."))}
       ${ab.length ? `<div class="gh2">${T("Lasciati andare", "Let go")}</div><div class="gcards">${ab.map(card).join("")}</div>` : ""}`
-      : (projBody ? consegne(sola) + projBody : invito("progetto", T("Nuovo progetto", "New project"), milestones.some(m => !m.goal && !chiusoP(m)) ? T("Nessun progetto in quest'area.", "No projects in this area.") : milestones.some(m => !m.goal) ? T("Nessun progetto in corso.", "No projects in progress.") : T("Nessun progetto ancora.", "No projects yet.")))}
+      : consegne(sola) + projBody + (sola.length ? "" : invito("progetto", T("Nuovo progetto", "New project"), milestones.some(m => !m.goal && !chiusoP(m)) ? T("Nessun progetto in quest'area.", "No projects in this area.") : milestones.some(m => !m.goal) ? T("Nessun progetto in corso.", "No projects in progress.") : T("Nessun progetto ancora.", "No projects yet.")))}
       ${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}
     </div></div>`;
   bindProm();
@@ -9234,16 +9251,16 @@ function renderNewGoal(){
     toast(T("Obiettivo creato · ora aggiungi le prime azioni", "Goal created · now add the first actions"));
   };
 }
-/* 21 dicembre 2026 (chiesto da Francesco): un obiettivo può stare dentro un progetto della sua area (g.progetto) o, se è Personale, dentro un
-   journey (g.journey); uno solo dei due, o niente. Nel foglio la scelta è "p:id" o "j:id" */
-const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: area === "P" ? journeys : []});
+/* 21 dicembre 2026 (chiesto da Francesco): un obiettivo può stare dentro un progetto della sua area (g.progetto) o dentro una
+   Grande Rotta della sua area (g.journey); uno solo dei due, o niente. Nel foglio la scelta è "p:id" o "j:id" */
+const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: rotteDi(area)});
 const dentroOk = (v, area) => { const d = dentroDi(area), id = String(v || "").slice(2); return !!id && d[v[0]]?.some(x => x.id === id); };
 const dentroNome = g => g.progetto && isProj(g.progetto) ? [g.progetto, M(g.progetto).breve || M(g.progetto).titolo] : g.journey && J(g.journey) ? [g.journey, J(g.journey).nome] : null;
 /* le voci della scelta, nel "+" e nel dettaglio di un obiettivo che c'è già: lì resta in elenco anche il suo progetto se è finito */
 function dentroVoci(area, v){
   const d = dentroDi(area), ora = v[0] === "p" && isProj(v.slice(2)) ? M(v.slice(2)) : null, ps = ora && !d.p.includes(ora) ? [...d.p, ora] : d.p;
   const op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${v === k + ":" + x.id ? "selected" : ""}>${l}</option>`;
-  return `<option value="">${area === "P" ? T("Nessun progetto o journey", "No project or journey") : T("Nessun progetto", "No project")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="Journey">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
+  return `<option value="">${T("Nessun progetto o Grande Rotta", "No project or journey")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="${T("Grandi Rotte", "Journeys")}">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
 }
 /* crea l'obiettivo dal modulo completo o dal foglio del "+" (3 dicembre 2026) */
 function createGoal(n){
@@ -9256,7 +9273,7 @@ function createGoal(n){
     n.ms.filter(m => m.t.trim()).forEach((m, i, list) => milestones.push({id:`${id}m${i}`, goal:id, titolo:m.t.trim(), da: i ? (fmtD(list[i-1].a) || ddMon(TD)) : ddMon(TD), a: fmtD(m.a) || SEASON.a, stato:"in_linea", futuro: i > 0}));
     return id;
 }
-const newProjDefaults = (cl) => { const area = cl || state.filter !== "P" ? "L" : "P"; return {area, titolo:"", cliente: cl || "", nuovoCl:"", refCl:"", journey:"", cons:"", cal:CALS[area][0], az:[{t:"", dur:60}]}; };
+const newProjDefaults = (cl, jo) => { const area = jo ? areaJ(J(jo)) : cl || state.filter !== "P" ? "L" : "P"; return {area, titolo:"", cliente: cl || "", nuovoCl:"", refCl:"", journey: jo || "", cons:"", cal:CALS[area][0], az:[{t:"", dur:60}]}; };
 function renderNewProj(){
   const n = state.newProj;
   const seg = (key, opts) => `<div class="tabs seg">${opts.map(([k, l]) => `<button data-pk="${key}" data-pv="${k}" class="${n[key]===k?"on":""}">${l}</button>`).join("")}</div>`;
@@ -9271,7 +9288,8 @@ function renderNewProj(){
     <div class="row"><span class="lab">${T("Area", "Area")}</span>${seg("area", [["L", `${adot("L")}${AREA.L}`], ["P", `${adot("P")}${AREA.P}`]])}</div>
     ${n.area === "L" ? `<div class="row"><span class="lab">${T("Cliente", "Client")}</span><select class="fi" id="pc"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${n.cliente===c.id?"selected":""}>${esc(c.nome)}</option>`).join("")}<option value="__new" ${n.cliente==="__new"?"selected":""}>${T("Nuovo cliente…", "New client…")}</option></select></div>
       ${n.cliente === "__new" ? `<div class="row"><span class="lab"></span><input class="fi" id="pcn" placeholder="${T("Nome del cliente", "Client name")}" value="${esc(n.nuovoCl)}"><input class="fi" id="pcr" placeholder="${T("Referente (facoltativo)", "Contact person (optional)")}" value="${esc(n.refCl)}"></div>` : ""}`
-      : `<div class="row"><span class="lab">Journey</span><select class="fi" id="pj"><option value="">${T("Nessun journey", "No journey")}</option>${journeys.map(j => `<option value="${j.id}" ${n.journey===j.id?"selected":""}>${esc(j.nome)}</option>`).join("")}</select></div>`}
+      : ""}
+    <div class="row"><span class="lab">${T("Grande Rotta", "Journey")}</span><select class="fi" id="pj"><option value="">${T("Nessuna Grande Rotta", "No journey")}</option>${rotteDi(n.area).map(j => `<option value="${esc(j.id)}" ${n.journey===j.id?"selected":""}>${esc(j.nome)}</option>`).join("")}</select></div>
     <div class="row"><span class="lab">${T("Consegna", "Due date")}</span><input class="fi dt" type="date" id="pd" min="${iso(TD)}" value="${esc(n.cons)}"></div>
     <div class="row"><span class="lab">${T("Blocchi in", "Blocks in")}</span><select class="fi" id="pcal">${CALS[n.area].map(c => `<option ${c===n.cal?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="sect" style="margin-top:24px">${T("Prime azioni", "First actions")}</div>
@@ -9284,15 +9302,15 @@ function renderNewProj(){
   $("#pt").oninput = e => { n.titolo = e.target.value; upd(); };
   $("#pd").onchange = e => { n.cons = e.target.value; upd(); };
   $("#pcal").onchange = e => { n.cal = e.target.value; };
-  const pj = $("#pj"); if (pj) pj.onchange = e => { n.journey = e.target.value; };
-  const pc = $("#pc"); if (pc) pc.onchange = e => { n.cliente = e.target.value; render(); if (n.cliente === "__new") $("#pcn")?.focus(); };
+  const pj = $("#pj"); if (pj) pj.onchange = e => { n.journey = e.target.value; if (n.journey && n.cliente) { n.cliente = ""; render(); $("#pj")?.focus(); } };   // un progetto è di un cliente o di una Grande Rotta, non di tutti e due
+  const pc = $("#pc"); if (pc) pc.onchange = e => { n.cliente = e.target.value; if (n.cliente) n.journey = ""; render(); if (n.cliente === "__new") $("#pcn")?.focus(); };
   const pcn = $("#pcn"); if (pcn) pcn.oninput = e => { n.nuovoCl = e.target.value; upd(); };
   const pcr = $("#pcr"); if (pcr) pcr.oninput = e => { n.refCl = e.target.value; };
   $$("[data-at]").forEach(el => el.oninput = () => { n.az[+el.dataset.at].t = el.value; });
   $$("[data-at]").forEach(el => el.onkeydown = e => { if (e.key === "Enter" && el.value.trim()) { n.az.push({t:"", dur:60}); render(); const ins = $$("[data-at]"); ins[ins.length-1].focus(); } });
   $$("[data-ad]").forEach(el => el.onchange = () => { n.az[+el.dataset.ad].dur = +el.value; });
   $$("[data-ax]").forEach(b => b.onclick = () => { n.az.splice(+b.dataset.ax, 1); render(); });
-  $$("[data-pk]").forEach(b => b.onclick = () => { n[b.dataset.pk] = b.dataset.pv; if (b.dataset.pk === "area") { n.cal = CALS[n.area][0]; if (n.area === "P") n.cliente = ""; } render(); });
+  $$("[data-pk]").forEach(b => b.onclick = () => { n[b.dataset.pk] = b.dataset.pv; if (b.dataset.pk === "area") { n.cal = CALS[n.area][0]; if (n.area === "P") n.cliente = ""; if (n.journey && areaJ(J(n.journey)) !== n.area) n.journey = ""; } render(); });
   $("#padd").onclick = () => { n.az.push({t:"", dur:60}); render(); const ins = $$("[data-at]"); ins[ins.length-1].focus(); };
   const cancel = () => guardForm(closePanel);
   $("#gx").onclick = cancel; $("#bk").onclick = cancel; $("#pcancel").onclick = cancel;
@@ -9308,7 +9326,7 @@ function createProj(n){
     let cl = n.area === "L" ? n.cliente : "";
     if (cl === "__new") { cl = "c" + (++uid); clients.push({id:cl, nome:n.nuovoCl.trim(), referente:n.refCl.trim() || "—", oreMese:0}); }
     const id = "p" + (++uid), titolo = n.titolo.trim();
-    milestones.push({id, goal:null, area:n.area, cliente: cl || undefined, journey: n.area === "P" && n.journey ? n.journey : undefined, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo, da: ddMon(TD), a:n.consLbl || fmtD(n.cons), stato:"in_linea", cal:n.cal});
+    milestones.push({id, goal:null, area:n.area, cliente: cl || undefined, journey: !cl && n.journey && J(n.journey) && areaJ(J(n.journey)) === n.area ? n.journey : undefined, titolo, breve: titolo.length > 28 ? titolo.slice(0, 26) + "…" : titolo, da: ddMon(TD), a:n.consLbl || fmtD(n.cons), stato:"in_linea", cal:n.cal});
     n.az.filter(a => a.t.trim()).forEach(a => actions.push({id:"a" + (++uid), t:a.t.trim(), ms:id, dur:a.dur, stato:"da_fare"}));
     return id;
 }
@@ -9333,6 +9351,8 @@ function renderGoalSide(){
     $$("#day [data-tl]").forEach(b => b.onclick = () => { state.tl = b.dataset.tl; render(); });
     $$("#day [data-tls]").forEach(b => b.onclick = () => { state.tls = b.dataset.tls; render(); });
     $$("#day [data-newpcl]").forEach(b => b.onclick = () => { state.newProj = newProjDefaults(b.dataset.newpcl); state.gtab = "progetti"; state.gsel = "__newp"; render(); $("#pt")?.focus(); });
+    $$("#day [data-newpj]").forEach(b => b.onclick = () => { state.newProj = newProjDefaults("", b.dataset.newpj); state.gtab = "progetti"; state.gsel = "__newp"; render(); $("#pt")?.focus(); });
+    $$("#day [data-newgj]").forEach(b => b.onclick = () => { const j = J(b.dataset.newgj); if (!j) return; openQuick("obiettivo", {area: areaJ(j), dentro: "j:" + j.id}); });
     $$("#day [data-addto]").forEach(b => b.onclick = () => { state.addTo = b.dataset.addto; render(); $("#aat")?.focus(); });
     $$("#day [data-mis]").forEach(b => b.onclick = () => { const g = G(id); if (!g || !g.misura) return;
       g.misura = {...g.misura, fatto: Math.max(0, g.misura.fatto + +b.dataset.mis)};
@@ -9408,7 +9428,7 @@ function projDash(m, page){
       ${state.addTo === key ? `<div class="aadd"><span class="ring"></span>${aaIn("aat")}${aaDur("aad")}<button class="repb ${state.repDraftNew && state.repDraftNew.unit ? "on" : ""}" data-repnew>↻ ${repShort(state.repDraftNew)}</button></div>${state.repFor === "new" ? repPop(state.repDraftNew = state.repDraftNew || repNew(), null) : ""}<div class="hint3" style="padding-left:8px">${T("Invio per aggiungere · Esc per chiudere", "Enter to add · Esc to close")}</div>`
         : `<button class="add" style="opacity:1" data-addto="${key}"><span class="ring"></span>${T("Nuova azione", "New action")}</button>`}</section>`; }).join("");
   return `<div class="pd" style="--a:${areaColor(m.area)}">
-    <div class="crumb"><button class="bk" data-pclose>‹ ${T("Progetti", "Projects")}</button><span class="sp"></span>${page ? state.projDay ? "" : `<button class="ibtn desk ${state.projDay?"on":""}" id="trp" title="${T("La giornata, per trascinare le azioni nel calendario", "The day, to drag actions into the calendar")}">${PANEL(false, state.projDay)}</button>` : `<button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button>`}</div>
+    <div class="crumb"><button class="bk" data-pclose>‹ ${T("Progetti e Rotte", "Projects & Journeys")}</button><span class="sp"></span>${page ? state.projDay ? "" : `<button class="ibtn desk ${state.projDay?"on":""}" id="trp" title="${T("La giornata, per trascinare le azioni nel calendario", "The day, to drag actions into the calendar")}">${PANEL(false, state.projDay)}</button>` : `<button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button>`}</div>
     <div class="pdh"><div class="pdt"><h2>${esc(m.titolo)}</h2>${stPill(m.stato) || `<span class="st in_linea"><i></i>${T("In linea", "On track")}</span>`}</div>
       <div class="pdm">${cl ? `<button class="cl" data-cl="${cl.id}">${esc(cl.nome)}</button> ·` : `${AREA[m.area]} ·`} ${T("dal", "from")} ${showD(m.da)} · ${T("consegna", "due")} <b>${showD(m.a)}</b>${m.cal ? ` · ${T("blocchi in", "blocks in")} <b>${esc(m.cal)}</b>` : ""}</div></div>
     <div class="kpis"><div><b>${done}/${as.length}</b><span>${T("azioni fatte", "actions done")}</span></div><div><b>${ore(doneH)} h</b><span>${T("fatte finora", "done so far")}</span></div><div><b>${ore(weekH)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div class="${days != null && days <= 14 ? "warnk" : ""}"><b>${days == null ? "—" : days + T(days === 1 ? " giorno" : " giorni", days === 1 ? " day" : " days")}</b><span>${T("alla consegna", "until due")}</span></div></div>
@@ -9527,19 +9547,22 @@ function msDetail(m){
     <div class="stats"><div><b>${d}/${t}</b><span>${esc(u)}</span></div><div><b>${ore(minsOf(a => a.ms === m.id)/60)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div><b>${showD(m.a)}</b><span>${T("consegna", "due")}</span></div></div>
     <div class="sect">${T("Azioni", "Actions")}</div>${msActs(m)}${viaBtn(m.goal ? "traguardo" : "progetto", m.id)}`;
 }
-/* un obiettivo in una riga, dentro il journey o il progetto di cui fa parte; at: come si apre da lì */
+/* un obiettivo in una riga, dentro la Grande Rotta o il progetto di cui fa parte; at: come si apre da lì */
 const goalRiga = (g, at) => { const [d,t,u] = goalProgress(g); return `<button class="prow" ${at}="${g.id}"><span><b>${esc(g.titolo)}</b><small>${t ? `${d}/${t} ${esc(u)}` : T("ancora nessun traguardo", "no milestones yet")}</small></span>${st(g.stato, STATI_OB)}</button>`; };
 function journeyDetail(j){
   const ps = milestones.filter(m => m.journey === j.id), gs = goals.filter(g => g.journey === j.id && g.stato !== "abbandonato");
+  const gn = gs.filter(vivoG).length, pn = ps.filter(m => !chiusoP(m)).length;
   const week = minsOf(a => { const g = goalOf(a); return g ? g.journey === j.id : !!a.ms && M(a.ms).journey === j.id; })/60;
   return `<button class="back" id="bk">‹ ${T("Indietro", "Back")}</button>
-    <div class="gk">${adot("P")}${T("Personale", "Personal")} · Journey</div>
-    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Un percorso che porti avanti: gli obiettivi e i progetti che ne fanno parte.", "A path you are following: the goals and projects that belong to it.")}</p>
-    <div class="stats"><div><b>${gs.length}</b><span>${gs.length===1?T("obiettivo", "goal"):T("obiettivi", "goals")}</span></div><div><b>${ps.length}</b><span>${ps.length===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
+    <div class="gk">${adot(areaJ(j))}${AREA[areaJ(j)]} · ${T("Grande Rotta", "Journey")}</div>
+    <h2 class="jh">${j.ico ? ICO(j.ico, 22, 1.8) : ""}${esc(j.nome)}</h2><p class="why">${T("Continua nel tempo: qui ci sono gli obiettivi e i progetti che ne fanno parte.", "It goes on over time: here are the goals and projects that belong to it.")}</p>
+    <div class="stats"><div><b>${gn}</b><span>${gn===1?T("obiettivo attivo", "active goal"):T("obiettivi attivi", "active goals")}</span></div><div><b>${pn}</b><span>${pn===1?T("progetto attivo", "active project"):T("progetti attivi", "active projects")}</span></div><div><b>${ore(week)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
     <div class="sect">${T("Obiettivi", "Goals")}</div>
     ${gs.map(g => goalRiga(g, "data-g")).join("") || `<p class="why">${T("Nessun obiettivo ancora.", "No goals yet.")}</p>`}
+    <button class="ghost" style="margin-top:8px;font-size:13px;padding:10px 12px" data-newgj="${esc(j.id)}">${T("Nuovo obiettivo per", "New goal for")} ${esc(j.nome)}</button>
     <div class="sect" style="margin-top:22px">${T("Progetti", "Projects")}</div>
     ${ps.map(m => { const [d,t,u] = msProgress(m); return `<button class="prow" data-g="${m.id}"><span><b>${esc(m.titolo)}</b><small>${T("entro", "by")} ${showD(m.a)} · ${d}/${t} ${esc(u)}</small></span>${st(m.stato, STATI_OB)}</button>`; }).join("") || `<p class="why">${T("Nessun progetto ancora.", "No projects yet.")}</p>`}
+    <button class="ghost" style="margin-top:8px;font-size:13px;padding:10px 12px" data-newpj="${esc(j.id)}">${T("Nuovo progetto per", "New project for")} ${esc(j.nome)}</button>
     ${viaBtn("journey", j.id)}`;
 }
 function clientDetail(c){
@@ -9994,8 +10017,8 @@ function renderHome(){
     <div class="hgrp">
       ${row("piano", I.board, T("Piano", "Plan"), T(`${wk} ${wk === 1 ? "azione" : "azioni"} questa settimana`, `${wk} ${wk === 1 ? "action" : "actions"} this week`))}
       ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => vivoG(g) && !daSetup(g) && okArea(g.area)).length} ${T("in corso", "in progress")}${(n => n ? ` · ${n} ${T("da setuppare", "to set up")}` : "")(goals.filter(g => daSetup(g) && okArea(g.area)).length)}`)}
-      ${row("progetti", I.folder, T("Progetti", "Projects"), `${milestones.filter(m => !m.goal && m.da && okArea(m.area) && !chiusoP(m)).length} ${T("in corso", "in progress")} · ${clients.length} ${T(clients.length === 1 ? "cliente" : "clienti", clients.length === 1 ? "client" : "clients")}`)}
-      ${row("azioni", I.list, T("Azioni", "Actions"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
+      ${row("progetti", I.folder, T("Progetti e Rotte", "Projects & Journeys"), `${milestones.filter(m => !m.goal && m.da && okArea(m.area) && !chiusoP(m)).length} ${T("in corso", "in progress")} · ${clients.length} ${T(clients.length === 1 ? "cliente" : "clienti", clients.length === 1 ? "client" : "clients")}`)}
+      ${row("azioni", I.list, T("Azioni e Promemoria", "Actions & Reminders"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
       ${row("revisione", I.review, T("Revisione", "Review"), T(`la sera e ${GIORNI_L[revDay()]}`, `evenings and ${GIORNI[revDay()]}s`))}
     </div>
     <div class="hgrp">${row("cal", ICO("calchk", 18, 1.8), T("Calendario", "Calendar"), `${ev} ${T("tra eventi e blocchi oggi", "events and blocks today")}`)}</div>
@@ -10195,15 +10218,16 @@ function renderDatePick(q){
 }
 /* "+": aggiungi al volo. Sul Mac, passando sopra il "+" si sceglie il tipo; cliccandolo (o con N) parte un'azione.
    Obiettivo e progetto si creano qui con il minimo (3 dicembre 2026): poi "Salva" resta dove sei, "Salva e apri" porta alla loro pagina. */
-const QTYPES = [["azione",T("Azione", "Action")],["promemoria",T("Promemoria", "Reminder")],["traguardo",T("Traguardo", "Milestone")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey","Journey"]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
-const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey","Journey",T("un percorso personale", "a personal path"),ICO("route", 18, 1.8)],"-",
-  ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["traguardo",T("Traguardo", "Milestone"),T("una tappa di un obiettivo", "a step toward a goal"),ICO("flag", 18, 1.8)],["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)]];   // dall'alto: l'azione resta la più vicina al "+"
+// 21 dicembre 2026 (Francesco): il traguardo non c'è più, si crea dentro il suo obiettivo; il promemoria viene prima dell'azione
+const QTYPES = [["promemoria",T("Promemoria", "Reminder")],["azione",T("Azione", "Action")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey",T("Grande Rotta", "Journey")]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
+const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey",T("Grande Rotta", "Journey"),T("una cosa che continua, senza fine", "something that goes on, with no end"),ICO("compass", 18, 1.8)],"-",
+  ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)]];   // dall'alto: l'azione resta la più vicina al "+"
 /* l'invito di una pagina vuota: le parole e l'icona sono quelle del "+", e il pulsante apre la stessa creazione (area già scelta dal filtro) */
 const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x => x[0] === tipo);
   return `<div class="invito"><p class="why">${frase}</p><button class="ghost" data-qnew="${tipo}">${ico}<span>${nuovo}<small>${cosa}</small></span></button></div>`; };
-const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per un journey
-const qDefaults = type => ({type, t:"", due: type === "traguardo" ? todayStr(14) : "", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
-  goal: (goals.find(vivoG) || {}).id, area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", jico:"route"});
+const JICONS = ["route","compass","heart","leaf","plane","book","coin","bolt"];   // le icone tra cui scegliere per una Grande Rotta
+const qDefaults = type => ({type, t:"", due:"", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
+  area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", cal:"", jico:"compass"});
 /* modificare un'azione già creata (5 dicembre 2026): la stessa finestra del "+", già compilata */
 const linkKey = a => a.ms ? a.ms : a.goal ? "g:" + a.goal : "off:" + areaOf(a);
 const repKeyOf = r => !r || !r.unit ? "" : r.unit === "giorno" ? "g" : r.unit === "mese" ? "m" : r.unit === "anno" ? "a"
@@ -10237,7 +10261,7 @@ const URTI_L = {t: T("Il titolo", "The title"), titolo: T("Il titolo", "The titl
   rem: T("Il promemoria", "The reminder"), link: T("Di cosa fa parte", "What it's part of"), ms: T("Di cosa fa parte", "What it's part of"), dur: T("La durata", "The duration"), stato: T("Lo stato", "The status"), nota: T("La nota", "The note"), desc: T("La descrizione", "The description"),
   area: T("L'area", "The area"), perche: T("Il perché", "The why"), misura: T("La misura", "The measure"), cal: T("Il calendario", "The calendar"), da: T("L'inizio", "The start"), a: T("La fine", "The end"), date: T("Il momento in calendario", "The time in the calendar"),
   quando: T("Il giorno e l'ora", "The day and time"), loc: T("Il luogo", "The location"), busy: T("Occupato o libero", "Busy or free"), vis: T("La visibilità", "The visibility"), ans: T("La tua risposta", "Your answer"),
-  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("Il journey", "The journey"), progetto: T("Il progetto", "The project"),
+  emoji: "L'emoji", referente: T("Il referente", "The contact"), oreMese: T("Le ore al mese", "The hours per month"), cliente: T("Il cliente", "The client"), journey: T("La Grande Rotta", "The journey"), progetto: T("Il progetto", "The project"),
   c: "La cifra", usd: "La cifra in dollari", ogni: "Ogni quanto", dom: "Di chi è", cat: "La categoria", data: "La prossima volta", d: "La data", m: "Il mese", y: "L'anno", at: "L'attività", cl: "Il cliente", con: "Il modo di pagare", avviso: "L'avviso", arch: "Se la paghi ancora", varia: "Se varia", bm: "Il mese"};
 const URTI_LUNGHI = ["nota", "desc", "perche"];
 /* un valore scritto per essere letto; undefined: non si sa dire in una parola, e l'avviso nomina solo il campo */
@@ -10297,7 +10321,7 @@ function openEdit(id){
   state.qadd = {...qDefaults("azione"), edit: a.id, ...o, o, due0: o.due, rep0: o.rep, stato0: o.stato};
   state.qanim = true; K.suono.premi(); render();
 }
-function openQuick(type){ clearPops(); state.qadd = qDefaults(type); state.qanim = true; state.qfocus = true; K.suono.premi(); render(); }
+function openQuick(type, con){ clearPops(); state.qadd = {...qDefaults(type), ...con}; state.qanim = true; state.qfocus = true; K.suono.premi(); render(); }
 /* il menu del "+" vive fuori da render(): passarci sopra non ridisegna la pagina */
 const hoverMQ = matchMedia("(hover:hover) and (min-width:721px)");
 let dialT = 0;
@@ -10536,8 +10560,8 @@ function qEsci(){
   }
   state.qadd = null; render();
 }
-const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T("Salvare il promemoria?", "Save this reminder?"), traguardo: T("Salvare il traguardo?", "Save this milestone?"),
-  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare il journey?", "Save this journey?")};
+const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T("Salvare il promemoria?", "Save this reminder?"),
+  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare la Grande Rotta?", "Save this journey?")};
 function qAskHtml(q){
   const riga = !q.t.trim() ? `<p>${T("Manca il titolo: con Salva torni a scriverlo.", "The title is missing: Save takes you back to write it.")}</p>`
     : q.type === "promemoria" && !q.due && !q.senza ? `<p>${T("Manca il giorno: con Salva lo scegli.", "The day is missing: Save lets you pick it.")}</p>`
@@ -10549,14 +10573,14 @@ function qAskHtml(q){
 /* 15 dicembre 2026 (Francesco): «metti anche un pulsante elimina per togliere qualcosa di creato». Elimina c'è per tutto quello che si crea in Goals
    (il promemoria, gli eventi e Finance l'avevano già) e chiede sempre conferma, come «Eliminare l'evento?». Un'azione sparisce con tutti i suoi
    blocchi, anche passati (senza l'azione non si disegnano), e gsync toglie i loro eventi da Google. Un traguardo, un obiettivo e un progetto portano
-   via le loro azioni allo stesso modo (deciso da Francesco: «spariscono insieme»), un obiettivo anche i suoi traguardi; un journey o un cliente lascia i progetti.
+   via le loro azioni allo stesso modo (deciso da Francesco: «spariscono insieme»), un obiettivo anche i suoi traguardi; una Grande Rotta o un cliente lascia i progetti.
    state.delAsk = {k, id}; i pulsanti hanno data-via="k:id" */
 const DELK = {
   azione: [A, T("Eliminare l'azione?", "Delete this action?"), T("Azione eliminata", "Action deleted"), T("Elimina", "Delete")],
   traguardo: [M, T("Eliminare il traguardo?", "Delete this milestone?"), T("Traguardo eliminato", "Milestone deleted"), T("Elimina il traguardo", "Delete milestone")],
   obiettivo: [G, T("Eliminare l'obiettivo?", "Delete this goal?"), T("Obiettivo eliminato", "Goal deleted"), T("Elimina l'obiettivo", "Delete goal")],
   progetto: [M, T("Eliminare il progetto?", "Delete this project?"), T("Progetto eliminato", "Project deleted"), T("Elimina il progetto", "Delete project")],
-  journey: [J, T("Eliminare il journey?", "Delete this journey?"), T("Journey eliminato", "Journey deleted"), T("Elimina il journey", "Delete journey")],
+  journey: [J, T("Eliminare la Grande Rotta?", "Delete this journey?"), T("Grande Rotta eliminata", "Journey deleted"), T("Elimina la Grande Rotta", "Delete journey")],
   cliente: [C, T("Eliminare il cliente?", "Delete this client?"), T("Cliente eliminato", "Client deleted"), T("Elimina il cliente", "Delete client")]};
 const viaBtn = (k, id) => `<div class="qfdel gvia"><button class="btn ghost danger" data-via="${k}:${esc(id)}">${DELK[k][3]}</button></div>`;
 /* le azioni che spariscono: lei, o tutte quelle della cosa eliminata (anche fatte e scartate) */
@@ -10565,7 +10589,7 @@ const delAz = (k, id) => k === "azione" ? actions.filter(a => a.id === id) : k =
 function delDice(k, id){
   const via = new Set(delAz(k, id).map(a => a.id)), n = via.size, b = allBlocks().filter(x => via.has(x.a)).length, pr = milestones.filter(m => m[k] === id).length;
   if (k === "azione") return [b ? T(` sparisce, con ${b === 1 ? "il suo blocco" : `i suoi ${b} blocchi`} nel calendario.`, ` will be deleted, with its ${b === 1 ? "block" : `${b} blocks`} on the calendar.`) : T(" sparisce.", " will be deleted."), ""];
-  const ob = k === "progetto" || k === "journey" ? goals.filter(g => g[k] === id).length : 0;   // gli obiettivi dentro un progetto o un journey restano
+  const ob = k === "progetto" || k === "journey" ? goals.filter(g => g[k] === id).length : 0;   // gli obiettivi dentro un progetto o una Grande Rotta restano
   if (k === "journey" || k === "cliente") { const c = [ob && T(ob === 1 ? "il suo obiettivo" : `i suoi ${ob} obiettivi`, ob === 1 ? "its goal" : `its ${ob} goals`), pr && T(pr === 1 ? "il suo progetto" : `i suoi ${pr} progetti`, pr === 1 ? "its project" : `its ${pr} projects`)].filter(Boolean).join(T(" e ", " and "));
     return [T(" sparisce.", " will be deleted."), c ? c[0].toUpperCase() + c.slice(1) + T(ob + pr === 1 ? " resta." : " restano.", ob + pr === 1 ? " stays." : " stay.") : ""]; }
   const ms = k === "obiettivo" ? milestones.filter(m => m.goal === id).length : 0;
@@ -10580,7 +10604,7 @@ function delFai(k, id){
   blocks = blocks.filter(b => !via.has(b.a)); for (let i = FUT.length - 1; i >= 0; i--) if (via.has(FUT[i].a)) FUT.splice(i, 1);
   const arr = {traguardo: milestones, progetto: milestones, obiettivo: goals, journey: journeys, cliente: clients}[k];
   if (arr) arr.splice(arr.findIndex(x => x.id === id), 1);
-  legami();   // i traguardi di un obiettivo, e i progetti di un journey o di un cliente
+  legami();   // i traguardi di un obiettivo, e i progetti di una Grande Rotta o di un cliente
 }
 function delChiudi(){ state.delAsk = null; render(); }
 /* le schede aperte su una cosa che non c'è più (eliminata qui o da un altro dispositivo) si chiudono */
@@ -10664,7 +10688,7 @@ function renderQuickAdd(){
   if (q.pick) {   // sotto il selettore della data resta la pagina, ferma (senza i suoi id, che userebbe il selettore)
     if (full) $("#face").insertAdjacentHTML("beforeend", `<div class="qsheet qfull qsotto" aria-hidden="true">${fullHtml().replace(/ id="[^"]*"/g, "")}</div>`);
     renderDatePick(q); return; }
-  const chips = (key, opts) => `<div class="qchips">${opts.map(([k, l]) => `<button data-qk="${key}" data-qv="${k}" class="${q[key] === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  const chips = (key, opts) => `<div class="qchips">${opts.map(([k, l]) => `<button data-qk="${key}" data-qv="${esc(k)}" class="${q[key] === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const areaChips = `<div class="qlab">Area</div>${chips("area", [["L", `${adot("L")}${AREA.L}`], ["P", `${adot("P")}${AREA.P}`]])}`;
   const big = ["obiettivo","progetto","journey"].includes(q.type);
   const body = q.type === "azione" ? `<input class="qin" id="qt" placeholder="${T("Cosa devi fare?", "What do you need to do?")}" value="${esc(q.t)}" autocomplete="off">
@@ -10683,21 +10707,21 @@ function renderQuickAdd(){
       <div class="qlab">${T("Quando", "When")}</div><div class="qchips">${promQuick().map(([l, d, m], i) => `<button data-qpq="${i}" class="${q.due === dueKey(d) && q.time === m ? "on" : ""}">${l}<small>${hhmm(m)}</small></button>`).join("")}${pzChip(q)}</div>
       <button class="qdate ${q.due || q.senza ? "set" : ""}" data-qpick>${ICO("bell", 17, 1.8)}<span>${q.due ? dueSummary(q) : q.senza ? PIAN_LBL : T("Scegli giorno e ora", "Pick day and time")}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
       ${areaChips}`
-    : q.type === "traguardo" ? `<input class="qin" id="qt" placeholder="${T("Il traguardo, per esempio: video 7 e 8 montati", "The milestone, e.g. videos 7 and 8 edited")}" value="${esc(q.t)}" autocomplete="off">
-      <div class="qlab">${T("Di quale obiettivo", "Which goal")}</div><select class="qsel" id="qgoal">${goals.filter(vivoG).map(g => `<option value="${g.id}" ${q.goal === g.id ? "selected" : ""}>${esc(g.breve || g.titolo)}</option>`).join("")}</select>
-      <div class="qlab">${T("Entro", "Due by")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>`
     : q.type === "obiettivo" ? `<input class="qin" id="qt" placeholder="${T(`Cosa vuoi ottenere entro il ${showD(SEASON.a)}?`, `What do you want to achieve by ${showD(SEASON.a)}?`)}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
       ${(() => { if (!dentroOk(q.dentro, q.area)) q.dentro = ""; return `<div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qdentro">${dentroVoci(q.area, q.dentro)}</select>`; })()}
+      ${(() => { const l = CALS[q.area]; if (!l.includes(q.cal)) q.cal = l[0]; return l.length > 1 ? `<div class="qlab">${T("Blocchi nel calendario", "Blocks in the calendar")}</div>${chips("cal", l.map(c => [c, esc(c)]))}` : ""; })()}
       <div class="qlab">${T("Come lo misuri", "How you measure it")}</div>${chips("mis", [["traguardi", T("Con i traguardi", "With milestones")], ["numero", T("Con un numero", "With a number")]])}
       ${q.mis === "numero" ? `<div class="qrow"><input class="qsel num" id="qnum" type="number" min="1" placeholder="10" value="${esc(q.num)}"><input class="qsel" id="qunit" placeholder="${T("video, clienti, km…", "videos, clients, km…")}" value="${esc(q.unita)}" autocomplete="off"></div>` : ""}`
-    : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("Il percorso, per esempio: Corpo e testa", "The path, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
+    : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("La rotta, per esempio: Corpo e testa", "The journey, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
+      ${areaChips}
       <div class="qlab">${T("Icona", "Icon")}</div><div class="qchips qicons">${JICONS.map(k => `<button data-qk="jico" data-qv="${k}" class="${q.jico === k ? "on" : ""}" aria-label="${k}">${ICO(k, 18, 1.8)}</button>`).join("")}</div>
-      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Un journey è personale: raccoglie obiettivi e progetti personali, come il cliente per il lavoro.", "A journey is personal: it gathers personal goals and projects, the way a client does for work.")}</p>`
+      <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Non ha una consegna: raccoglie gli obiettivi e i progetti che ne fanno parte.", "It has no due date: it gathers the goals and projects that belong to it.")}</p>`
     : `<input class="qin" id="qt" placeholder="${T("Cosa devi consegnare?", "What do you need to deliver?")}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
       ${q.area === "L" ? `<div class="qlab">${T("Cliente", "Client")}</div><select class="qsel" id="qcl"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${q.cliente === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select>`
-        : `<div class="qlab">Journey</div><select class="qsel" id="qjo"><option value="">${T("Nessun journey", "No journey")}</option>${journeys.map(j => `<option value="${j.id}" ${q.journey === j.id ? "selected" : ""}>${esc(j.nome)}</option>`).join("")}</select>`}
+        : ""}
+      ${(() => { if (!rotteDi(q.area).some(j => j.id === q.journey)) q.journey = ""; return `<div class="qlab">${T("Grande Rotta", "Journey")}</div><select class="qsel" id="qjo"><option value="">${T("Nessuna Grande Rotta", "No journey")}</option>${rotteDi(q.area).map(j => `<option value="${esc(j.id)}" ${q.journey === j.id ? "selected" : ""}>${esc(j.nome)}</option>`).join("")}</select>`; })()}
       <div class="qlab">${T("Consegna", "Due date")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${q.due ? dueSummary(q) : T("Scegli la data di consegna", "Pick the due date")}</span>${ICO("chev", 15, 2)}</button>`;
   const foot = big ? `<button class="btn ann" data-qx>${T("Annulla", "Cancel")}</button><span class="sp"></span><button class="btn alt" data-qopen>${T("Salva e apri", "Save and open")}</button><button class="btn main" data-qsave>${T("Salva", "Save")}</button>`
     : `${q.edit && q.type === "promemoria" ? `<button class="btn ghost danger" data-pdel>${T("Elimina", "Delete")}</button><span class="sp"></span>` : q.edit ? `<button class="btn ghost danger" data-via="azione:${q.edit}">${T("Elimina", "Delete")}</button><span class="sp"></span>` : ""}<button class="btn ann" data-qx>${T("Annulla", "Cancel")}</button><button class="btn main" data-qsave>${q.edit ? T("Salva", "Save") : T("Aggiungi", "Add")}</button>`;
@@ -10711,6 +10735,7 @@ function renderQuickAdd(){
     else { K.anima(sh, [{transform:"translateY(100%)"}, {transform:"none"}], {ms: Math.max(220, K.dur(sh.offsetHeight, 1)), ease:"kit.land", tieni:false}); K.anima($("#qback"), [{opacity:0}, {opacity:1}], {ms:200, ease:"m3.standard", tieni:false}); } }
   state.qanim = false;
   const t = $("#qt"); if (t) { t.oninput = () => { q.t = t.value; }; t.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); save(e.metaKey || e.ctrlKey); } }; if (state.qfocus) { requestAnimationFrame(() => t.focus()); state.qfocus = false; } }
+  const qty = sh.querySelector(".qtypes"), qon = qty && qty.querySelector("button.on"); if (qon) qty.scrollLeft = qon.offsetLeft - (qty.clientWidth - qon.offsetWidth) / 2;   // sul telefono i tipi scorrono: quello scelto si vede sempre
   const close = () => { state.qadd = null; render(); };
   const qb = $("#qback"); if (qb) qb.onclick = qEsci; const qx = sh.querySelector("[data-qx]"); if (qx) qx.onclick = qEsci;
   /* Indietro, su una cosa che c'è già, salva da solo e non ti tiene mai dentro: senza titolo chiude e lo dice. Su una nuova chiede (qEsci) */
@@ -10752,12 +10777,11 @@ function renderQuickAdd(){
   $$("#qsheet [data-qpick]").forEach(b => b.onclick = () => { q.prev = {due: q.due, time: q.time, rep: q.rep, rem: q.rem, senza: q.senza}; q.pick = true; q.dpScroll = null; q.dpWeeks = 0; K.suono.premi(); render(); });
   const ql = $("#qlink"); if (ql) ql.onchange = e => { q.link = e.target.value; };
   const qu0 = sh.querySelector("[data-qunplan]"); if (qu0) qu0.onclick = () => { q.unplan = !q.unplan; K.suono.scelta(1, 1.3); render(); };
-  const qg = $("#qgoal"); if (qg) qg.onchange = e => { q.goal = e.target.value; };
   const qn = $("#qnum"); if (qn) qn.oninput = e => { q.num = e.target.value; };
   const qu = $("#qunit"); if (qu) { qu.oninput = e => { q.unita = e.target.value; }; qu.onkeydown = e => { if (e.key === "Enter") save(e.metaKey || e.ctrlKey); }; }
-  const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; };
+  const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; if (q.cliente && q.journey) { q.journey = ""; render(); $("#qcl")?.focus(); } };
   const qde = $("#qdentro"); if (qde) qde.onchange = e => { q.dentro = e.target.value; };
-  const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; };
+  const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; if (q.journey && q.cliente) { q.cliente = ""; render(); $("#qjo")?.focus(); } };   // di un cliente o di una Grande Rotta, non di tutti e due
   // 9 dicembre 2026: in Modifica anche durata e stato (e cosa aspetti, se è in attesa)
   $$("#qsheet [data-qdur]").forEach(b => b.onclick = () => { q.dur = +b.dataset.qdur; K.suono.scelta(1, 1.3); render(); });
   $$("#qsheet [data-qst]").forEach(b => b.onclick = () => { q.stato = b.dataset.qst; K.suono.scelta(1, 1.3); render(); if (q.stato === "in_attesa") $("#qnotaEd textarea")?.focus(); });
@@ -10810,19 +10834,15 @@ function renderQuickAdd(){
         time: q.due && q.time != null ? q.time : undefined, rem: q.due && q.rem ? q.rem : undefined, rip: q.due && q.rep ? repFromKey(q.rep, dueDate(q.due)) : q.rip0 || undefined,
         fase: q.fase && q.fase[0] === q.link ? q.fase[1] : undefined});   // rip0 e fase: scelte nella colonna, prima di aprire i dettagli con la freccia
       state.qadd = null; render(); sorrisoMini(T("Aggiunta", "Added"), q.t.trim()); return; }
-    if (q.type === "traguardo") {
-      if (!goals.some(g => g.id === q.goal && vivoG(g))) return;   // 14 dicembre 2026: senza un obiettivo a cui legarlo non nasce niente (prima un traguardo fantasma, e un errore)
-      milestones.push({id: "t" + (++uid), goal: q.goal, titolo: q.t.trim(), breve: q.t.trim(), da: todayStr(0), a: q.due, stato: "in_linea", futuro: true});
-      state.qadd = null; render(); sorrisoMini(T("Traguardo aggiunto", "Milestone added"), G(q.goal).breve); return; }
     // obiettivo e progetto: lo stesso oggetto che crea il modulo completo
     if (q.type === "progetto" && !q.due) { sh.querySelector("[data-qpick]").click(); return; }
-    const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico}), journeys[journeys.length - 1].id)
+    const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico, area: q.area}), journeys[journeys.length - 1].id)
       : q.type === "obiettivo"
-      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, dentro: q.dentro, ms: []})
-      : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.area === "P" ? q.journey : "", consLbl: q.due, az: []});
+      ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area].includes(q.cal) ? q.cal : CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, dentro: q.dentro, ms: []})
+      : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.journey, consLbl: q.due, az: []});
     state.qadd = null;
     if (andOpen) { K.suono.premi(); guardForm(() => openItem(id)); return; }
-    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Journey creato", "Journey created") : T("Progetto creato", "Project created"), q.t.trim());
+    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Grande Rotta creata", "Journey created") : T("Progetto creato", "Project created"), q.t.trim());
   }
   sh.querySelector("[data-qsave]").onclick = () => save(false);
   const qo = sh.querySelector("[data-qopen]"); if (qo) qo.onclick = () => save(true);
@@ -11001,7 +11021,7 @@ function renderActions(onlyRip){
   </div>`;
   const n = todo.length + rip.length;
   $("#main").innerHTML = `
-    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni", "Actions")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
+    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : phoneMQ.matches ? T("Piano", "Plan") : T("Azioni e Promemoria", "Actions & Reminders")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
     ${onlyRip ? `<p class="ripnote">${T("Il blocco in calendario è passato senza che le facessi. Rimettile oggi o scegli tu quando.", "Their calendar block passed without you doing them. Put them back today or choose when.")}</p>` : ""}
     <div class="scroll azs"><div class="az ${onlyRip ? "solo" : ""}"><div>${left}${onlyRip ? "" : archBtn("azione")}</div>${aside}</div></div>`;
   bindProm();
@@ -11734,7 +11754,7 @@ renderBar(); render(); if (eraQui) scrRimetti(eraQui.scr);
 /* una scheda aperta e non toccata (anche quella della notifica di prima) si può sostituire; una dove hai cambiato qualcosa no */
 const qPulita = q => { if (!q) return true; if (q.pick || q.unplan) return false; const t = (q.t || "").trim();
   if (!q.edit) return !t && q.due === qDefaults(q.type).due && !((q.type === "azione" ? q.nota : q.type === "promemoria" ? q.desc : "") || "").trim()
-    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim()));   // nuova: niente di scritto e nessun giorno scelto (il traguardo nasce già con un giorno)
+    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim()));   // nuova: niente di scritto e nessun giorno scelto
   if (q.type === "azione") { const a = A(q.edit); return !!a && t === (a.t || "").trim() && q.due === q.due0 && q.rep === q.rep0 && q.stato === q.stato0
     && q.dur === a.dur && (q.nota || "") === (a.nota || "") && q.link === linkKey(a) && (q.rem || "") === (a.rem || "") && q.time === (a.time != null ? a.time : null); }
   if (q.type === "promemoria") { const p = PR(q.edit); return !!p && t === (p.t || "").trim() && q.due === q.due0 && q.rep === q.rep0
