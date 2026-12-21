@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "0b31a0d6e630";</script>
+<script>window.KAIROS_VER = "f875e1457fa7";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -665,6 +665,8 @@ select.fi{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .btn:disabled{opacity:.4;cursor:default}
 .gcal{font-size:12.5px;color:var(--faint);margin:-10px 0 18px}
 .gcal b{color:var(--muted);font-weight:400}
+.gparte{display:flex;align-items:center;gap:12px;margin:0 0 18px} .gparte label{flex:none;font-size:12.5px;color:var(--muted)}
+@media (max-width:720px){ .gparte .fi{font-size:15px;height:40px} }
 
 /* calendario: numero della settimana, viste, navigazione */
 .wkn{font-size:12px;color:var(--muted);background:var(--col);border-radius:999px;padding:4px 11px;white-space:nowrap}
@@ -6770,7 +6772,7 @@ const ORFANI = [];
 function legami(){
   for (let i = milestones.length - 1; i >= 0; i--) if (milestones[i].goal && !G(milestones[i].goal)) milestones.splice(i, 1);
   milestones.forEach(m => { if (m.cliente && !C(m.cliente)) m.cliente = undefined; if (m.journey && !J(m.journey)) m.journey = undefined; });
-  goals.forEach(g => { const p = g.progetto && M(g.progetto); if (g.progetto && (!p || p.goal)) g.progetto = undefined; if (g.journey && !J(g.journey)) g.journey = undefined; });
+  goals.forEach(g => { const p = g.progetto && M(g.progetto); if (g.progetto && (!p || p.goal)) g.progetto = undefined; if (g.journey && (g.progetto || !J(g.journey))) g.journey = undefined; });
   actions.forEach(a => { if (a.ms && !M(a.ms)) { a.ms = undefined; a.fase = undefined; } if (a.goal && !G(a.goal)) a.goal = undefined; });
   const solo = b => { if (A(b.a)) return true; if (b.gid && b.gcal) ORFANI.push([b.gcal, b.gid, "", 1]); return false; };
   blocks = blocks.filter(solo); for (let i = FUT.length - 1; i >= 0; i--) if (!solo(FUT[i])) FUT.splice(i, 1);
@@ -9212,6 +9214,12 @@ function renderNewGoal(){
 const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: area === "P" ? journeys : []});
 const dentroOk = (v, area) => { const d = dentroDi(area), id = String(v || "").slice(2); return !!id && d[v[0]]?.some(x => x.id === id); };
 const dentroNome = g => g.progetto && isProj(g.progetto) ? [g.progetto, M(g.progetto).breve || M(g.progetto).titolo] : g.journey && J(g.journey) ? [g.journey, J(g.journey).nome] : null;
+/* le voci della scelta, nel "+" e nel dettaglio di un obiettivo che c'è già: lì resta in elenco anche il suo progetto se è finito */
+function dentroVoci(area, v){
+  const d = dentroDi(area), ora = v[0] === "p" && isProj(v.slice(2)) ? M(v.slice(2)) : null, ps = ora && !d.p.includes(ora) ? [...d.p, ora] : d.p;
+  const op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${v === k + ":" + x.id ? "selected" : ""}>${l}</option>`;
+  return `<option value="">${area === "P" ? T("Nessun progetto o journey", "No project or journey") : T("Nessun progetto", "No project")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="Journey">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
+}
 /* crea l'obiettivo dal modulo completo o dal foglio del "+" (3 dicembre 2026) */
 function createGoal(n){
     const id = "g" + (++uid), titolo = n.titolo.trim();
@@ -9290,6 +9298,9 @@ function renderGoalSide(){
       if (isProj(id)) { state.gopen = false; state.projOpen = id; state.screen = "obiettivi"; state.gtab = "progetti"; render(); return; }
       state.gsel = id; state.addTo = null; state.msSel = null; render(); });
     $("#gx").onclick = closePanel; const bk = $("#bk"); if (bk) bk.onclick = closePanel;
+    const gde = $("#gdentro"); if (gde) gde.onchange = () => { const g = G(id), v = gde.value; if (!g) return;
+      g.progetto = v[0] === "p" ? v.slice(2) : undefined; g.journey = v[0] === "j" ? v.slice(2) : undefined;
+      K.suono.scelta(1, 1.3); render(); $("#gdentro")?.focus(); };
     $$("[data-conf]").forEach(b => b.onclick = () => { const g = G(b.dataset.conf); g.stato = g.proposto; render(); });
     $$("#day [data-ms]").forEach(b => b.onclick = () => { state.msSel = b.dataset.ms; state.addTo = null; render(); });
     $$("#day [data-tl]").forEach(b => b.onclick = () => { state.tl = b.dataset.tl; render(); });
@@ -9462,6 +9473,7 @@ function goalDetail(g){
     <h2>${esc(g.titolo)}</h2>
     <p class="why">${esc(g.perche) || '<span style="color:var(--faint)">' + T("Nessun perché scritto.", "No why written yet.") + '</span>'}</p>
     ${g.cal ? `<p class="gcal">${T(`I blocchi vanno nel calendario <b>${esc(g.cal)}</b>`, `Blocks go in the <b>${esc(g.cal)}</b> calendar`)}</p>` : ""}
+    <div class="gparte"><label for="gdentro">${T("Di cosa fa parte", "Part of")}</label><select class="fi" id="gdentro">${dentroVoci(g.area, g.progetto ? "p:" + g.progetto : g.journey ? "j:" + g.journey : "")}</select></div>
     ${g.stato==="abbandonato" ? `<div class="prop">${T("Lasciato andare", "Let go")}: ${esc(g.motivo)}</div>` : ""}
     ${g.proposto!==g.stato ? `<div class="prop">${T("Dal ritmo, Kairos propone", "From your pace, Kairos suggests")} ${st(g.proposto, STATI_OB)}<button data-conf="${g.id}">${T("Conferma", "Confirm")}</button></div>` : ""}
     <div class="stats"><div><b>${d}/${t}</b><span>${esc(u)}</span>${g.misura ? `<span class="mstep"><button data-mis="-1" aria-label="${T("Uno in meno", "One less")}">−</button><button data-mis="1" aria-label="${T("Uno in più", "One more")}">+</button></span>` : ""}</div><div><b>${ore(tot)} h</b><span>${T("fatte nella stagione", "done this season")}</span></div><div><b>${ore(planned)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div></div>
@@ -10623,8 +10635,7 @@ function renderQuickAdd(){
       <div class="qlab">${T("Entro", "Due by")}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>`
     : q.type === "obiettivo" ? `<input class="qin" id="qt" placeholder="${T(`Cosa vuoi ottenere entro il ${showD(SEASON.a)}?`, `What do you want to achieve by ${showD(SEASON.a)}?`)}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
-      ${(() => { const d = dentroDi(q.area), op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${q.dentro === k + ":" + x.id ? "selected" : ""}>${l}</option>`; if (!dentroOk(q.dentro, q.area)) q.dentro = "";
-        return `<div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qdentro"><option value="">${q.area === "P" ? T("Nessun progetto o journey", "No project or journey") : T("Nessun progetto", "No project")}</option>${d.p.length ? `<optgroup label="${T("Progetti", "Projects")}">${d.p.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="Journey">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}</select>`; })()}
+      ${(() => { if (!dentroOk(q.dentro, q.area)) q.dentro = ""; return `<div class="qlab">${T("Di cosa fa parte", "Part of")}</div><select class="qsel" id="qdentro">${dentroVoci(q.area, q.dentro)}</select>`; })()}
       <div class="qlab">${T("Come lo misuri", "How you measure it")}</div>${chips("mis", [["traguardi", T("Con i traguardi", "With milestones")], ["numero", T("Con un numero", "With a number")]])}
       ${q.mis === "numero" ? `<div class="qrow"><input class="qsel num" id="qnum" type="number" min="1" placeholder="10" value="${esc(q.num)}"><input class="qsel" id="qunit" placeholder="${T("video, clienti, km…", "videos, clients, km…")}" value="${esc(q.unita)}" autocomplete="off"></div>` : ""}`
     : q.type === "journey" ? `<input class="qin" id="qt" placeholder="${T("Il percorso, per esempio: Corpo e testa", "The path, e.g. Body and mind")}" value="${esc(q.t)}" autocomplete="off">
