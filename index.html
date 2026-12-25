@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "bdc7dbbcffa3";</script>
+<script>window.KAIROS_VER = "69b35296494d";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1909,7 +1909,6 @@ body[data-azi=bordo] .az .rw:hover .aico,body[data-azi=fuori] .az .rw:hover .aic
 .tabbar .bdg{position:absolute;top:1px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--warn);color:#17171B;font-size:10px;font-weight:700;font-style:normal;line-height:16px}
 /* Casa */
 .hm{padding:4px 16px 120px;display:flex;flex-direction:column;gap:14px}
-.hm .hdate{margin:0 2px;color:var(--muted);font-size:13px}
 .hgrp{background:var(--col);border-radius:16px;overflow:hidden}
 .hrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 14px 14px 16px;text-align:left;color:var(--ink)}
 .hgrp .hrow + .hrow{box-shadow:0 -1px 0 var(--line)}
@@ -1958,9 +1957,11 @@ body.light .hrow.cosa .hic,body.light .hgrp .hrow.cosa.giu .hic{color:color-mix(
 .qfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:4px} .qfoot .btn.ghost{background:transparent;color:var(--muted)} .qfoot .btn{height:40px;padding:0 18px;font-size:14px}
 .board .pc.go{cursor:pointer}
 .board .pc.go .act{cursor:grab}
-/* Home sul telefono: la data è il titolo */
-.hmtop h1{font-size:28px !important}
-.hm .hdate{margin:-6px 2px 4px !important;font-size:14px !important;color:var(--muted)}
+/* Home sul telefono: il titolo è la stagione e sotto, grande uguale ma grigia, la settimana (25 dicembre 2026, Francesco, «B» di mockup/home-titolo-stagione.html;
+   prima era la data, con la stagione sotto in piccolo). Un nome lungo finisce coi puntini; i 4 px in fondo alle righe tengono intere le code di g e p */
+.top.hmtop{padding-bottom:8px}
+.hmtop h1{font-size:28px !important;line-height:1.14;top:-6px;overflow:visible;font-variant-numeric:tabular-nums}
+.hmtop h1 span{display:block;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px;margin-bottom:-4px} .hmtop h1 span + span{color:var(--muted)}
 /* il logo che sorride dopo "Aggiungi" */
 .kmini{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:22px;background:rgba(32,32,38,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(8,8,12,.5),inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;max-width:calc(100vw - 40px)}
 /* 16 dicembre 2026 · lo stesso campo cambiato su due dispositivi: resta finché non lo chiudi (urtoDraw). Sul Mac in alto (in basso ci sono la scheda, il + e l'avviso breve), sul telefono sopra la barra. Fondo e ombra delle domande */
@@ -5268,6 +5269,15 @@ window.KF = (() => {
 .pcard .pn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .pcard .pn span:last-child{white-space:nowrap;flex:none}
 .p30 .row .dot{background:var(--c);width:8px;height:8px;flex:none} .p30 .row .dd{width:74px;flex:none;color:var(--muted);font-size:12.5px} .p30 .row .nx{width:110px} .p30 .row .v.plus{color:var(--fin)}
 .p30 .row:not(button){cursor:default}
+/* Scadenze, la pagina del telefono (25 dicembre 2026): i gruppi come in Scadenze di Goals (.dgh, .dcard, .drow in index.html) */
+.sctot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px} .sctot > div{background:var(--col);border-radius:16px;padding:14px 16px}
+.sctot b{display:block;font:600 26px/1 var(--fd);letter-spacing:-.02em;margin-top:8px}
+.scgh{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)} .top + .scgh{margin-top:0} .scgh span{color:var(--muted)}
+.scgr{background:var(--col);border-radius:16px;padding:4px}
+.scr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;text-align:left;cursor:pointer} .scr + .scr{box-shadow:0 -1px 0 var(--line2)} .scr:active{background:var(--hover)}
+.scr .dot{background:var(--c);width:8px;height:8px;flex:none}
+.scr .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:0} .scr .tx b{font-size:15px;line-height:1.3;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .scr .tx small{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .v{font-size:14px;white-space:nowrap;flex:none} .scr .v.plus{font-weight:600}
 
 /* i dollari */
 .usd{display:inline-block;font:600 10px/1 var(--fui);font-style:normal;color:var(--muted);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:4px;padding:2px 4px;margin-left:7px;vertical-align:middle;position:relative;top:-1px;letter-spacing:0;text-decoration:none;cursor:default}
@@ -5454,10 +5464,16 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(14,14,18,.6),0 8px 24px rgba(14,14,18,.45)}
   body.light .ftab{background:rgba(250,250,252,.82);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 8px 24px rgba(20,20,32,.12)}
-  .ftab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);padding:6px 0;border-radius:999px}
+  /* 25 dicembre 2026 (Francesco, B di mockup/finance-barra-telefono.html): Home · + · Scadenze, con le misure della barra di Goals (.tabbar.t3 in index.html).
+     Prima erano cinque voci da 10 px: Panoramica, Entrate, +, Ricorrenti, Tasse */
+  .ftab{align-items:center}
+  .ftab button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;font-weight:500;color:var(--muted);padding:4px 0;border-radius:999px}
+  .ftab button svg{width:23px;height:23px}
   .ftab button.on{color:var(--ink);background:var(--hover)}
-  .ftab button.mid{flex:0 0 52px}
-  .ftab button.mid span{width:40px;height:40px;border-radius:50%;background:var(--fin-g);color:var(--fin-on);display:grid;place-items:center}
+  .ftab button.mid{flex:0 0 58px;height:58px;margin:-16px 10px;padding:0;border-radius:50%;background:var(--fin-g);color:var(--fin-on);
+    box-shadow:0 10px 24px color-mix(in srgb,var(--fin) 35%,transparent),0 0 0 5px color-mix(in srgb,var(--bg) 90%,transparent);transition:transform 160ms cubic-bezier(.1,.75,.15,1)}
+  .ftab button.mid svg{width:24px;height:24px} .ftab button.mid:active{transform:scale(.92)}
+  .solomac{display:none}
 }
 @keyframes fymf{0%,30%{box-shadow:0 0 0 2px var(--fin)}100%{box-shadow:0 0 0 2px transparent}}
 @keyframes fdalpiu{from{opacity:0;transform:translateY(10px) scale(.94)}}
@@ -5700,6 +5716,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     anni: sv('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.5v3.6h3.6"/><path d="M12 8v4.3l2.8 1.9"/>', 17),
     tasse: sv('<path d="M4 9.5L12 4l8 5.5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 20h17"/>', 17),
     chev: sv('<path d="M9.5 6l6 6-6 6"/>', 15, 2),
+    casa: sv('<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 01-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 014 19z"/>', 23), scad: sv('<path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 1.5h-14z"/><path d="M10 20.5a2 2 0 004 0"/>', 23),   // la casa e la campanella della barra di Goals
     lock: sv('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>', 17),
   };
   // l'icona di Finance nella barra di Kairos e del Calendario: una moneta vista di fronte con una valuta inventata, la clessidra
@@ -5722,7 +5739,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
      nel mese in corso anche se il suo «primo del mese» è passato, ma solo se è un rinnovo: una spesa di ogni mese senza giorno contava
      due volte, questo mese e il primo del prossimo. (3) Dove il filtro non si vede (Panoramica, Entrate, Scadenze fiscali, Resoconti,
      Impostazioni) non vale: prima, scelto «Lavoro» in Spese ricorrenti, la Panoramica contava solo quelle senza dirlo */
-  const SENZA_FILTRO = ["pan", "ent", "tasse", "anni", "set", "prof"];
+  const SENZA_FILTRO = ["pan", "scad", "ent", "tasse", "anni", "set", "prof"];
   const viste = () => SENZA_FILTRO.includes(S.sez) ? attive() : rows();
   function prossimi(days = 30) {
     const out = [], end = new Date(TODAY); end.setDate(end.getDate() + days);
@@ -6023,6 +6040,41 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     </div>`;
   }
 
+  /* ---------- Scadenze, sul telefono ----------
+     25 dicembre 2026 (Francesco, B di mockup/finance-barra-telefono.html): dalla barra in basso, tutto quello che ha una data, in fila: spese, rinnovi,
+     incassi e tasse. Sul telefono «I prossimi 30 giorni» della Panoramica stanno qui; sul Mac restano dov'erano. Le spese di ogni mese si vedono solo
+     per i prossimi 30 giorni (se no la stessa comparirebbe dodici volte), il resto per 12 mesi. I gruppi sono quelli di Scadenze di Goals, ma i mesi
+     dell'anno dopo hanno il loro nome: a dicembre finirebbe quasi tutto sotto «2027». Senza numero sulla campanella: qui non c'è niente da spuntare */
+  // quello che entra ed esce da oggi fino al giorno prima di «fine»: la stessa lista per la Panoramica e per Scadenze
+  function arrivi(fine) {
+    return [...prossimi(Math.round((fine - TODAY) / 864e5)).map(x => ({dt: x.dt, nod: x.nod, k: "spese", t: x.r.t, v: -x.r.c, id: x.r.id, ogni: x.r.ogni})),
+      ...ENT.filter(e => isFut(e) && pD(e.d) < fine).map(e => ({dt: pD(e.d), k: "ent", t: `${e.cl}${e.t ? " · " + e.t : ""}`, v: e.c, ent: e.id})),
+      ...prossTasse().filter(x => x.dt < fine && x.c > 0).map(x => ({dt: x.dt, k: "tasse", t: x.t, v: -x.c, st: true}))].sort((a, b) => a.dt - b.dt);
+  }
+  const entraEsce = ev => ({entra: sum(ev.filter(x => x.v > 0).map(x => x.v)), esce: sum(ev.filter(x => x.v < 0).map(x => -x.v))});   // 14 dicembre 2026: senza uscite era «-0 €»
+  function scadGruppi() {
+    const y = TODAY.getFullYear(), mo = TODAY.getMonth(), g30 = new Date(TODAY), anno = new Date(y + 1, mo, TODAY.getDate()); g30.setDate(g30.getDate() + 30);
+    const dom = new Date(TODAY); dom.setDate(dom.getDate() + 6 - (dom.getDay() + 6) % 7);   // la domenica di questa settimana
+    const G = new Map();
+    for (const x of arrivi(anno)) { if (x.ogni === 1 && x.dt >= g30) continue;
+      const n = Math.round((x.dt - TODAY) / 864e5), dy = x.dt.getFullYear(), dm = x.dt.getMonth();
+      // senza giorno conta solo il mese: il primo del mese è un segnaposto, non «domani»
+      const [o, t] = !x.nod && n === 0 ? [0, "Oggi"] : !x.nod && n === 1 ? [1, "Domani"] : !x.nod && x.dt <= dom ? [2, "Questa settimana"]
+        : dy === y && dm === mo ? [3, "Questo mese"] : [dy * 12 + dm, Cap(MESI[dm]) + (dy !== y ? " " + dy : "")];
+      if (!G.has(o)) G.set(o, {gruppo: t, xs: []}); G.get(o).xs.push(x); }
+    return {tot: entraEsce(arrivi(g30)), gruppi: [...G].sort((a, b) => a[0] - b[0]).map(([, g]) => ({gruppo: g.gruppo, xs: [...g.xs.filter(x => !x.nod), ...g.xs.filter(x => x.nod)]}))};
+  }
+  function vScad() {
+    const {tot, gruppi} = scadGruppi();
+    const quandoS = (x, g) => x.nod ? "giorno da definire" : `${g === "Questa settimana" ? GGL[(x.dt.getDay() + 6) % 7] + " " : ""}${x.dt.getDate()} ${MES3[x.dt.getMonth()]}`;
+    const cosa = x => x.k === "ent" ? "incasso" : x.k === "tasse" ? "stima" : ogniTxt(x.ogni).toLowerCase();
+    const riga = (x, g) => `<button class="scr" ${x.k === "tasse" ? `data-go="tasse"` : x.k === "ent" ? `data-ent="${esc(x.ent)}"` : `data-id="${esc(x.id)}"`} style="--c:var(--c-${x.k})"><i class="dot"></i><span class="tx"><b>${esc(x.t)}</b><small>${quandoS(x, g)} · ${cosa(x)}</small></span><span class="v num ${x.v > 0 ? "plus" : ""}">${x.st ? "≈ " + eur(-x.v, 0) : `${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}`}</span></button>`;
+    return `<div class="page"><div class="top"><h1>Scadenze</h1>${pset}</div>
+    ${gruppi.length ? `<div class="scgh">I prossimi 30 giorni</div><div class="sctot"><div><span class="lbl">Entrano</span><b class="num">${eur(tot.entra, 0)}</b></div><div><span class="lbl">Escono</span><b class="num">${eur(tot.esce, 0)}</b></div></div>
+    ${gruppi.map(g => `<div class="scgh">${g.gruppo}<span>${g.xs.length}</span></div><div class="scgr">${g.xs.map(x => riga(x, g.gruppo)).join("")}</div>`).join("")}`
+      : `<div class="empty"><b>Niente in arrivo</b><span>Spese, incassi e tasse con una data compaiono qui.</span></div>`}</div>`;
+  }
+
   /* ---------- Panoramica ---------- */
   function vPan() {
     const y = TODAY.getFullYear(), all = attive(), m = sum(all.map(mens)), d1 = annoDati(y - 1), resta = restaOggi();
@@ -6037,10 +6089,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
         <div class="pb"><span class="n num">${big}</span><span class="w">${sub.replace(/ €/g, " €").replace(/≈ /g, "≈ ")}</span></div>
         <div class="pn"><span>${nl}</span><span class="num">${nv}</span></div></div>`;
     const fine = new Date(TODAY); fine.setDate(fine.getDate() + 30);
-    const ev = [...prossimi(30).map(x => ({dt: x.dt, nod: x.nod, k: "spese", t: x.r.t, v: -x.r.c, id: x.r.id})),
-      ...ENT.filter(e => isFut(e) && pD(e.d) < fine).map(e => ({dt: pD(e.d), k: "ent", t: `${e.cl}${e.t ? " · " + e.t : ""}`, v: e.c, ent: e.id})),
-      ...tas.filter(x => x.dt < fine && x.c > 0).map(x => ({dt: x.dt, k: "tasse", t: x.t, v: -x.c, st: true}))].sort((a, b) => a.dt - b.dt);
-    const entra = sum(ev.filter(x => x.v > 0).map(x => x.v)), esce = sum(ev.filter(x => x.v < 0).map(x => -x.v));   // 14 dicembre 2026: senza uscite era «-0 €»
+    const ev = arrivi(fine), {entra, esce} = entraEsce(ev);
     return `<div class="page">
     <div class="top"><h1>Panoramica</h1><span class="hmeta hm2"><b>${y}</b><b>${Cap(MESI[TODAY.getMonth()])}</b></span><button class="lk pho" data-go="anni" style="margin-left:auto;color:var(--muted);font-size:15px">Resoconti ›</button>${pset.replace("margin:0 0 0 auto", "margin:0 0 0 14px")}</div>
     <section class="pgrid">
@@ -6049,7 +6098,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       ${card("tasse", "Scadenze fiscali", `≈ ${eur(tTot, 0)}`, tTot ? `nei prossimi 12 mesi · il mese più pesante è ${MESI[hm.mo]}, ≈ ${eur(hm.v, 0)}` : "nei prossimi 12 mesi · le stime partono dalle entrate", nxT ? `La prossima: ${fD(nxT.dt)}, ${esc(nxT.t.toLowerCase())}` : "Nessuna cifra da pagare", nxT ? "≈ " + eur(nxT.c, 0) : "")}
       ${card("anni", "Resoconti", eur(resta.R, 0), `ti resta nel ${y}, finora${resta.cfr ? ` · ${resta.cfr} sul ${y - 1}` : ""}`, d1.E ? `Nel ${y - 1} ti era rimasto` : `Entrate meno spese e tasse`, d1.E ? eur(d1.R, 0) : "")}
     </section>
-    <section class="blk">
+    <section class="blk solomac">
       <div class="h2"><h2>I prossimi 30 giorni</h2><span class="leg"><span>entrano <b class="num" style="color:var(--ink)">${eur(entra, 0)}</b></span><span>escono <b class="num" style="color:var(--ink)">${eur(esce, 0)}</b></span></span></div>
       <div class="p30 list">${ev.map(x =>
         `<${x.st ? "div" : "button"} class="row er" ${x.id != null ? `data-id="${x.id}"` : ""} ${x.ent != null ? `data-ent="${x.ent}"` : ""} style="--c:var(--c-${x.k})"><span class="dd">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span><i class="dot"></i><span class="t">${esc(x.t)}</span><span class="f">${{ent: "Entrata", spese: "Spesa", tasse: "Tasse"}[x.k]}</span><span class="nx ${x.nod ? "tbd" : ""}">${x.nod ? "giorno da definire" : traTxt(x.dt)}</span><span class="v ${x.v > 0 ? "plus" : ""}">${x.v > 0 ? "+" : "−"} ${eur(Math.abs(x.v))}</span>${x.st ? "" : chevB}</${x.st ? "div" : "button"}>`).join("") || `<p class="note" style="margin:10px 12px">Niente nei prossimi 30 giorni.</p>`}</div>
@@ -6218,7 +6267,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const old = face.querySelector(".fscroll"), keep = old && !S.top ? old.scrollTop : 0; S.top = false;
     const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
     const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span></button>`;
-    const tb = (k, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${IC[k]}${n}</button>`;
+    const tb = (k, ic, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${ic}${n}</button>`;
     const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola;   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
     const ps = prossimi(), fine = new Date(TODAY); fine.setDate(fine.getDate() + 29);
     face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${pr ? "withday" : ""}">
@@ -6231,10 +6280,10 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       </div>
       ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
       <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">${iniz()}</span>`, "av")}</nav>
-      <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
+      <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, scad: vScad, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
       ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
-      <nav class="ftab">${tb("pan", "Panoramica")}${tb("ent", "Entrate")}<button class="mid" data-add aria-label="Aggiungi"><span>${IC.plus}</span></button>${tb("spese", "Ricorrenti")}${tb("tasse", "Tasse")}</nav>
+      <nav class="ftab">${tb("pan", IC.casa, "Home")}<button class="mid" data-add aria-label="Aggiungi">${IC.plus}</button>${tb("scad", IC.scad, "Scadenze")}</nav>
     </div>`;
     const sc = face.querySelector(".fscroll"); if (keep) sc.scrollTop = keep;
     bind(face);
@@ -6245,8 +6294,8 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   function bind(face) {
     const $ = s => face.querySelector(s), $$ = s => face.querySelectorAll(s);
     const go = f => e => { e.stopPropagation(); f(e); render(); };
-    $$("[data-s]").forEach(b => b.onclick = go(() => { const k = b.dataset.s; if (!["set", "prof"].includes(S.sez)) S.prev = S.sez; if (k === "set" && S.sez !== "set") S.stab = "gen"; S.sez = k; top(); }));
-    $$("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); S.sez = b.dataset.go; top(); render(); });
+    $$("[data-s]").forEach(b => b.onclick = go(() => { const k = b.dataset.s; if (!["set", "prof"].includes(S.sez)) S.prev = S.sez; if (k === "set" && S.sez !== "set") S.stab = "gen"; S.sez = k; if (!["set", "prof"].includes(k)) S.da = null; top(); }));
+    $$("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); S.da = S.sez; S.sez = b.dataset.go; top(); render(); });
     $$("[data-dom]").forEach(b => b.onclick = go(() => { S.dom = b.dataset.dom; b.blur(); }));
     $$("[data-face]").forEach(b => b.onclick = () => H.face(b.dataset.face));
     $$("[data-fpin]").forEach(b => b.onclick = go(() => { const k = b.dataset.fpin === "l" ? "pl" : "pr"; S[k] = !S[k];
@@ -6540,11 +6589,12 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       if (H && !E && !EE) render(); },
     get open() { return !!(E || EE); },
     // 16 dicembre 2026: ricaricando si resta nella pagina in cui eri (postoSegna in app/index.html). Senza argomenti dice dove sei, con un posto ci torna
-    posto(p) { const K = ["sez", "prev", "dom", "sp", "ev", "tv", "anno", "stab"]; if (!p) return S.sez ? Object.fromEntries(K.map(k => [k, S[k]])) : null;
-      if (![...SEZ.map(x => x[0]), "arch", "anni", "set", "prof"].includes(p.sez)) return; K.forEach(k => { if (p[k] != null) S[k] = p[k]; }); },
-    // 25 dicembre 2026: le pagine sopra le quattro della barra in basso, dalla più lontana: da qui torna il gesto Indietro del telefono (LAYERS in app/index.html)
-    passi() { const vai = k => () => { S.sez = k; top(); render(); }, sopra = ["set", "prof"].includes(S.sez), sotto = sopra ? S.prev : S.sez;
-      return [...(["arch", "anni"].includes(sotto) ? [vai(sotto === "arch" ? "spese" : "pan")] : []), ...(sopra ? [vai(S.prev || "pan")] : [])]; },
+    posto(p) { const K = ["sez", "prev", "da", "dom", "sp", "ev", "tv", "anno", "stab"]; if (!p) return S.sez ? Object.fromEntries(K.map(k => [k, S[k]])) : null;
+      if (![...SEZ.map(x => x[0]), "scad", "arch", "anni", "set", "prof"].includes(p.sez)) return; K.forEach(k => { if (p[k] != null) S[k] = p[k]; }); },
+    // 25 dicembre 2026: le pagine sopra Home e Scadenze, le due della barra in basso, dalla più lontana: da qui torna il gesto Indietro del telefono (LAYERS in
+    // app/index.html). Entrate, Spese ricorrenti, Scadenze fiscali e Resoconti tornano alla Home, come le pagine di Goals; le scadenze fiscali aperte da Scadenze, lì
+    passi() { const vai = k => () => { S.sez = k; top(); render(); }, sopra = ["set", "prof"].includes(S.sez), sotto = (sopra ? S.prev : S.sez) || "pan";
+      return [...(["pan", "scad"].includes(sotto) ? [] : [vai(sotto === "tasse" && S.da === "scad" ? "scad" : "pan")]), ...(sotto === "arch" ? [vai("spese")] : []), ...(sopra ? [vai(sotto)] : [])]; },
     close: chiudi,
     esci,
     get loaded() { return loaded; },
@@ -6553,6 +6603,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     conti: {anno: y => { const d = annoDati(y); return {E: d.E, Sp: d.Sp, T: d.T, R: d.R, spe: d.spe}; }, peso: (mo, y) => pesoMese(mo, attive(), y), prossimo: mo => annoDi(mo), finora: (y, fino) => finora(y, fino), restaOggi,
       prossimi: (days, sez, dom) => { const era = [S.sez, S.dom]; S.sez = sez || "spese"; S.dom = dom || "tutto";   // come da quella pagina con quel filtro; poi tutto torna com'era
         try { return prossimi(days).map(x => `${x.r.id} ${x.dt.getDate()}/${x.dt.getMonth() + 1}${x.nod ? " senza giorno" : ""}`); } finally { [S.sez, S.dom] = era; } },
+      scadenzeTel: () => { const era = S.sez; S.sez = "scad"; try { const {tot, gruppi} = scadGruppi(); return {...tot, gruppi: gruppi.map(g => [g.gruppo, g.xs.map(x => [x.t, x.nod ? "senza giorno" : x.dt.getDate() + "/" + (x.dt.getMonth() + 1)])])}; } finally { S.sez = era; } },   // la pagina Scadenze del telefono
       tasse12: () => prossTasse().map(x => ({t: x.t, y: x.dt.getFullYear(), m: x.dt.getMonth() + 1, c: x.c})), tra: d => traTxt(d), scadenze: y => scad(y).map(x => x.det),
       // 14 dicembre 2026, le voci decise: la nota di Entrate col confronto, «Le spese, mese per mese», e il mese di un budget ogni N mesi
       notaEntrate: () => (annoEnt(entRows()).match(/<p class="note">(.*?)<\/p>/) || ["", ""])[1].replace(/<[^>]+>/g, ""), speseAnno: () => annoBlk(attive()), perScadenza: () => spScad(attive()),
@@ -7437,7 +7488,8 @@ function bindRail(){
   const on = l.querySelector(".nav.on"), id = on && on.dataset.rv;
   if (on && RAIL.on !== id) { const y = on.offsetTop, h = on.offsetHeight; if (y < l.scrollTop) l.scrollTop = y - 34; else if (y + h > l.scrollTop + l.clientHeight) l.scrollTop = y + h - l.clientHeight + 44; RAIL.top = l.scrollTop; }   // 44: fuori dalla sfumatura
   RAIL.on = id || null; fb();
-  $$("[data-rv]").forEach(b => b.onclick = () => guardForm(() => { const id = b.dataset.rv, from = navKey(), prima = railOn();
+  // solo quelli della barra: anche il selettore della Revisione ha data-rv, e dal 22 al 25 dicembre 2026 sul Mac «La domenica» non si apriva
+  $$(".rail [data-rv]").forEach(b => b.onclick = () => guardForm(() => { const id = b.dataset.rv, from = navKey(), prima = railOn();
     if (prima === id && !state.gopen) return;
     clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     const ord = inBarra(), dir = from === "progetto" ? Math.sign(ord.indexOf(id) - ord.indexOf(state.projOpen)) : navDir(from, "progetto");
@@ -8407,6 +8459,7 @@ function renderSel(){
 
 /* icone a linea, come quelle della barra dei calendari (2 dicembre 2026: niente emoji nella scheda) */
 const ICP = {
+  luna:'<path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z"/>',   // la stessa di I.review
   link:'<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>',
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/>',
   clip:'<path d="M20.5 11.2l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.4 3.4 0 014.8 4.8l-8.6 8.5a1.7 1.7 0 01-2.4-2.4l7.9-7.8"/>',
@@ -9414,7 +9467,7 @@ function renderPlan(){
         ${groups.filter(g => g.off).map(gr => `<div class="pgrp off"><div class="pgc"><section class="pc hov off"><div class="pch">${head(gr)}</div><div class="pcb">${actList(gr.key, gr.open)}</div></section></div></div>`).join("")}</div>`
     : `<div class="board nocol">${groups.map(gr => `<section class="pc hov" data-ar="${gr.area}"><div class="pch">${head(gr)}</div><div class="pcb" data-col="${gr.key}">${planBody(gr)}</div><div class="pcico" title="${AREA[gr.area]}">${AICON(gr.area, 220)}</div></section>`).join("")}</div>`;
   $("#main").innerHTML = `
-    <header class="top"><h1>${T("Questa settimana", "This week")}</h1>${hmeta(EN ? `${MS3[WEEK0.getMonth()]} ${DAYS[0][1]} – ${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? MS3[addD(WEEK0, 6).getMonth()] + " " : ""}${DAYS[6][1]}${annoD(addD(WEEK0, 6))}` : `${DAYS[0][1]}${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? " " + MS3[WEEK0.getMonth()] : ""} – ${DAYS[6][1]} ${MS3[addD(WEEK0, 6).getMonth()]}${annoD(addD(WEEK0, 6))}`, SEASON.settimana ? T(`Settimana ${SEASON.settimana} di ${SN}`, `Week ${SEASON.settimana} of ${SN}`) : T(`${esc(SEASON.nome)} dal ${showD(SEASON.da)}`, `${esc(SEASON.nome)} from ${showD(SEASON.da)}`))}<span class="sp"></span>
+    <header class="top"><h1>${ph ? T("Piano", "Plan") : T("Questa settimana", "This week")}</h1>${hmeta(EN ? `${MS3[WEEK0.getMonth()]} ${DAYS[0][1]} – ${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? MS3[addD(WEEK0, 6).getMonth()] + " " : ""}${DAYS[6][1]}${annoD(addD(WEEK0, 6))}` : `${DAYS[0][1]}${WEEK0.getMonth() !== addD(WEEK0, 6).getMonth() ? " " + MS3[WEEK0.getMonth()] : ""} – ${DAYS[6][1]} ${MS3[addD(WEEK0, 6).getMonth()]}${annoD(addD(WEEK0, 6))}`, SEASON.settimana ? T(`Settimana ${SEASON.settimana} di ${SN}`, `Week ${SEASON.settimana} of ${SN}`) : T(`${esc(SEASON.nome)} dal ${showD(SEASON.da)}`, `${esc(SEASON.nome)} from ${showD(SEASON.da)}`))}<span class="sp"></span>
       <span class="hrs desk"><b>${ore(tg/60)} h</b> ${T("obiettivi", "goals")} · <b>${ore(tr/60)} h</b> ${T("altro", "other")}</span>${phoneMQ.matches ? ordBtn("piano") : ""}${pills()}${state.right ? "" : dayBtn()}</header>
     ${rip.length && phoneMQ.matches ? `<button class="ripban" data-s="ripianifica"><span class="ri">${I.calIn}</span><b>${T("Da ripianificare", "To reschedule")}</b><i class="n">${rip.length}</i><span class="sp"></span>${ICO("chev", 16, 2)}</button>` : rip.length ? `<div class="ripbar"><b>${T("Da ripianificare", "To reschedule")}</b>${rip.map(a => actRow(a).replace('</span><span class="d">', `${a.rip && a.rip.unit ? `<small class="once">↻ ${T("solo questa volta", "just this once")}</small>` : ""}</span><span class="d">`).replace(/<\/div>$/, altBtn(a) + "</div>")).join("")}</div>` : ""}
     ${!dp.length ? "" : ph ? `<button class="ripban gia" data-s="dapian"><span class="ri">${I.target}</span><b>${DP_LBL}</b><i class="n">${dp.length}</i><span class="sp"></span>${ICO("chev", 16, 2)}</button>` : `<div class="ripbar gia"><b>${DP_LBL}</b>${dp.map(dpRow).join("")}</div>`}
@@ -10732,8 +10785,7 @@ function renderHome(){
   const prog = (m, riga) => { const d = pD(m.a); return cosa(m.id, m.area, d ? "hdt" : "", d ? `<b>${d.getDate()}</b><i>${MS3[d.getMonth()]}</i>` : ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8), m.breve || m.titolo, consegnaTra(m.a), riga); };
   const elenco = (t, l) => l.length ? `<h2 class="hsec">${t}</h2><div class="hgrp">${l.join("")}</div>` : "";
   const row = (k, ic, l, meta, cls = "") => `<button class="hrow" data-s="${k}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${l}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
-  $("#main").innerHTML = `<header class="top hmtop"><h1>${GIORNI[TODAY]}${EN ? "," : ""} ${dM(DAYS[TODAY][1], MESI[TD.getMonth()])}</h1></header><div class="hm">
-    <p class="hdate">${esc(SEASON.nome)} · ${T(`settimana ${seasonWeek(TD)} di ${SN}`, `week ${seasonWeek(TD)} of ${SN}`)}</p>
+  $("#main").innerHTML = `<header class="top hmtop"><h1><span>${esc(SEASON.nome)}</span> <span>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span></h1></header><div class="hm">
     ${rip ? `<button class="hrow alert" data-s="ripianifica"><span class="hic">${I.calIn}</span><span class="hl"><b>${T("Da ripianificare", "To reschedule")}</b><small>${rip} ${rip === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")}</small></span>${ICO("chev", 16, 2)}</button>` : ""}
     ${dp ? `<button class="hrow alert gia" data-s="dapian"><span class="hic">${I.target}</span><span class="hl"><b>${DP_LBL}</b><small>${dp} ${dpQuante(dp)}</small></span>${ICO("chev", 16, 2)}</button>` : ""}
     <div class="hrev"><div class="hgrp">
@@ -11799,9 +11851,16 @@ function renderReview(){
       <p style="color:var(--faint);margin:22px 0 8px;font-size:12px">${T("Nota della settimana", "Note for the week")}</p><textarea class="field" id="rnota" placeholder="${T("Cosa ha funzionato, cosa no, cosa cambio", "What worked, what didn't, what I'll change")}">${esc(state.revNota ?? (RV[wk] && RV[wk].nota) ?? "")}</textarea>
       <div class="rfoot"><button class="btn" id="rsave">${T("Salva", "Save")}</button><button class="btn main" id="toplan">${T("Pianifica la settimana dopo →", "Plan next week →")}</button></div>`;
   };
-  $("#main").innerHTML = `<header class="top"><h1>${T("Revisione", "Review")}</h1><span class="sp"></span><div class="tabs">${[["sera",T("La sera", "Evening")],["dom",T(GIORNI_L[revDay()].replace(/^./, c => c.toUpperCase()), GIORNI[revDay()])]].map(([k,l]) => `<button data-rv="${k}" class="${state.rview===k?"on":""}">${l}</button>`).join("")}</div>${pills()}</header>
+  /* 25 dicembre 2026 (Francesco): sul telefono, al posto del selettore, un pulsante come quello accanto, che passa all'altra vista. L'icona dice dove sei:
+     la luna è la sera, il calendario con la spunta la settimana. Sul Mac resta il selettore */
+  const viste = [["sera",T("La sera", "Evening")],["dom",T(GIORNI_L[revDay()].replace(/^./, c => c.toUpperCase()), GIORNI[revDay()])]];
+  const qui = viste.find(v => v[0] === state.rview), altra = viste.find(v => v[0] !== state.rview);
+  const scegli = phoneMQ.matches ? `<button class="hbtn" data-rv="${altra[0]}" aria-label="${qui[1]}. ${T("Passa a", "Switch to")}: ${altra[1]}">${ICO(qui[0] === "sera" ? "luna" : "calchk", 15, 2)}</button>`
+    : `<div class="tabs">${viste.map(([k,l]) => `<button data-rv="${k}" class="${state.rview===k?"on":""}">${l}</button>`).join("")}</div>`;
+  $("#main").innerHTML = `<header class="top"><h1>${T("Revisione", "Review")}</h1><span class="sp"></span>${scegli}${pills()}</header>
     <div class="scroll"><div class="rev">${state.rview==="sera"?sera():dom()}</div></div>`;
-  $$("[data-rv]").forEach(b => b.onclick = () => { state.rview = b.dataset.rv; render(); });
+  $$("#main [data-rv]").forEach(b => b.onclick = () => { const k = b.dataset.rv, via = () => { state.rview = k; render(); }; if (!phoneMQ.matches) return via();
+    const dir = k === "dom" ? 1 : -1; K.suono.scelta(dir, 1.3); vt(dir, "x", via); });   // solo in #main: data-rv ce l'hanno anche i progetti e le Rotte della barra del Mac
   $$("[data-sa]").forEach(b => b.onclick = () => { state.sera[b.dataset.sa] = b.dataset.c; render(); });
   $$("[data-r]").forEach(b => b.onclick = () => { state.rev[b.dataset.r] = b.dataset.k; render(); });
   const nota = $("#rnota"); if (nota) nota.oninput = () => { state.revNota = nota.value; };
