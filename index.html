@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "545c8c90a304";</script>
+<script>window.KAIROS_VER = "bdc7dbbcffa3";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -6195,11 +6195,13 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     return `<div class="page">${setHead("Impostazioni", `<div class="ftabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${t === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
       <div class="sset">${({gen, ent, spese, tasse, avv, dati})[t]}</div></div>`;
   }
+  /* 25 dicembre 2026: il nome è quello scelto nel Profilo di Goals o del Calendario */
+  const nome = () => window.KAIROS_NOME ? window.KAIROS_NOME() : "Francesco", iniz = () => esc(([...nome()][0] || "").toUpperCase());
   function vProf() {
     const info = (l, v, d) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><em>${v}</em></div>`;
     return `<div class="page">${setHead("Profilo")}<div class="sset">
-      <div class="prof"><span class="avt">F</span><div class="pt"><b>Francesco</b><small>Kairos Finance · solo per te</small></div></div>
-      <div class="sgh">Tu</div><div class="sgrp">${info("Nome", "Francesco", "Lo stesso profilo di Kairos")}${info("Lingua", "Italiano")}${info("Fuso orario", esc(window.KAIROS_FUSO ? window.KAIROS_FUSO() : "Roma"), "Si cambia nel Profilo di Goals o del Calendario")}</div>
+      <div class="prof"><span class="avt">${iniz()}</span><div class="pt"><b>${esc(nome())}</b><small>Kairos Finance · solo per te</small></div></div>
+      <div class="sgh">Tu</div><div class="sgrp">${info("Nome", esc(nome()), "Si cambia nel Profilo di Goals o del Calendario")}${info("Lingua", "Italiano")}${info("Fuso orario", esc(window.KAIROS_FUSO ? window.KAIROS_FUSO() : "Roma"), "Si cambia nel Profilo di Goals o del Calendario")}</div>
       <div class="sgh">Privacy</div><div class="sgrp"><div class="lock">${IC.lock}<span>Finance è solo tua. Chi ha accesso a Kairos per collaborare non la vede.</span></div></div>
       <div class="sgh pho">Finance</div><div class="sgrp pho"><button class="srow" data-s="set"><span><b>Impostazioni</b><small>Tema, attività, cambio, notifiche, dati</small></span>${IC.chev}</button></div>
     </div></div>`;
@@ -6228,7 +6230,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
         <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
       </div>
       ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
-      <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">F</span>`, "av")}</nav>
+      <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">${iniz()}</span>`, "av")}</nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
       ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
@@ -6572,35 +6574,40 @@ const kStep = s => { if (KBOOT.step === "codice" && s !== "codice") KBOOT.t0 = D
 /* 8 dicembre 2026 · se all'avvio qualcosa va storto (di solito una pagina arrivata a metà mentre si pubblica una versione nuova) l'app
    si ricarica da sola una volta; se non basta, una schermata gentile con l'icona dell'app in cui si è (Kairos Goals o Kairos Calendar),
    «Kairos Goals si è aggiornato» e Ricarica. L'errore vero resta piccolo e tenue in fondo */
+/* 25 dicembre 2026 (Francesco, mockup/pagina-ricarica.html, «A»): la tessera è quella dell'attesa (84 px, tonda) e il pulsante ha il colore
+   dell'app; prima era viola in tutte e tre. Il titolo è una battuta, «Kairos Goals vuole una spintarella» (a capo dopo il nome), la riga sotto perché e cosa fare. L'errore
+   all'avvio di solito è una versione appena uscita, ma non è sicuro: perciò «Forse». La freccia gira attorno al suo centro */
 const kFail = why => { if (KBOOT.ok || document.getElementById("kfail")) return; const ss = (k, v) => { try { if (v === undefined) return +sessionStorage.getItem(k) || 0; sessionStorage.setItem(k, v); } catch (e) { return Infinity; } };
   if (why === "lento" && ss("kr-rl") < 2) { ss("kr-rl", ss("kr-rl") + 1); location.reload(); return; }
   if (why === "errore" && Date.now() - ss("kr-er") > 60000) { ss("kr-er", Date.now()); location.reload(); return; }
   const lt = (() => { try { const t = localStorage.getItem("kairos-tema") || "scuro"; return /[?&]light/.test(location.search) || t === "chiaro" || (t === "sistema" && matchMedia("(prefers-color-scheme: light)").matches); } catch (e) { return false; } })();
-  const en = KBOOT.en, cal = window.KAIROS_APP === "cal", nome = cal ? "Kairos Calendar" : window.KAIROS_APP === "fin" ? "Kairos Finance" : "Kairos Goals", up = why !== "lento";
-  const dove = (en ? {codice: "at unlock", copia: "while reading the data saved on this device", rete: "while downloading the data", gcal: "while reading the events saved on this device", risorse: "while loading the images", personali: "while loading your calendars", app: "at startup"}
-    : {codice: "allo sblocco", copia: "a leggere i dati salvati sul dispositivo", rete: "a scaricare i dati", gcal: "a leggere gli eventi salvati sul dispositivo", risorse: "a caricare le immagini", personali: "a caricare i tuoi calendari", app: "all'avvio"})[KBOOT.step] || (en ? "at startup" : "all'avvio");
-  const tit = up ? (en ? nome + " has been updated" : nome + " si è aggiornato") : (en ? nome + " is taking too long" : nome + " ci sta mettendo troppo");
-  const sub = up ? (en ? "A new version came out while it was opening. Reload and you're on it." : "È uscita una versione nuova mentre si apriva. Ricarica e ci sei.")
-    : (en ? "It stopped " + dove + ". Reload to try again." : "Si è fermato " + dove + ". Ricarica per riprovare.");
+  const en = KBOOT.en, app = window.KAIROS_APP, nome = app === "cal" ? "Kairos Calendar" : app === "fin" ? "Kairos Finance" : "Kairos Goals", up = why !== "lento";
+  const tit = nome + (en ? "<br>needs a little nudge" : "<br>vuole una spintarella");
+  const sub = up ? (en ? ["A new version may have just come out.", "Reload to get it."] : ["Forse è appena uscita una versione nuova.", "Ricarica per prenderla."])
+    : ["copia", "gcal"].includes(KBOOT.step) ? (en ? ["The data saved here didn't respond.", "Reloading usually fixes it."] : ["I dati salvati qui non hanno risposto.", "Di solito basta ricaricare."])
+    : ["rete", "risorse", "personali"].includes(KBOOT.step) ? (en ? ["The data didn't arrive.", "Check your connection, then reload."] : ["I dati non sono arrivati.", "Guarda se c'è rete, poi ricarica."])
+    : (en ? ["It stopped halfway.", "Reloading usually fixes it."] : ["Si è fermato a metà.", "Di solito basta ricaricare."]);
+  const [fondo, testo, alone] = app === "cal" ? (lt ? ["#6444D4", "#FFFFFF", "rgba(135,105,232,.55)"] : ["#A68BFA", "#110A2C", "rgba(128,90,242,.7)"])
+    : app === "fin" ? ["#F7C948", "#452A08", lt ? "rgba(255,186,36,.7)" : "rgba(214,178,76,.7)"]
+    : lt ? ["#D1443A", "#FFFFFF", "rgba(222,74,62,.45)"] : ["#F56A5E", "#190604", "rgba(245,106,94,.55)"];
   const det = up && KBOOT.err ? String(KBOOT.err).replace(/[<>&"]/g, "") : "";
   if (window.KR_ATTESA) KR_ATTESA.via();   // l'attesa della prima volta lascia il posto al messaggio
   document.body.insertAdjacentHTML("beforeend", `<div id="kfail" class="${lt ? "lt" : ""}"><style>
 #kfail{position:fixed;inset:0;z-index:9998;background:#1C1C21;color:#ECECEF;display:grid;place-items:center;padding:32px 28px calc(env(safe-area-inset-bottom,0px) + 32px);font:400 16px/1.45 -apple-system,system-ui,sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
 #kfail .kf{max-width:330px;display:flex;flex-direction:column;align-items:center}
-#kfail .ki{position:relative;width:96px;height:96px;margin-bottom:26px;animation:kfin .7s cubic-bezier(.2,1.4,.4,1) both}
-#kfail .ki img{width:96px;height:96px;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+#kfail .ki{width:84px;height:84px;margin-bottom:26px;animation:kfin .7s cubic-bezier(.2,1.4,.4,1) both}
+#kfail .ki img{width:84px;height:84px;border-radius:20px;display:block}
 #kfail b{font-size:22px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
 #kfail p{margin:10px 0 28px;color:#A3A3AC;font-size:16px}
-#kfail button{display:inline-flex;align-items:center;gap:9px;font:600 17px -apple-system,system-ui,sans-serif;color:#110A2C;background:#A68BFA;border:0;border-radius:12px;height:46px;padding:0 26px;cursor:pointer;transition:box-shadow .15s,transform .08s}
-#kfail button:hover,#kfail button:focus-visible,#kfail button:active{outline:0;box-shadow:0 0 0 4px rgba(128,90,242,.7)} #kfail button:active{transform:scale(.97)}
-#kfail.lt{background:#FAFAFC;color:#1D1D22} #kfail.lt p{color:#4E4E57} #kfail.lt small{color:#8E8E97} #kfail.lt .ki img{filter:drop-shadow(0 10px 20px rgba(20,20,32,.16))}
-#kfail.lt button{background:#6444D4;color:#FFFFFF} #kfail.lt button:is(:hover,:focus-visible,:active){box-shadow:0 0 0 4px rgba(135,105,232,.55)}
+#kfail button{display:inline-flex;align-items:center;gap:9px;font:600 17px -apple-system,system-ui,sans-serif;color:${testo};background:${fondo};border:0;border-radius:12px;height:46px;padding:0 26px;cursor:pointer;transition:box-shadow .15s,transform .08s}
+#kfail button:hover,#kfail button:focus-visible,#kfail button:active{outline:0;box-shadow:0 0 0 4px ${alone}} #kfail button:active{transform:scale(.97)}
+#kfail.lt{background:#FAFAFC;color:#1D1D22} #kfail.lt p{color:#4E4E57} #kfail.lt small{color:#8E8E97}
 #kfail button.go svg{animation:kfs .7s linear infinite}
 #kfail small{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);font-size:12px;color:#5E5E67;overflow-wrap:anywhere}
 @keyframes kfin{from{opacity:0;transform:translateY(10px) scale(.85)}}
 @keyframes kfs{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#kfail *{animation:none!important}}
-</style><div class="kf"><div class="ki"><img src="${cal ? "/splash.png" : "/icon-192.png"}" alt="" onerror="this.style.visibility='hidden'"></div><b>${tit}</b><p>${sub}</p><button onclick="this.classList.add('go');try{sessionStorage.removeItem('kr-rl');sessionStorage.removeItem('kr-er')}catch(e){};location.reload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13A8 8 0 1 1 12 5"/><path d="M9 2l3 3-3 3"/></svg>${en ? "Reload" : "Ricarica"}</button></div>${det ? `<small>${det}</small>` : ""}</div>`); };
+</style><div class="kf"><div class="ki"><img src="/icon-192.png" alt="" onerror="this.style.visibility='hidden'"></div><b>${tit}</b><p>${sub.join("<br>")}</p><button onclick="this.classList.add('go');try{sessionStorage.removeItem('kr-rl');sessionStorage.removeItem('kr-er')}catch(e){};location.reload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.6A9 9 0 1 1 18.7 5.9L21 8.2"/><path d="M21 3v5.2h-5.2"/></svg>${en ? "Reload" : "Ricarica"}</button></div>${det ? `<small>${det}</small>` : ""}</div>`); };
 const kDog = setInterval(() => { if (KBOOT.ok) return clearInterval(kDog);
   if (["copia", "gcal"].includes(KBOOT.step) && Date.now() - KBOOT.at > 4000) { clearInterval(kDog); kFail("lento"); }
   else if (Date.now() - KBOOT.t0 > 30000 && KBOOT.step !== "codice") { clearInterval(kDog); kFail("lento"); } }, 500);
@@ -10193,14 +10200,16 @@ const todayStr = (n = 0) => { const d = addD(TD, n); return `${d.getDate()} ${MS
 const dueDays = a => Math.round((dueDate(a.due) - TD) / 864e5);
 const dueList = () => actions.filter(a => a.due && !["fatta","scartata"].includes(a.stato) && okArea(areaOf(a))).sort((x, y) => dueDate(x.due) - dueDate(y.due));
 /* Impostazioni (3 dicembre 2026): una pagina semplice, con quello che il mockup già sa fare */
-const ME = {nome: "Francesco", foto: null};
+/* il nome si cambia nel Profilo (Francesco, 25 dicembre 2026) e sta nei dati (KD.impostazioni.nome), quindi vale su tutti i dispositivi; senza, quello di partenza */
+const ME = {get nome(){ const n = (KD.impostazioni || {}).nome; return typeof n === "string" && n.trim() ? n.trim().slice(0, 40) : "Francesco"; }, foto: null};
+const MEINI = n => ([...n][0] || "").toUpperCase();   // la lettera al posto della foto
 // la foto si cerca una volta sola: se c'è img/profilo.jpg diventa l'avatar, altrimenti resta l'iniziale
 { const im = new Image(); im.onload = () => { ME.foto = im.src; render(); }; im.src = "img/profilo.jpg"; }
 /* 25 dicembre 2026 (Francesco: «la foto scompare al refresh della pagina»): la foto scelta nel Profilo resta. Sta nei dati privati
    (KD.impostazioni.foto, in dati.json), piccola e quadrata (fotoPiccola), così si vede su tutti i dispositivi; mai nei siti. Prima era
    solo un indirizzo provvisorio del browser, che ricaricando non valeva più */
 const fotoMia = () => { const f = (KD.impostazioni || {}).foto; return typeof f === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f) ? f : ""; };
-const AVATAR = px => { const src = fotoMia() || ME.foto; return `<span class="avt" style="width:${px}px;height:${px}px;font-size:${Math.round(px * .44)}px"><b>${esc(ME.nome[0])}</b>${src ? `<img src="${src}" alt="">` : ""}</span>`; };
+const AVATAR = px => { const src = fotoMia() || ME.foto; return `<span class="avt" style="width:${px}px;height:${px}px;font-size:${Math.round(px * .44)}px"><b>${esc(MEINI(ME.nome))}</b>${src ? `<img src="${src}" alt="">` : ""}</span>`; };
 const TSEL = {v: params.get("tsel") === "pill" ? "pill" : "card"};   // scelta il 6 dicembre: A con le anteprime
 /* 6 dicembre 2026: la testata di Impostazioni e Profilo, il titolo e sotto le schede. 25 dicembre 2026 (Francesco: «i ritorni indietro li toglierei tutti»,
    poi «la togli, perché tanto il tornare indietro è sempre un'azione fattibile»): niente «← Calendario», né sul Mac né sul telefono. Si torna col gesto o il
@@ -10309,16 +10318,21 @@ function renderProfile(){
     <div class="prof">${AVATAR(76)}<input type="file" accept="image/*" id="pf-file" hidden>
       <div class="pt"><b>${esc(ME.nome)}</b><small>Kairos · ${T("solo per te", "just for you")}</small><div class="pfb"><button class="pdrop" id="pf-scegli">${ICO("cam", 16, 1.8)}<span>${fotoInvito()}</span></button>${fotoMia() ? `<button class="btn ann" id="pf-via">${T("Togli", "Remove")}</button>` : ""}</div></div></div>
     <div class="sgh">${T("Tu", "You")}</div><div class="sgrp">
-      ${info(T("Nome", "Name"), esc(ME.nome))}
-      ${info(T("Lingua", "Language"), T("Italiano", "English"))}
-      <div class="srow"><span><b>${T("Fuso orario", "Time zone")}</b><small>${T("Per promemoria, silenzio della notte e riepiloghi, su tutti i dispositivi", "For reminders, quiet hours and summaries, on all your devices")}${fusoUguale(fusoQui(), fusoMio()) ? "" : T(`. Questo dispositivo segna l'ora di ${esc(fusoNome(fusoQui()))}`, `. This device is on ${esc(fusoNome(fusoQui()))} time`)}</small></span><span class="sctl"><select class="fi" id="pf-fuso" aria-label="${T("Fuso orario", "Time zone")}">${[...new Set([...FUSI.map(x => x[0]), fusoMio(), fusoQui()])].filter(fusoVale).map(z => [z, fusoMin(z)]).sort((x, y) => x[1] - y[1]).map(([z]) => `<option value="${esc(z)}" ${z === fusoMio() ? "selected" : ""}>${esc(fusoNome(z))} · ${fusoGmt(z)}</option>`).join("")}</select></span></div>
+      <div class="srow"><span><b>${T("Nome", "Name")}</b></span><span class="sctl"><input class="fi" id="pf-nome" value="${esc(ME.nome)}" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${T("Nome", "Name")}"></span></div>
+      <div class="srow"><span><b>${T("Lingua", "Language")}</b><small>${T("Di questa app, su questo dispositivo", "For this app, on this device")}</small></span><span class="sctl">${linguaScelta()}</span></div>
+      ${fusoRiga()}
     </div>
     <div class="sgh">Account</div><div class="sgrp">
       ${info("Google", state.gLogin ? T("da ricollegare", "reconnect needed") : KG.on ? T("collegato", "connected") : T("non collegato", "not connected"))}
     </div>${state.face === "cal" && phoneMQ.matches ? `<div class="sgh">Kairos</div><div class="sgrp"><button class="srow sgo" data-goset><span><b>${T("Impostazioni", "Settings")}</b><small>${T("Calendari, giorni e orari", "Calendars, days and hours")}</small></span>${ICO("chev", 16, 2)}</button></div>` : ""}</div></div>`;
   const f = $("#pf-file"), sc = $("#pf-scegli"); if (sc) sc.onclick = () => f.click();
   if (f) f.onchange = async () => { const x = f.files && f.files[0]; if (x && !await prendiFoto(x)) f.value = ""; };
-  const fz = $("#pf-fuso"); if (fz) fz.onchange = () => { K.suono.scelta(1, 1.3); fusoMetti(fz.value); };
+  fusoLega(); linguaLega();
+  /* il nome: Invio o un clic fuori lo salva, Esc rimette quello di prima; vuoto non vale. Niente render: chi clicca su altro mentre scrive non perde il clic */
+  const fn = $("#pf-nome"), nomeVedi = n => { const t = $("#main .prof .pt > b"); if (t) t.textContent = n; $$(".avt > b").forEach(b => b.textContent = MEINI(n)); };
+  if (fn) { fn.oninput = () => nomeVedi(fn.value.trim() || ME.nome);
+    fn.onchange = () => { const n = fn.value.trim().slice(0, 40).trim(); if (n && n !== ME.nome) { KD.impostazioni = {...(KD.impostazioni || {}), nome: n}; saveSoon(); K.suono.scelta(1, 1.3); } fn.value = ME.nome; nomeVedi(ME.nome); };
+    fn.onkeydown = e => { if (e.isComposing) return; if (e.key === "Enter") { e.preventDefault(); fn.blur(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fn.value = ME.nome; nomeVedi(ME.nome); fn.blur(); } }; }
   const fv = $("#pf-via"); if (fv) fv.onclick = () => { K.suono.premi(); salvaFoto(""); };
   bindSetNav();
 }
@@ -10440,6 +10454,14 @@ const fusoGmt = z => { const m = fusoMin(z), a = Math.abs(m); return `GMT${m < 0
 /* Parigi e Roma segnano la stessa ora tutto l'anno: non c'è niente da chiedere */
 const fusoUguale = (a, b) => a === b || [0, 91, 182, 273].every(g => fusoMin(a, Date.now() + g * 864e5) === fusoMin(b, Date.now() + g * 864e5));
 function fusoMetti(z){ if (!fusoVale(z)) return; KD.impostazioni = {...(KD.impostazioni || {}), fuso: z}; try { localStorage.removeItem("kairos-fuso-resta"); } catch (e) {} saveSoon(); pushPrefs(true); render(); }
+/* la lingua: la stessa scelta in Impostazioni › Generale e, dal 25 dicembre 2026, nel Profilo. Vale su questo dispositivo, in questa app: la pagina riparte con ricarica(), che prima
+   salva: con location.reload() una cosa cambiata un attimo prima (il nome, per esempio) andava persa */
+const linguaScelta = () => `<div class="pills">${[["it", "Italiano"], ["en", "English"]].map(([x, l]) => `<button data-slang="${x}" class="${LANG === x ? "on" : ""}">${l}</button>`).join("")}</div>`;
+const linguaLega = () => $$("#main [data-slang]").forEach(b => b.onclick = () => { if (ricaricando || b.dataset.slang === LANG) return; try { localStorage.setItem("kairos-lingua", b.dataset.slang); } catch (e) {}
+  $$("#main [data-slang]").forEach(x => x.classList.toggle("on", x === b)); ricarica(); });
+/* la riga del Profilo; sul telefono sta anche in Impostazioni › Generale (Francesco, 25 dicembre 2026: «manca il fuso orario da mobile»): nel Calendario del telefono al Profilo non si arriva */
+const fusoRiga = () => `<div class="srow"><span><b>${T("Fuso orario", "Time zone")}</b><small>${T("Per promemoria, silenzio della notte e riepiloghi, su tutti i dispositivi", "For reminders, quiet hours and summaries, on all your devices")}${fusoUguale(fusoQui(), fusoMio()) ? "" : T(`. Questo dispositivo segna l'ora di ${esc(fusoNome(fusoQui()))}`, `. This device is on ${esc(fusoNome(fusoQui()))} time`)}</small></span><span class="sctl"><select class="fi" id="pf-fuso" aria-label="${T("Fuso orario", "Time zone")}">${[...new Set([...FUSI.map(x => x[0]), fusoMio(), fusoQui()])].filter(fusoVale).map(z => [z, fusoMin(z)]).sort((x, y) => x[1] - y[1]).map(([z]) => `<option value="${esc(z)}" ${z === fusoMio() ? "selected" : ""}>${esc(fusoNome(z))} · ${fusoGmt(z)}</option>`).join("")}</select></span></div>`;
+const fusoLega = () => { const fz = $("#pf-fuso"); if (fz) fz.onchange = () => { K.suono.scelta(1, 1.3); fusoMetti(fz.value); }; };
 function fusoChiedi(){
   const qui = fusoQui(), mio = fusoMio(); if (EMBED || document.hidden || state.fusoAsk || fusoUguale(qui, mio)) return;
   if (state.face === "fin" || MENU.el || state.evDraft || state.qadd || state.delAsk || state.confirm || state.addTo || formOpen() || document.activeElement && document.activeElement.matches("input, textarea, select")) return;   // si richiede al prossimo ritorno sull'app
@@ -10458,6 +10480,7 @@ function renderFuso(){
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(fusoChiedi, 1200); }); setTimeout(fusoChiedi, 3000);
 document.addEventListener("keydown", e => { if (e.key !== "Escape" || !state.fusoAsk) return; e.preventDefault(); e.stopImmediatePropagation(); fusoChiudi(true); }, true);
+window.KAIROS_NOME = () => ME.nome;   // per la barra e il Profilo di Finance
 window.KAIROS_FUSO = () => `${fusoNome(fusoMio())} · ${fusoGmt(fusoMio())}`;   // per il Profilo di Finance
 /* il momento di un "Ricordamelo": con l'ora, tot minuti prima; senza, alle 9:00 del giorno stesso o di qualche giorno prima */
 function remAt(a){
@@ -10583,7 +10606,7 @@ function renderSettings(){
     : row(T("Tema", "Theme"), tsub, `<div class="pills stema">${TEMI.map(([k, l]) => `<button data-tema="${k}" class="${TEMA.v === k ? "on" : ""}">${l}</button>`).join("")}</div>`);
   const pills = (k, opts, v) => `<div class="pills">${opts.map(([x, l]) => `<button data-${k}="${x}" class="${v === x ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const gen = `<div class="sgh">${T("Aspetto", "Appearance")}</div><div class="sgrp">${temaRow}</div>
-    <div class="sgh">${T("Lingua e ore", "Language and time")}</div><div class="sgrp">${row(T("Lingua", "Language"), T("Giorni, mesi e viste del calendario", "Days, months and calendar views"), pills("slang", [["it", "Italiano"], ["en", "English"]], LANG))}${row(T("Ore", "Time format"), ORE.v === "12" ? "9:30 PM" : "21:30", pills("sore", [["24", T("24 ore", "24-hour")], ["12", "AM/PM"]], ORE.v))}</div>
+    <div class="sgh">${T("Lingua e ore", "Language and time")}</div><div class="sgrp">${row(T("Lingua", "Language"), T("Giorni, mesi e viste del calendario", "Days, months and calendar views"), linguaScelta())}${row(T("Ore", "Time format"), ORE.v === "12" ? "9:30 PM" : "21:30", pills("sore", [["24", T("24 ore", "24-hour")], ["12", "AM/PM"]], ORE.v))}${phoneMQ.matches ? fusoRiga() : ""}</div>
     ${KDISP.sez()}`;
   const dev = window.KAIROS_MAC ? T("del Mac", "of your Mac") : phoneMQ.matches ? T("del telefono", "of your phone") : T("del computer", "of your computer"),
     pct = Math.round(SND.vol * 100), dis = SND.on ? "" : "disabled", PLAY = `<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.2 1.8v8.4l7-4.2z" fill="currentColor"/></svg>`,
@@ -10650,6 +10673,7 @@ function renderSettings(){
     <div class="scroll"><div class="sset">${tab === "gen" ? gen : tab === "cal" ? cal : tab === "not" ? notif : tab === "snd" ? snd : obi}</div></div>`;
   bindSetNav(); KDISP.bind();
   barraSchede($(".shd .tabs"), SCHEDE, tab);   // sul telefono le schede scorrono di lato
+  fusoLega();
   $$("[data-stab]").forEach(b => b.onclick = () => { if (state.setTab === b.dataset.stab) return; const ord = STABS.map(x => x[0]);
     K.suono.scelta(Math.sign(ord.indexOf(b.dataset.stab) - ord.indexOf(tab)) || 1, 2); state.setTab = b.dataset.stab; render(); });
   if (tab === "not") {
@@ -10668,7 +10692,7 @@ function renderSettings(){
     [["nt-bgt", "buongiorno", "t"], ["nt-rpt", "ripianifica", "t"], ["nt-rvt", "revisione", "t"], ["nt-sda", "silenzio", "da"], ["nt-sa", "silenzio", "a"]].forEach(([id, k, f]) => nv(id, v => { if (v) NOT[k] = {...NOT[k], [f]: v}; }));
     ck("nt-sp", v => { NOT.silenzio = {...NOT.silenzio, persone: v}; pushPrefs(); saveSoon(); });
   }
-  $$("#main [data-slang]").forEach(b => b.onclick = () => { if (b.dataset.slang === LANG) return; try { localStorage.setItem("kairos-lingua", b.dataset.slang); } catch (e) {} location.reload(); });
+  linguaLega();
   $$("#main [data-sore]").forEach(b => b.onclick = () => { if (b.dataset.sore === ORE.v) return; ORE.v = b.dataset.sore; try { localStorage.setItem("kairos-ore", ORE.v); } catch (e) {} K.suono.scelta(1, 2); render(); });
   $$("#main [data-tema]").forEach(b => b.onclick = () => { if (TEMA.v === b.dataset.tema) return; TEMA.v = b.dataset.tema; try { localStorage.setItem("kairos-tema", TEMA.v); } catch (e) {}
     K.suono.premi(); state.light = temaLight(); renderBar(); render(true); });
