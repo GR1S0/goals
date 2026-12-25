@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "202257ebf897";</script>
+<script>window.KAIROS_VER = "17697eb14428";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1931,7 +1931,7 @@ body.light .hrow.cosa .hic,body.light .hgrp .hrow.cosa.giu .hic{color:color-mix(
 .hgrp .hrow.giu{background:var(--hover)} .hgrp .hrow.giu,.hgrp .hrow.giu .hic{transition-duration:0s}
 .hgrp .hrow.giu .hic{color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .hgrp .hrow.cosa.giu .hic{color:var(--a);background:color-mix(in srgb,var(--a) 34%,transparent)} .hgrp .hrow.giu .hic.hft{background:none}
-.hrow.alert{background:color-mix(in srgb,var(--warn) 10%,var(--col));border-radius:16px} .hrow.alert .hic{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)} .hrow.alert .hl b{color:var(--warn)}
+.hrow.alert .hic svg{width:18px;height:18px} .hrow.alert{background:color-mix(in srgb,var(--warn) 10%,var(--col));border-radius:16px} .hrow.alert .hic{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)} .hrow.alert .hl b{color:var(--warn)}
   .hrow.alert.gia{background:color-mix(in srgb,var(--wait) 10%,var(--col))} .hrow.alert.gia .hic{background:color-mix(in srgb,var(--wait) 22%,transparent);color:var(--wait)} .hrow.alert.gia .hl b{color:var(--wait)}
 /* Scadenze */
 .dl{padding:0 16px 120px} .dl.prpag{max-width:764px;padding:0 22px 110px} .prpag .invito{margin-top:6px}   /* la pagina Promemoria del Mac (25 dicembre 2026) */
@@ -2404,7 +2404,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
 .pri{display:flex;align-items:center;gap:12px;min-width:0} .pri > .ico,.pri > svg{flex:none;color:var(--muted)} .pri > span{min-width:0} .rpf b{font-weight:400;font-size:13.5px} .rpf .pri > .ico{color:var(--ok)} .rpf small{margin:0;white-space:nowrap}
 .rpn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px} .rvu{padding:12px 14px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--faint) 60%,transparent);color:var(--muted);font-size:13px} .rpa{display:block;margin:8px 0 0 2px;font-size:12.5px}
 @media (hover:hover){ .rvu:hover{color:var(--ink);border-color:var(--faint)} }
-.rp .qfdel{margin-top:30px}
+.rpz{display:flex;align-items:center;gap:12px;margin-top:30px} .rpz .btn{width:auto;flex:none} .rpz .qfdel.gvia{margin:0 0 0 -8px}   /* Elimina a sinistra: quando la Rotta è finita resta fermo, e non va sotto il puntatore */ .rp .prop{margin:14px 0 0}
 @media (max-width:900px){ .rpg{grid-template-columns:minmax(0,1fr)} .rpg > div + div{margin-top:24px} }
 @media (max-width:720px){ .rph h1{font-size:27px} .rpw{font-size:16px} .rtw{margin-left:-16px;margin-right:-16px;border-radius:0} }
 /* nel foglio: obiettivo e progetto, il minimo per crearli subito */
@@ -3163,7 +3163,7 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb > .rail .nav,body[data-sfo] .kapp.nb > .rail .nav:not(.on){height:40px;padding:0 6px 0 5px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 60%,var(--muted))}
 .kapp.nb > .rail .nav.on{color:var(--ink)}
 .kapp.nb > .rail .nav .nci{width:30px;height:30px;border-radius:9px;color:color-mix(in srgb,var(--ink) 45%,var(--muted))}
-.kapp.nb > .rail .nav.av{padding-left:6px}
+.kapp.nb > .rail .nav.av{padding-left:5px;gap:6px} .kapp.nb > .rail .nav.av .avt{margin:0 1px}   /* la foto in colonna con le icone; l'ingranaggio è a 15 px perché il suo disegno riempie il riquadro più degli altri */
 /* 22 dicembre 2026 (Francesco, mockup/barra-sezioni.html, «D1» con «Solo il segno»): via le tessere colorate, resta il segno, corallo dove sei. Sotto le
    quattro voci ci sono gli elenchi Progetti e Rotte Maggiori, col pallino dell'area. Scorrono solo loro: Impostazioni e Profilo restano in fondo */
 .kapp.nb > .rail .nav:not(.av){gap:6px} .kapp.nb > .rail .nav.on .nci{color:var(--acc)}
@@ -3178,7 +3178,7 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb > .rail .nav.cosa,body[data-sfo] .kapp.nb > .rail .nav.cosa:not(.on){height:32px;gap:11px;padding:0 8px 0 9px}
 .kapp.nb > .rail .nav.cosa .nl{min-width:0;margin-right:0;overflow:hidden;text-overflow:ellipsis}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:8px;padding-left:4px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:8px;padding-left:4px} .ric{display:grid;place-items:center;flex:none;width:17px} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.figlio.figlio{padding-left:29px}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.figlio.figlio{padding-left:41px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
   /* schede e pulsanti delle Impostazioni più grandi */
@@ -6629,7 +6629,10 @@ const J = id => journeys.find(j => j.id === id);
 /* 25 dicembre 2026 (Francesco): una cima innevata a spigoli vivi per il Lavoro (mockup/icona-lavoro.html, «T»; dal 22 dicembre una ziggurat) e germoglio per il Personale: la montagna e l'albero delle aree, in piccolo. La bussola è il segno delle Rotte in generale:
    una Rotta che ha ancora la bussola o la foglia, o nessuna icona, mostra quella della sua area */
 const ICO_AREA = {L: "ziggurat", P: "germoglio"}, rottaIco = j => j.ico && ICP[j.ico] && !["compass", "leaf"].includes(j.ico) ? j.ico : ICO_AREA[areaJ(j)];
-const areaJ = j => j.area === "L" ? "L" : "P", rotteDi = area => journeys.filter(j => areaJ(j) === area);
+const areaJ = j => j.area === "L" ? "L" : "P", rotteDi = area => journeys.filter(j => areaJ(j) === area && !j.finitaIl);   // solo quelle in corso
+/* 25 dicembre 2026 (Francesco: «aggiungila»): una Rotta si segna come finita (j.finitaIl, il momento) e si riapre. Finita, esce dalla barra, dalla Home e dalle scelte;
+   sta in fondo alla pagina Rotte Maggiori e nell'Archivio. I suoi obiettivi e progetti restano com'erano: quelli ancora aperti si vedono per conto loro */
+const rotteFinite = () => journeys.filter(j => j.finitaIl && okArea(areaJ(j))).sort((x, y) => y.finitaIl - x.finitaIl);
 let actions = KD.azioni;
 /* i promemoria (9 dicembre 2026): un elenco loro, accanto alle azioni; collect() li salva con il resto di KD */
 const reminders = KD.promemoria = Array.isArray(KD.promemoria) ? KD.promemoria : [];
@@ -6999,6 +7002,7 @@ const completoG = g => g.misura ? g.misura.totale > 0 && g.misura.fatto >= g.mis
 function statoA(x, v){ if (v === "raggiunto") { if (x.stato !== v || !x.raggiuntoIl) x.raggiuntoIl = Date.now(); } else delete x.raggiuntoIl; x.stato = v; }
 /* «Rimetti in corso»: dal dettaglio di un obiettivo raggiunto e dall'anello pieno nell'Archivio */
 function rimetti(id){ const az = A(id); if (az) { az.stato = "da_fare"; delete az.scartataIl; K.suono.premi(); toast(T("Di nuovo tra le azioni", "Back with your actions")); return render(); }
+  const jr = J(id); if (jr) { delete jr.finitaIl; K.suono.premi(); toast(T("Di nuovo tra le Rotte Maggiori", "Back with your journeys")); return render(); }
   const g = G(id), x = g || M(id); if (!x) return; statoA(x, "in_linea"); if (g) g.proposto = completoG(g) ? "raggiunto" : "in_linea";
   K.suono.premi(); toast(g ? T("Di nuovo tra gli obiettivi", "Back with your goals") : T("Di nuovo tra i progetti", "Back with your projects")); render(); }
 /* 21 dicembre 2026: un blocco nasce già col suo id e col dispositivo che l'ha messo (dev). Prima li prendeva al salvataggio (collect), un attimo
@@ -7328,11 +7332,11 @@ const navOn = k => ["obiettivi", "progetti", "rotte"].includes(k) ? state.screen
 function railListe(){
   const on = railOn();
   const riga = (id, n, segno, cls = "", fine = "") => `<button class="nav cosa ${cls} ${id === on ? "on" : ""}" data-rv="${esc(id)}" data-tip="${esc(n)}">${segno}<span class="nl">${esc(n)}</span>${fine ? `<span class="rfin">${fine}</span>` : ""}</button>`;
-  const prog = (m, cls) => riga(m.id, m.breve || m.titolo, cls ? "" : `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 17, 1.8)}</span>`, cls || "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino. Sotto una Rotta l'icona è la sua
+  const prog = (m, cls) => riga(m.id, m.breve || m.titolo, cls ? "" : `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8)}</span>`, cls || "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino. Sotto una Rotta l'icona è la sua
   // 25 dicembre 2026 (Francesco, A di mockup/pagine-progetti.html): il titolo apre la pagina con quelli in corso e i finiti; prima comprimeva l'elenco.
   // Il titolo resta anche quando sotto non c'è niente (tutti finiti, o tutti dentro una Rotta): è la strada per la pagina
   const el = (k, t, ce, righe) => ce ? `<button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}</button>${righe}` : "";
-  const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 17, 1.8)}</span>`, "rot") + figliDi(j).map(m => prog(m, "figlio")).join("")).join("");
+  const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 18, 1.8)}</span>`, "rot") + figliDi(j).map(m => prog(m, "figlio")).join("")).join("");
   return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, righeR)}${el("progetti", T("Progetti", "Projects"), milestones.some(m => !m.goal), soliP().map(m => prog(m, "")).join(""))}</div>`;
 }
 function bindRail(){
@@ -9032,7 +9036,7 @@ function renderKaiFace(){
   const CAL31 = FIN_31;
   const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${sola ? "" : `${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button>`}</div>` : "";
   $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet && !sola ? `<span class="nbedge r"></span>` : ""}
-    <nav class="rail">${NAV.filter(x => !KNB || x[0] !== "progetti").map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x; return `<button class="nav ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${(k === "azioni" && ripCount()) || (k === "promemoria" && promList().some(promLate)) ? `<span class="b"></span>` : ""}</button>`; }).join("")}${KNB ? railListe() : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 18, 1.7)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(28)}${nl(T("Profilo", "Profile"))}</button></nav>
+    <nav class="rail">${NAV.filter(x => !KNB || x[0] !== "progetti").map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x; return `<button class="nav ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${(k === "azioni" && ripCount()) || (k === "promemoria" && promList().some(promLate)) ? `<span class="b"></span>` : ""}</button>`; }).join("")}${KNB ? railListe() : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 15, 2.1)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(28)}${nl(T("Profilo", "Profile"))}</button></nav>
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
     ${sola && !withDet ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
@@ -9560,8 +9564,8 @@ const gCard = g => { const [d,t,u] = goalProgress(g);
     ${prop.length ? propRow(g.id, prop) : ""}</button>`; };
 /* ---------- Le pagine Progetti e Rotte Maggiori del Mac (25 dicembre 2026, Francesco, A di mockup/pagine-progetti.html) ----------
    Ci si arriva dai titoli della barra. In alto quelli in corso: i progetti dalla consegna più vicina, anche quelli dentro una Rotta, le Rotte prima quelle del
-   Lavoro. Sotto i progetti finiti, dal più recente, con l'icona della loro area. Una Rotta per ora non finisce: si può solo eliminare */
-const segnoA = (ar, ico) => `<span class="ric" style="color:${areaColor(ar)}">${ICO(ico || ICO_AREA[ar] || "germoglio", 17, 1.8)}</span>`;
+   Lavoro. Sotto i progetti finiti, dal più recente, con l'icona della loro area; lo stesso per le Rotte segnate come finite */
+const segnoA = (ar, ico) => `<span class="ric" style="color:${areaColor(ar)}">${ICO(ico || ICO_AREA[ar] || "germoglio", 18, 1.8)}</span>`;
 const doveP = m => m.journey && J(m.journey) ? J(m.journey).nome : m.cliente && C(m.cliente) ? C(m.cliente).nome : AREA[m.area];
 function prCard(m){
   const [d, t, u] = msProgress(m), mins = minsOf(a => a.ms === m.id), n = daysTo(m.a), fasi = m.fasi || [], fi = fasi.findIndex(f => f.stato !== "raggiunto"), sc = stCol(m.stato);
@@ -9580,9 +9584,10 @@ function rtCard(j){
 function prPag(rotte){
   const sez = (t, n, h) => n ? `<div class="gh2">${t}<span>${n}</span></div>${h}` : "", corso = T("In corso", "In progress"), incorso = n => `${n} ${T("in corso", "in progress")}`;
   const testa = (t, conto) => `<header class="top"><h1>${t}</h1>${conto}<span class="sp"></span>${pills()}</header>`;
-  if (rotte) { const js = rotteVive();
-    return `${testa(T("Rotte Maggiori", "Journeys"), hmeta(incorso(js.length), T("continuano nel tempo", "they go on over time")))}<div class="scroll"><div class="gwrap prpg">
-      ${sez(corso, js.length, `<div class="gcards">${js.map(rtCard).join("")}</div>`)}${js.length ? "" : invito("journey", T("Nuova Rotta Maggiore", "New journey"), journeys.length ? T("Nessuna Rotta Maggiore in quest'area.", "No journeys in this area.") : T("Nessuna Rotta Maggiore ancora.", "No journeys yet."))}</div></div>`; }
+  if (rotte) { const js = rotteVive(), fin = rotteFinite();
+    return `${testa(T("Rotte Maggiori", "Journeys"), archConto("journey", incorso(js.length), fin.length ? `${fin.length} ${T(fin.length === 1 ? "finita" : "finite", "finished")}` : T("continuano nel tempo", "they go on over time")))}<div class="scroll"><div class="gwrap prpg">
+      ${sez(corso, js.length, `<div class="gcards">${js.map(rtCard).join("")}</div>`)}${js.length ? "" : invito("journey", T("Nuova Rotta Maggiore", "New journey"), fin.length ? T("Nessuna Rotta Maggiore in corso.", "No journeys in progress.") : journeys.length ? T("Nessuna Rotta Maggiore in quest'area.", "No journeys in this area.") : T("Nessuna Rotta Maggiore ancora.", "No journeys yet."))}
+      ${sez(T("Finite", "Finished"), fin.length, fin.map(j => `<button class="prfin" data-g="${esc(j.id)}">${segnoA(areaJ(j), rottaIco(j))}<b>${esc(j.nome)}</b><span>${AREA[areaJ(j)]}</span><small>${archGiorno(j.finitaIl)}</small></button>`).join(""))}</div></div>`; }
   const vivi = progVivi(), fin = milestones.filter(m => !m.goal && okArea(m.area) && chiusoP(m)).map(m => ({m, at: fattoIl(m, a => a.ms === m.id)})).sort((x, y) => y.at - x.at);
   const tardi = vivi.filter(m => daysTo(m.a) < 0).length, poi = vivi.find(m => pD(m.a) && daysTo(m.a) >= 0);
   const sotto = tardi ? `${tardi} ${T("in ritardo", "late")}` : poi ? T(`prossima consegna: ${dBreve(poi.a)}`, `next due: ${dBreve(poi.a)}`) : `${fin.length} ${T(fin.length === 1 ? "finito" : "finiti", "finished")}`;
@@ -9719,11 +9724,12 @@ function renderNewGoal(){
 const dentroDi = area => ({p: milestones.filter(m => isProj(m.id) && m.area === area && !["raggiunto","abbandonato"].includes(m.stato)), j: rotteDi(area)});
 const dentroOk = (v, area) => { const d = dentroDi(area), id = String(v || "").slice(2); return !!id && d[v[0]]?.some(x => x.id === id); };
 const dentroNome = g => g.progetto && isProj(g.progetto) ? [g.progetto, M(g.progetto).breve || M(g.progetto).titolo] : g.journey && J(g.journey) ? [g.journey, J(g.journey).nome] : null;
-/* le voci della scelta, nel "+" e nel dettaglio di un obiettivo che c'è già: lì resta in elenco anche il suo progetto se è finito */
+/* le voci della scelta, nel "+" e nel dettaglio di un obiettivo che c'è già: lì restano in elenco anche il suo progetto o la sua Rotta se sono finiti */
 function dentroVoci(area, v){
   const d = dentroDi(area), ora = v[0] === "p" && isProj(v.slice(2)) ? M(v.slice(2)) : null, ps = ora && !d.p.includes(ora) ? [...d.p, ora] : d.p;
+  const jo = v[0] === "j" ? J(v.slice(2)) : null, js = jo && !d.j.includes(jo) ? [...d.j, jo] : d.j;
   const op = (k, x, l) => `<option value="${k}:${esc(x.id)}" ${v === k + ":" + x.id ? "selected" : ""}>${l}</option>`;
-  return `<option value="">${T("Nessun progetto o Rotta Maggiore", "No project or journey")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${d.j.length ? `<optgroup label="${T("Rotte Maggiori", "Journeys")}">${d.j.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
+  return `<option value="">${T("Nessun progetto o Rotta Maggiore", "No project or journey")}</option>${ps.length ? `<optgroup label="${T("Progetti", "Projects")}">${ps.map(m => op("p", m, esc(m.breve || m.titolo))).join("")}</optgroup>` : ""}${js.length ? `<optgroup label="${T("Rotte Maggiori", "Journeys")}">${js.map(j => op("j", j, esc(j.nome))).join("")}</optgroup>` : ""}`;
 }
 /* crea l'obiettivo dal modulo completo o dal foglio del "+" (3 dicembre 2026) */
 function createGoal(n){
@@ -10030,7 +10036,7 @@ function rottaPag(j){
   const tardi = aperti.filter(x => x.d && x.d < TD), poi = aperti.filter(x => !tardi.includes(x));
   let k = 0;   // le scritte una sopra e una sotto la linea: così i nomi lunghi ci stanno
   const tappa = (x, cls, dt) => `<button class="rtt ${cls} ${x.p ? "rtp" : ""} ${k++ % 2 ? "giu" : "su"}" data-rg="${esc(x.id)}" data-tip="${esc(x.t || x.n)}"><i></i><span>${esc(x.n)}<small>${dt}</small></span></button>`;
-  const linea = `<div class="rtw" id="rtw"><div class="rtl">${fatti.map(x => tappa(x, "f", x.at ? meseA(x.at) : T("raggiunto", "reached"))).join("")}${tardi.map(x => tappa(x, "t", `${x.p ? T("consegna", "due") : T("entro il", "by")} ${dBreve(x.a)}`)).join("")}<span class="rto"><b>${T("oggi", "today")}</b></span>${poi.map(x => tappa(x, "", x.d ? `${x.p ? T("consegna", "due") : T("entro il", "by")} ${dBreve(x.a)}` : T("senza data", "no date"))).join("")}<button class="rtt v ${k % 2 ? "giu" : "su"}" data-newgj="${esc(j.id)}"><i></i><span>${T("Prossimo obiettivo", "Next goal")}</span></button></div></div>`;
+  const linea = `<div class="rtw" id="rtw"><div class="rtl">${fatti.map(x => tappa(x, "f", x.at ? meseA(x.at) : T("raggiunto", "reached"))).join("")}${tardi.map(x => tappa(x, "t", `${x.p ? T("consegna", "due") : T("entro il", "by")} ${dBreve(x.a)}`)).join("")}<span class="rto"><b>${T("oggi", "today")}</b></span>${poi.map(x => tappa(x, "", x.d ? `${x.p ? T("consegna", "due") : T("entro il", "by")} ${dBreve(x.a)}` : T("senza data", "no date"))).join("")}${j.finitaIl ? "" : `<button class="rtt v ${k % 2 ? "giu" : "su"}" data-newgj="${esc(j.id)}"><i></i><span>${T("Prossimo obiettivo", "Next goal")}</span></button>`}</div></div>`;
   // le prossime azioni: da ripianificare, poi quelle nel calendario in ordine, poi per scadenza
   const quando = a => { const b = allBlocks().filter(x => x.a === a.id && x.date >= key(TD)).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : x.s - y.s)[0]; return b ? b.date + String(b.s).padStart(5, "0") : ""; };
   const az = actions.filter(a => !["fatta", "scartata"].includes(a.stato) && azRotta(j, a)).map(a => ({a, r: a.stato === "da_ripianificare" ? 0 : quando(a) ? 1 : a.due ? 2 : 3, q: quando(a)})).sort((x, y) => x.r - y.r || (x.r === 1 ? (x.q < y.q ? -1 : 1) : x.r === 2 ? dueDate(x.a.due) - dueDate(y.a.due) : 0));
@@ -10038,17 +10044,18 @@ function rottaPag(j){
   return `<div class="pd rp" style="--a:${areaColor(areaJ(j))}">
     <div class="rph">${ICO(rottaIco(j), 28, 1.7)}<h1>${esc(j.nome)}</h1></div>
     <textarea id="rpw" class="rpw" rows="1" placeholder="${T("Il perché, in una riga", "The why, in one line")}" aria-label="${T("Il perché", "The why")}">${esc(j.perche || "")}</textarea>
+    ${j.finitaIl ? `<div class="prop">${T("Finita il", "Finished on")} ${archGiorno(j.finitaIl)}<button data-rria>${T("Riapri", "Reopen")}</button></div>` : ""}
     ${linea}
     <div class="rpg"><div>
-      <div class="sect">${T("Adesso", "Now")}</div>
+      ${j.finitaIl && !gv.length && !pv.length ? "" : `<div class="sect">${j.finitaIl ? T("Ancora aperti", "Still open") : T("Adesso", "Now")}</div>`}
       ${gv.length ? `<div class="gcards">${gv.map(gCard).join("")}</div>` : ""}
       ${pv.map(riga).join("")}
-      <div class="rpn"><button class="rvu" data-newgj="${esc(j.id)}">${T("Nuovo obiettivo", "New goal")}</button><button class="rvu" data-newpj="${esc(j.id)}">${T("Nuovo progetto", "New project")}</button></div>
+      ${j.finitaIl ? "" : `<div class="rpn"><button class="rvu" data-newgj="${esc(j.id)}">${T("Nuovo obiettivo", "New goal")}</button><button class="rvu" data-newpj="${esc(j.id)}">${T("Nuovo progetto", "New project")}</button></div>`}
     </div><div>
       ${az.length ? `<div class="sect">${T("Prossime azioni", "Next actions")}</div><div class="acts">${az.slice(0, N).map(x => actLine(x.a)).join("")}</div>${az.length > N ? `<button class="cl rpa" data-s="azioni">${T(az.length - N === 1 ? "C'è un'altra azione" : `Ce ne sono altre ${az.length - N}`, `${az.length - N} more`)}</button>` : ""}` : ""}
       ${fatti.length ? `<div class="sect">${T("Già fatto", "Done")}</div>${fatti.slice().reverse().slice(0, 6).map(x => `<button class="prow rpf" data-rg="${esc(x.id)}"><span class="pri">${ICO("chk", 16, 2)}<span><b>${esc(x.t)}</b></span></span><small>${x.at ? meseA(x.at) : ""}</small></button>`).join("")}` : ""}
     </div></div>
-    ${viaBtn("journey", j.id)}</div>`;
+    <div class="rpz">${viaBtn("journey", j.id)}${j.finitaIl ? "" : `<button class="btn" data-rfin>${T("Segna come finita", "Mark as finished")}</button>`}</div></div>`;
 }
 function bindRotta(j){
   const w = $("#rtw"), o = w.querySelector(".rto"); w.scrollLeft = RT.top[j.id] ?? Math.max(0, o.offsetLeft - w.clientWidth * .38); w.onscroll = () => { RT.top[j.id] = w.scrollLeft; };
@@ -10059,6 +10066,8 @@ function bindRotta(j){
   $$(".rp [data-rg], .rp [data-g]").forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.rg || b.dataset.g;
     if (haPagina(id)) return vt(1, "x", () => { state.gopen = false; state.projOpen = id; render(); });
     guardForm(() => { if (state.gopen && state.gsel === id) return closePanel(); const era = state.gopen; state.gsel = id; state.gopen = true; state.addTo = null; state.msSel = null; state.peekSide = "right"; state.peekIn = !era; render(); }); });
+  const rf = $(".rp [data-rfin]"); if (rf) rf.onclick = () => { j.finitaIl = Date.now(); K.suono.premi(); toast(T("Rotta finita · è nell'Archivio", "Journey finished · it's in the Archive")); render(); };
+  const rr = $(".rp [data-rria]"); if (rr) rr.onclick = () => rimetti(j.id);
   $$(".rp [data-newgj]").forEach(b => b.onclick = e => { e.stopPropagation(); openQuick("obiettivo", {area: areaJ(j), dentro: "j:" + j.id}); });
   $$(".rp [data-newpj]").forEach(b => b.onclick = e => { e.stopPropagation(); state.newProj = newProjDefaults("", j.id); state.gsel = "__newp"; state.gopen = true; state.peekSide = "right"; state.peekIn = true; render(); $("#pt")?.focus(); });
   $("#main").onclick = e => { if (state.gopen && !e.target.closest("button, textarea, .act")) guardForm(closePanel); };
@@ -10579,7 +10588,7 @@ function renderHome(){
     </div></div>
     ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().flatMap(j => [cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j)), ...figliDi(j).map(m => prog(m, "figlio"))]))}
     ${elenco(T("Progetti", "Projects"), soliP().map(m => prog(m)))}
-    <div class="hgrp">${row("impostazioni", ICO("gear", 18, 1.7), T("Impostazioni", "Settings"), T("tema, stagione, notifiche e suoni", "theme, season, notifications and sounds"))}${row("profilo", AVATAR(34), T("Profilo", "Profile"), T("la tua foto e l'account Google", "your photo and Google account"), "hft")}</div></div>`;
+    <div class="hgrp">${row("impostazioni", ICO("gear", 15, 2.1), T("Impostazioni", "Settings"), T("tema, stagione, notifiche e suoni", "theme, season, notifications and sounds"))}${row("profilo", AVATAR(34), T("Profilo", "Profile"), T("la tua foto e l'account Google", "your photo and Google account"), "hft")}</div></div>`;
   $$("#main [data-hgo]").forEach(b => b.onclick = () => { const id = b.dataset.hgo; clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     vt(1, "x", () => { state.daHome = true; openItem(id); }); });
   // il tocco: col dito giù la riga si schiarisce e la casellina si accende; resta accesa mentre la pagina esce, e se scorri si spegne subito
@@ -10638,10 +10647,11 @@ function renderProm(){
    promemoria lo rimette da fare. */
 /* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta accanto
    al titolo di Obiettivi, Progetti, Azioni e Promemoria (archConto; sul telefono è un tondo a destra), e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
-const ARCHK = [["tutto", T("Tutto", "All")], ["obiettivo", T("Obiettivi", "Goals")], ["progetto", T("Progetti", "Projects")], ["traguardo", T("Traguardi", "Milestones")], ["azione", T("Azioni", "Actions")], ["promemoria", T("Promemoria", "Reminders")]];
+const ARCHK = [["tutto", T("Tutto", "All")], ["obiettivo", T("Obiettivi", "Goals")], ["progetto", T("Progetti", "Projects")], ["journey", T("Rotte Maggiori", "Journeys")], ["traguardo", T("Traguardi", "Milestones")], ["azione", T("Azioni", "Actions")], ["promemoria", T("Promemoria", "Reminders")]];
 const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o raggiungi sta qui, nel giorno in cui l'hai fatto.", "What you tick off or reach stays here, on the day you did it.")],
   obiettivo: [T("Nessun obiettivo raggiunto", "No goals reached"), T("Quando un obiettivo è raggiunto lo trovi qui.", "When you reach a goal, you'll find it here.")],
   progetto: [T("Nessun progetto finito", "No projects finished"), T("Con l'ultima azione fatta, il progetto passa qui.", "Once its last action is done, a project moves here.")],
+  journey: [T("Nessuna Rotta Maggiore finita", "No journeys finished"), T("Quando segni una Rotta Maggiore come finita, la trovi qui.", "When you mark a journey as finished, you'll find it here.")],
   traguardo: [T("Nessun traguardo raggiunto", "No milestones reached"), T("I traguardi raggiunti stanno qui, anche se l'obiettivo è in corso.", "Milestones you reach stay here, even while the goal is in progress.")],
   azione: [T("Nessuna azione fatta", "No actions done"), T("Quando spunti un'azione, la trovi qui.", "When you tick off an action, you'll find it here.")],
   promemoria: [T("Nessun promemoria fatto", "No reminders done"), T("Quando spunti un promemoria, lo trovi qui.", "When you tick off a reminder, you'll find it here.")]};
@@ -10664,6 +10674,7 @@ function archItems(){
   goals.filter(g => g.stato === "raggiunto" && okArea(g.area)).forEach(g => out.push({k: "obiettivo", id: g.id, at: quando(g, a => goalOf(a) === g), t: g.titolo, ar: g.area, sotto: T("Obiettivo", "Goal"), undo: true}));
   milestones.filter(m => m.stato === "raggiunto").forEach(m => { const g = m.goal && G(m.goal), ar = g ? g.area : m.area; if (!okArea(ar) || !g && !chiusoP(m)) return;
     out.push({k: g ? "traguardo" : "progetto", id: m.id, at: quando(m, a => a.ms === m.id), t: m.titolo, ar, sotto: g ? `${T("Traguardo", "Milestone")} · ${esc(g.breve || g.titolo)}` : T("Progetto", "Project"), undo: !g}); });
+  rotteFinite().forEach(j => out.push({k: "journey", id: j.id, at: j.finitaIl, t: j.nome, ar: areaJ(j), sotto: T("Rotta Maggiore", "Journey"), undo: true}));
   out.forEach(x => { x.k = x.k || (x.p ? "promemoria" : "azione"); if (x.id) x.ora = !!x.at; });
   return out.sort((x, y) => y.at - x.at);
 }
