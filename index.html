@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "17697eb14428";</script>
+<script>window.KAIROS_VER = "29ecd69a02d5";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1919,7 +1919,6 @@ body[data-azi=bordo] .az .rw:hover .aico,body[data-azi=fuori] .az .rw:hover .aic
 /* 22 dicembre 2026 (Francesco, mockup/home-telefono.html): due gruppi staccati da uno spazio di 6 px (provati 4 e 8; dal 25 dicembre Piano e Revisione, Obiettivi e Azioni); le icone delle pagine sono corallo; sotto, i progetti con la data di consegna
    nella casellina e le Rotte Maggiori con la loro icona, nel colore dell'area (--a); la foto ha la forma delle caselline; al tocco (.giu) la casellina si accende */
 .hrev{display:flex;flex-direction:column;gap:6px} .hgrp .hrow:not(.cosa) .hic{color:var(--acc)} .hrev .hgrp:first-child{border-radius:16px 16px 4px 4px} .hrev .hgrp:last-child{border-radius:4px 4px 16px 16px}
-.hrow.cosa.figlio{padding-left:40px}
 .hsec{margin:6px 2px -6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .hrow.cosa .hl :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hrow.cosa .hic{color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
@@ -2190,9 +2189,12 @@ body.light .kpg button{box-shadow:0 1px 3px rgba(20,20,32,.14)}
 .rail .nav.av{margin-top:4px}
 .rail .nav.av.on .avt,.csb .sf.on .avt{box-shadow:0 0 0 2px var(--side),0 0 0 3.5px var(--acc)}
 .prof{display:flex;align-items:center;gap:18px;margin:10px 4px 6px}
-.prof .pav{position:relative;cursor:pointer;border-radius:50%}
-.prof .pav .pedit{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--hover);color:var(--ink);box-shadow:0 0 0 3px var(--bg)}
 .prof .pt{display:flex;flex-direction:column;gap:3px;align-items:flex-start} .prof .pt b{font-size:20px;font-weight:600} .prof .pt small{color:var(--faint);font-size:13px}
+/* 25 dicembre 2026, sera (Francesco: «il trascina foto non si capisce… ci sono due pulsanti per caricare una foto. è inutile»): un comando solo, tratteggiato come
+   tutto quello che aspetta di essere riempito; dice che ci trascini un'immagine e se lo clicchi scegli il file. Via la fotocamera sulla foto e «Cambia foto» */
+.pdrop{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px 0 11px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--faint) 70%,transparent);color:var(--muted);font-size:13.5px;transition:border-color 140ms,background-color 140ms,color 140ms}
+.prof .pdrop b{font-size:inherit;font-weight:600;color:var(--ink)} .pdrop:hover{border-color:var(--muted)} .pdrop:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.prof.trasc .pdrop{border-color:color-mix(in srgb,var(--acc) 60%,transparent);color:var(--ink)} .prof.sopra .pdrop{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .prof .pt .btn{cursor:pointer} .prof .pfb{display:flex;align-items:center;gap:6px;margin-top:6px}
 .sctl{display:flex;align-items:center;gap:6px;flex:none} .sctl .fi{flex:none;width:auto;min-width:150px} .sctl .fi.t{min-width:0;width:96px} .sto{color:var(--faint)}
 .sdays{display:flex;gap:4px} .sdays button{width:30px;height:30px;border-radius:8px;background:var(--hover);color:var(--faint);font-size:12.5px;font-weight:600;display:grid;place-items:center}
@@ -3158,19 +3160,38 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb.ko{grid-template-columns:210px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:210px minmax(0,1fr) 280px}
 .kapp.nb:not(.ko) > .rail{width:210px}
 .kapp.nb > .rail .nav .nl{white-space:nowrap;margin-right:-6px}
-.kapp.nb > .rail{gap:3px}
-.rail .nsep{flex:none;width:28px;height:1px;margin:6px 0;border:0;background:var(--line)} .kapp.nb > .rail .nsep{width:auto;margin:6px 8px}   /* Piano e Revisione sopra, Obiettivi e Azioni sotto (25 dicembre 2026) */
+.kapp.nb > .rail{gap:3px;padding-top:8px}   /* 8 px come ai lati, dalle caselle in poi: erano 14 (mockup/caselle-visibili.html) */
+.rail .nsep{flex:none;width:28px;height:1px;margin:6px 0;border:0;background:var(--line)}   /* solo con la barra stretta (?kbar): in quella coi nomi i gruppi li dicono le caselle */
 .kapp.nb > .rail .nav,body[data-sfo] .kapp.nb > .rail .nav:not(.on){height:40px;padding:0 6px 0 5px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 60%,var(--muted))}
 .kapp.nb > .rail .nav.on{color:var(--ink)}
 .kapp.nb > .rail .nav .nci{width:30px;height:30px;border-radius:9px;color:color-mix(in srgb,var(--ink) 45%,var(--muted))}
-.kapp.nb > .rail .nav.av{padding-left:5px;gap:6px} .kapp.nb > .rail .nav.av .avt{margin:0 1px}   /* la foto in colonna con le icone; l'ingranaggio è a 15 px perché il suo disegno riempie il riquadro più degli altri */
+.kapp.nb > .rail .nav.av{padding-left:5px;gap:6px;margin-top:0} .kapp.nb > .rail .nav.av .avt{margin:0 5px}   /* la foto in colonna con le icone. 25 dicembre 2026, sera (Francesco: «sistemare l'allineamento dell'immagine del profilo con l'icona che c'è sopra»): 20 px, era 28; il centro era già quello delle icone, ma il disco pieno sporgeva di 7 px a sinistra. Stesso passo delle altre voci; l'ingranaggio è a 15 px perché il suo disegno riempie il riquadro più degli altri */
 /* 22 dicembre 2026 (Francesco, mockup/barra-sezioni.html, «D1» con «Solo il segno»): via le tessere colorate, resta il segno, corallo dove sei. Sotto le
    quattro voci ci sono gli elenchi Progetti e Rotte Maggiori, col pallino dell'area. Scorrono solo loro: Impostazioni e Profilo restano in fondo */
 .kapp.nb > .rail .nav:not(.av){gap:6px} .kapp.nb > .rail .nav.on .nci{color:var(--acc)}
+/* Le caselle hanno un fondo più chiaro della barra e quella scelta un velo di corallo, se no si confonderebbe con le altre (A di mockup/caselle-visibili.html; scartata la C: «le bolle incavate non mi piacciono») */
+.rail:has(.ncas .nav.on) > .navind{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+/* 25 dicembre 2026, sera (Francesco: «caselle mi gasa tantissimo», C di mockup/barra-divisa.html): le pagine sono caselle, le Rotte e i progetti restano righe; la forma
+   dice che sono due cose diverse. Ogni riga è un gruppo (Piano e Revisione, Obiettivi e Azioni, Promemoria), quindi niente filetti. Il fondo della voce scelta (.navind)
+   passa sopra il fondo delle caselle e sotto icone e nomi, per questo la casella non ha un suo livello e quello che contiene sì. .ncas non ha position: navInd misura dalla barra */
+.kapp.nb > .rail .ncas{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px} .rail > .navind{z-index:1}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav{z-index:auto;height:58px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 0 0 11px;font-size:12.5px;background:var(--card);transition:background-color 140ms}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))} .ncas .nav > *{position:relative;z-index:2}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav.lar{grid-column:1/-1;height:40px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding-right:9px} .kapp.nb > .rail .ncas .nav.nav .nci{width:18px;height:18px}
+.kapp.nb > .rail .ncas .nav.nav:not(.lar) .b{position:absolute;top:11px;right:9px}
 .season + .cons2w{margin-top:14px}
-.rlist{position:relative;flex:1 1 0;min-height:104px;margin:0 -8px;padding:0 8px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+/* 25 dicembre 2026, sera (Francesco: «Rotte Maggiori è troppo vicina a Promemoria», «un divisorio sopra Impostazioni… le cose scorrono sotto»):
+   .rdiv.giu va da bordo a bordo e sta fuori dall'elenco, che scorrendo finisce lì. Tra Rotte Maggiori e Progetti ce n'era un altro: tolto la stessa sera, le bolle li separano già */
+.rdiv{flex:none;height:1px;width:auto;border:0;background:var(--line)} .rdiv.giu{margin:-3px -8px 5px}
+.rlist{position:relative;flex:1 1 0;min-height:104px;margin:10px -8px 0;padding:0 8px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+/* 25 dicembre 2026, notte (Francesco: «metterei un fade per tutti gli elementi che stanno finendo sotto la sezione impostazioni e profilo»): le righe svaniscono negli ultimi 36 px prima del divisore.
+   --fb la scrive bindRail: è quanto manca alla fine, al massimo 36, quindi in fondo all'elenco l'ultima riga è intera. In alto, sotto Promemoria, lo stesso con --ft,
+   20 px (Francesco: «Sfuma anche sopra»). Il margine di scorrimento tiene fuori dalle sfumature la riga raggiunta con Tab */
+.rlist{scroll-padding:28px 0 44px;--fade:linear-gradient(to bottom,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .rtit{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:4px;margin-top:14px;padding:4px 8px;border-radius:6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:left}
 .rtit:hover,.rtit.on{color:var(--acc)}   /* 25 dicembre 2026: il titolo porta alla sua pagina; corallo sotto il mouse, senza sottolineatura, e nella pagina in cui sei */
+/* 25 dicembre 2026, notte (Francesco, A di mockup/barra-titolo-pagine.html): «Plancia» sopra le pagine, da dove si governa la nave. Non apre niente, quindi non è un pulsante e resta grigio. 5 px dalle caselle, come gli altri titoli dalle loro bolle */
+.rtit.fermo{margin:0 0 2px;cursor:default} .rtit.fermo:hover{color:var(--faint)}
 /* le pagine Progetti e Rotte Maggiori */
 .prpg .gc{padding-left:16px;min-height:0} .prpg .gc::before{display:none} .gc .gfin{margin-top:auto}
 .prfin{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 10px;border-radius:8px;text-align:left} .prfin:hover{background:var(--hover)} .prfin b{font-weight:400;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3178,7 +3199,10 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb > .rail .nav.cosa,body[data-sfo] .kapp.nb > .rail .nav.cosa:not(.on){height:32px;gap:11px;padding:0 8px 0 9px}
 .kapp.nb > .rail .nav.cosa .nl{min-width:0;margin-right:0;overflow:hidden;text-overflow:ellipsis}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.figlio.figlio{padding-left:41px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
+/* le bolle: il titolo fuori, le righe in un riquadro dello stesso fondo delle caselle. 3 px dentro, tolti alle righe: icone e nomi restano in colonna. .bol non ha position, navInd misura da .rlist */
+.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:2px;padding:3px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:7px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .bol.bol .nav.cosa.cosa.cosa{padding:0 5px 0 8px;border-radius:7px} .rail .bol.bol .nav.cosa:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
   /* schede e pulsanti delle Impostazioni più grandi */
@@ -4773,6 +4797,7 @@ window.KR_LOCK = (() => {
       #kr-lock{position:fixed;inset:0;z-index:9999;overflow:auto;background:#1C1C21;color:#ECECEF;display:grid;place-items:center;font:400 16px/1.45 system-ui,-apple-system,sans-serif;
         padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
       #kr-lock main{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+      #kr-lock main::after{content:none}   /* 25 dicembre 2026: la sfumatura in basso delle pagine del telefono qui non c'entra */
       #kr-lock .kr-ic{position:static;display:block;width:84px;height:84px;border-radius:20px;transform:none;perspective:none}
       #kr-lock h1{margin:0;font:600 34px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.01em}
       #kr-lock p{margin:0;color:#8E8E97}
@@ -4856,7 +4881,8 @@ window.KR_LOCK = (() => {
 
     return new Promise(resolve => {
       const tieni = () => { try { localStorage.setItem(ACC, JSON.stringify(lock)); } catch (e) {} };   // sbloccato: questo accesso.json resta qui per aprire senza rete
-      const done = async k => { const c = await configFrom(k); tieni(); el.remove(); resolve(c); };
+      const chiudi = () => { KR_ATTESA.apri($('main').getBoundingClientRect().top); el.remove(); };   // il segno e il nome restano dove sono finché l'app non è pronta
+      const done = async k => { const c = await configFrom(k); tieni(); chiudi(); resolve(c); };
       let pending = null;
       $('form').addEventListener('submit', async e => {
         e.preventDefault(); err();
@@ -4898,7 +4924,7 @@ window.KR_LOCK = (() => {
         // 14 dicembre 2026: le chiavi restano qui cifrate con la chiave del dispositivo, mai in chiaro. Se il dispositivo non la sa tenere, «Senza codice» qui non c'è
         try { await DEV.chiudi(c); }
         catch (x) { $('[data-a=remember]').hidden = true; return err(T('Qui «Senza codice» non si può usare: questo dispositivo non sa tenere le chiavi cifrate. Scegli un altro modo.', '"Without a code" can\'t be used here: this device can\'t keep the keys encrypted. Choose another way.')); }
-        tieni(); el.remove(); resolve(c);
+        tieni(); chiudi(); resolve(c);
       });
       $('[data-a=always]').addEventListener('click', () => { ls.set('kr-ask', true); ls.del('kr-bio-wait'); done(pending); });
       $('[data-a=bio]').addEventListener('click', async () => { err(); try { done(await bioKey()); } catch (x) { err(T('Impronta non riconosciuta. Riprova o usa il codice.', 'Fingerprint not recognised. Try again or use the code.')); } });
@@ -4948,6 +4974,52 @@ window.KR_LOCK = (() => {
   try { addEventListener('storage', e => { if (e.key === SEGNO && e.newValue) apri.ricarica(); }); } catch (e) {}
   return apri;
 })();
+
+/* 25 dicembre 2026 (Francesco, mockup/caricamento-prima-volta.html, «A»): mentre i dati arrivano per la prima volta su un dispositivo resta
+   la schermata del codice. Prima spariva appena il codice era giusto, e fino all'arrivo di dati, font e immagini restava il fondo vuoto.
+   Il segno e il nome non si muovono (apri prende l'altezza a cui stavano); il campo e il pulsante lasciano il posto a una frase e a una
+   barra, che compaiono solo se si sta davvero scaricando (il passo «rete»: qui non c'è una copia dei dati) e da più di 0,3 s. La barra va
+   avanti coi passi dell'avvio e coi file che arrivano (privati.js), mai indietro. Con i dati già qui restano solo segno e nome per
+   l'attimo che serve, e «Senza codice» si apre come prima. Il carattere è quello di sistema: PP Mori è tra le cose che si scaricano */
+window.KR_ATTESA = (() => {
+  const APP = window.KAIROS_APP, NOME = APP === 'cal' ? 'Kairos Calendar' : APP === 'fin' ? 'Kairos Finance' : 'Kairos Goals';
+  const TAPPE = {rete: [.05, .3], gcal: [.3, .3], risorse: [.3, .8, 12], personali: [.8, .97], app: [1, 1]};   // da dove a dove va la barra in ogni passo, e quanti file ci si aspetta (il primo elenca gli altri)
+  let el = null, timer = 0, scarica = false, finita = false, tappa = [0, 0], partiti = 0, arrivati = 0, punto = 0;
+  const barra = () => { punto = Math.max(punto, tappa[0] + (tappa[1] - tappa[0]) * (arrivati / Math.max(partiti, tappa[2] || 1))); const b = el && el.querySelector('i'); if (b) b.style.transform = `scaleX(${punto})`; };
+  function crea(alto) {
+    if (el || finita) return;
+    const EN = (() => { try { return localStorage.getItem('kairos-lingua') === 'en'; } catch (e) { return false; } })();
+    const frase = EN ? (APP === 'cal' ? 'Bringing your calendar here.' : APP === 'fin' ? 'Bringing your finances here.' : 'Bringing your goals here.')
+      : APP === 'cal' ? 'Porto qui il tuo calendario.' : APP === 'fin' ? 'Porto qui i tuoi conti.' : 'Porto qui i tuoi obiettivi.';
+    el = document.createElement('div'); el.id = 'kr-att';
+    el.innerHTML = `<style>
+      #kr-att{position:fixed;inset:0;z-index:9990;overflow:hidden;background:#1C1C21;color:#ECECEF;display:grid;place-items:center;font:400 16px/1.45 system-ui,-apple-system,sans-serif;transition:opacity .2s ease;
+        padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+      #kr-att main{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+      #kr-att main::after{content:none}
+      #kr-att img{display:block;width:84px;height:84px;border-radius:20px}
+      #kr-att h1{margin:0;font:600 34px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.01em}
+      #kr-att .giu{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transition:opacity .22s ease}
+      #kr-att.scarica .giu{opacity:1}
+      #kr-att p{margin:0;color:#8E8E97} #kr-att small{font-size:13px;color:#8E8E97}
+      #kr-att .bar{width:100%;height:4px;margin:4px 0 0;border-radius:999px;background:rgba(236,236,239,.17);overflow:hidden}
+      #kr-att .bar i{display:block;height:100%;border-radius:999px;background:#ECECEF;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+      @media (prefers-reduced-motion:reduce){#kr-att,#kr-att *{transition:none!important}}
+    </style><main><img src="/icon-192.png?v=13" alt=""><h1>${NOME}</h1>
+      <div class="giu" role="status"><p>${frase}</p><div class="bar" aria-hidden="true"><i></i></div><small>${EN ? 'Only the first time on this device.' : 'Solo la prima volta su questo dispositivo.'}</small></div></main>`;
+    if (alto != null) { el.style.placeItems = 'start center'; el.style.paddingTop = Math.max(0, alto) + 'px'; }
+    document.body.appendChild(el);
+  }
+  return {
+    apri(alto) { crea(alto); },
+    passo(s) {
+      if (s === 'rete' && !scarica) { scarica = true; timer = setTimeout(() => { crea(); if (!el) return; el.offsetWidth; el.classList.add('scarica'); barra(); }, 300); }
+      if (TAPPE[s]) { tappa = TAPPE[s]; partiti = arrivati = 0; barra(); }
+    },
+    file(arrivato) { if (arrivato) arrivati = Math.min(partiti, arrivati + 1); else partiti++; barra(); },
+    via() { finita = true; clearTimeout(timer); const x = el; el = null; if (!x) return; x.style.opacity = '0'; x.style.pointerEvents = 'none'; setTimeout(() => x.remove(), 220); },
+  };
+})();
 </script>
 <script>
 // Le parti a licenza personale (font Pangram Mori ed Eiko, cursori del Mac, nomi italiani delle emoji presi da macOS)
@@ -4956,7 +5028,8 @@ window.KP = (() => {
   const mime = p => /\.woff2$/.test(p) ? 'font/woff2' : p.endsWith('.svg') ? 'image/svg+xml' : p.endsWith('.png') ? 'image/png' : 'application/octet-stream';
   async function file(path) {
     const k = 'res:' + path; let blob = await KS.get(k);
-    if (!blob) { const r = await KS.raw('risorse/' + path); blob = new Blob([await r.arrayBuffer()], {type: mime(path)}); KS.set(k, blob); }
+    if (!blob) { KR_ATTESA.file();   // la barra della prima volta (lock.js) conta i file
+      try { const r = await KS.raw('risorse/' + path); blob = new Blob([await r.arrayBuffer()], {type: mime(path)}); KS.set(k, blob); } finally { KR_ATTESA.file(true); } }
     return blob;
   }
   async function text(path) { return (await file(path)).text(); }
@@ -6488,7 +6561,7 @@ const KBOOT = {step: "avvio", at: Date.now(), t0: Date.now(), ok: false, err: ""
    della pagina: chi ci metteva più di 30 secondi a scrivere il codice (16 cifre) o a scegliere come aprire la prossima volta, appena
    entrato veniva rimandato al codice, due volte di fila, e alla terza l'app si apriva sotto «ci sta mettendo troppo». Ora contano da
    quando lo sblocco è finito (t0 riparte uscendo dal passo «codice»); senza codice non cambia niente (app/dev/prova-minori.mjs) */
-const kStep = s => { if (KBOOT.step === "codice" && s !== "codice") KBOOT.t0 = Date.now(); KBOOT.step = s; KBOOT.at = Date.now(); };
+const kStep = s => { if (KBOOT.step === "codice" && s !== "codice") KBOOT.t0 = Date.now(); KBOOT.step = s; KBOOT.at = Date.now(); if (typeof KR_ATTESA !== "undefined") KR_ATTESA.passo(s); };
 /* 8 dicembre 2026 · se all'avvio qualcosa va storto (di solito una pagina arrivata a metà mentre si pubblica una versione nuova) l'app
    si ricarica da sola una volta; se non basta, una schermata gentile con l'icona dell'app in cui si è (Kairos Goals o Kairos Calendar),
    «Kairos Goals si è aggiornato» e Ricarica. L'errore vero resta piccolo e tenue in fondo */
@@ -6503,6 +6576,7 @@ const kFail = why => { if (KBOOT.ok || document.getElementById("kfail")) return;
   const sub = up ? (en ? "A new version came out while it was opening. Reload and you're on it." : "È uscita una versione nuova mentre si apriva. Ricarica e ci sei.")
     : (en ? "It stopped " + dove + ". Reload to try again." : "Si è fermato " + dove + ". Ricarica per riprovare.");
   const det = up && KBOOT.err ? String(KBOOT.err).replace(/[<>&"]/g, "") : "";
+  if (window.KR_ATTESA) KR_ATTESA.via();   // l'attesa della prima volta lascia il posto al messaggio
   document.body.insertAdjacentHTML("beforeend", `<div id="kfail" class="${lt ? "lt" : ""}"><style>
 #kfail{position:fixed;inset:0;z-index:9998;background:#1C1C21;color:#ECECEF;display:grid;place-items:center;padding:32px 28px calc(env(safe-area-inset-bottom,0px) + 32px);font:400 16px/1.45 -apple-system,system-ui,sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
 #kfail .kf{max-width:330px;display:flex;flex-direction:column;align-items:center}
@@ -6555,7 +6629,7 @@ addEventListener("error", e => { if (KBOOT.ok) return; KBOOT.err = e.message || 
   kStep("personali"); await KP.personali();   // 8 dicembre 2026: i calendari, privati (risorse/personali.json)
   if (window.KAIROS_PENDING) { window.KAIROS_DATI = window.KAIROS_PENDING; window.KAIROS_PENDING = null; }
   kStep("app"); const m = document.createElement("script"); m.textContent = document.getElementById("kmain").textContent; document.body.appendChild(m);
-  if (document.getElementById("root").childElementCount) { KBOOT.ok = true; try { sessionStorage.removeItem("kr-rl"); } catch (e) {} }
+  if (document.getElementById("root").childElementCount) { KBOOT.ok = true; KR_ATTESA.via(); try { sessionStorage.removeItem("kr-rl"); } catch (e) {} }
   else kFail("errore");
   const u = new URL(location.href); if (u.searchParams.has("google")) { u.searchParams.delete("google"); history.replaceState(null, "", u); }
 })();
@@ -7323,8 +7397,8 @@ const railOn = () => { if (state.screen !== "obiettivi" || !barraN()) return nul
   const id = state.projOpen; return id && inBarra().includes(id) ? id : null; };
 /* 25 dicembre 2026 (Francesco, barra 2 di mockup/rotte-maggiori.html): una Rotta contiene progetti e non finisce, un progetto ha una consegna. Prima le Rotte,
    con l'icona della loro area; sotto ognuna, rientrati, i suoi progetti; in «Progetti» restano quelli per conto loro. A destra il giorno di consegna */
-const figliDi = j => progVivi().filter(m => m.journey === j.id), soliP = () => { const r = rotteVive(); return progVivi().filter(m => !r.some(j => j.id === m.journey)); };
-const inBarra = () => [...rotteVive().flatMap(j => [j.id, ...figliDi(j).map(m => m.id)]), ...soliP().map(m => m.id)];
+// 25 dicembre 2026, sera (Francesco: «non ci saranno elementi annidati»): un progetto sta sempre in Progetti, anche se è legato a una Rotta; prima stava rientrato sotto di lei
+const inBarra = () => [...rotteVive(), ...progVivi()].map(x => x.id);
 // una data dei prossimi mesi senza l'anno: nella barra e sulla rotta il posto è poco
 const dBreve = s => { const d = pD(s); return !d ? "" : Math.abs(d - TD) < 300 * 864e5 ? EN ? `${MS3[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MS3[d.getMonth()]}` : showD(s); };
 const haPagina = id => isProj(id) || !!J(id);
@@ -7332,21 +7406,23 @@ const navOn = k => ["obiettivi", "progetti", "rotte"].includes(k) ? state.screen
 function railListe(){
   const on = railOn();
   const riga = (id, n, segno, cls = "", fine = "") => `<button class="nav cosa ${cls} ${id === on ? "on" : ""}" data-rv="${esc(id)}" data-tip="${esc(n)}">${segno}<span class="nl">${esc(n)}</span>${fine ? `<span class="rfin">${fine}</span>` : ""}</button>`;
-  const prog = (m, cls) => riga(m.id, m.breve || m.titolo, cls ? "" : `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8)}</span>`, cls || "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino. Sotto una Rotta l'icona è la sua
+  const prog = m => riga(m.id, m.breve || m.titolo, `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8)}</span>`, "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino
   // 25 dicembre 2026 (Francesco, A di mockup/pagine-progetti.html): il titolo apre la pagina con quelli in corso e i finiti; prima comprimeva l'elenco.
   // Il titolo resta anche quando sotto non c'è niente (tutti finiti, o tutti dentro una Rotta): è la strada per la pagina
   const el = (k, t, ce, righe) => ce ? `<button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}</button>${righe}` : "";
-  const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 18, 1.8)}</span>`, "rot") + figliDi(j).map(m => prog(m, "figlio")).join("")).join("");
-  return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, righeR)}${el("progetti", T("Progetti", "Projects"), milestones.some(m => !m.goal), soliP().map(m => prog(m, "")).join(""))}</div>`;
+  const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 18, 1.8)}</span>`, "rot")).join("");
+  const prg = milestones.some(m => !m.goal), bol = x => x && `<div class="bol">${x}</div>`;
+  return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, bol(righeR))}${el("progetti", T("Progetti", "Projects"), prg, bol(progVivi().map(prog).join("")))}</div><hr class="rdiv giu">`;
 }
 function bindRail(){
   const l = $(".rlist"), tip = $("#ktip"); if (tip) tip.hidden = true;
   if (!l) return;
-  l.scrollTop = RAIL.top; l.onscroll = () => { RAIL.top = l.scrollTop; };
+  const px = (n, max) => Math.max(0, Math.min(max, n)) + "px", fb = () => { l.style.setProperty("--ft", px(l.scrollTop, 20)); l.style.setProperty("--fb", px(l.scrollHeight - l.clientHeight - l.scrollTop, 36)); };   // le sfumature in alto e in fondo
+  l.scrollTop = RAIL.top; l.onscroll = () => { RAIL.top = l.scrollTop; fb(); }; new ResizeObserver(fb).observe(l);
   // aperto da un'altra parte (il +, le Consegne): la sua riga si porta in vista, una volta sola
   const on = l.querySelector(".nav.on"), id = on && on.dataset.rv;
-  if (on && RAIL.on !== id) { const y = on.offsetTop, h = on.offsetHeight; if (y < l.scrollTop) l.scrollTop = y - 34; else if (y + h > l.scrollTop + l.clientHeight) l.scrollTop = y + h - l.clientHeight + 8; RAIL.top = l.scrollTop; }
-  RAIL.on = id || null;
+  if (on && RAIL.on !== id) { const y = on.offsetTop, h = on.offsetHeight; if (y < l.scrollTop) l.scrollTop = y - 34; else if (y + h > l.scrollTop + l.clientHeight) l.scrollTop = y + h - l.clientHeight + 44; RAIL.top = l.scrollTop; }   // 44: fuori dalla sfumatura
+  RAIL.on = id || null; fb();
   $$("[data-rv]").forEach(b => b.onclick = () => guardForm(() => { const id = b.dataset.rv, from = navKey(), prima = railOn();
     if (prima === id && !state.gopen) return;
     clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
@@ -8116,7 +8192,7 @@ function renderCalFace(){
         <div class="rm">${dur(a.dur)} · ${esc(lbl)}${a.rip && a.rip.unit ? ICO("rep", 11, 2) : ""}</div>
         <div class="rgo">${sl.map(x => `<button data-rsgo="${a.id}|${x.d}|${x.s}">${whenTxt(x.d, x.s)}</button>`).join("") || `<span class="none">${T("Nessuno spazio libero questa settimana", "No free slot this week")}</span>`}<button data-rsalt="${a.id}">${T("altro momento", "another time")}</button></div></div>`; }).join("") || `<div class="rse">${T("Niente da ripianificare. Tutto ha il suo posto.", "Nothing to reschedule. Everything has its place.")}</div>`}</div></aside>` : "";
   const side = `<aside class="csb ${sideMin ? "min" : ""}">${sideMin ? "" : `<div class="csbt">Kairos</div>`}<div class="csbh"><button class="ibtn" data-csb title="${sideMin ? T("Mostra i calendari", "Show calendars") : T("Riduci alle icone", "Collapse to icons")}">${PANEL(true, !sideMin, 18)}</button><div class="mmw"><button class="ibtn" data-mmb aria-label="${T("Il mese in breve", "Month at a glance")}">${TODAYIC()}</button><div class="pmenu mmpop">${MINIM(state.anchor)}</div></div></div>${NB ? `<div class="mmw mmin"><div class="mmpop">${MINIM(state.anchor)}</div></div>` : ""}<div class="csbs">${[["L",T("Lavoro", "Work")],["P",T("Personale", "Personal")]].map(([f,l]) => `<div class="cgrp"><h4>${l}</h4>${GCALS.filter(c => c.fam === f).map(c => { const off = state.calHide && state.calHide[c.id], n = nCal(c.id);
-    return `<button class="crow ${off ? "off" : ""}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" title="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div>`).join("")}${csbMin ? "" : `<div class="cbrd"><h4>${T("Calendari condivisi", "Shared calendars")}</h4><div class="pills"><button data-brd="miei" class="${state.board !== "tutto" ? "on" : ""}" title="${T("Solo gli eventi dove ci sei tu", "Only events you're in")}">${T("Solo i miei", "Only mine")}</button><button data-brd="tutto" class="${state.board === "tutto" ? "on" : ""}" title="${T("Anche quelli senza di te, in trasparenza", "Also those without you, faded")}">${T("Tutto", "All")}</button></div></div>`}</div><div class="csbf"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(28)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
+    return `<button class="crow ${off ? "off" : ""}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" title="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div>`).join("")}${csbMin ? "" : `<div class="cbrd"><h4>${T("Calendari condivisi", "Shared calendars")}</h4><div class="pills"><button data-brd="miei" class="${state.board !== "tutto" ? "on" : ""}" title="${T("Solo gli eventi dove ci sei tu", "Only events you're in")}">${T("Solo i miei", "Only mine")}</button><button data-brd="tutto" class="${state.board === "tutto" ? "on" : ""}" title="${T("Anche quelli senza di te, in trasparenza", "Also those without you, faded")}">${T("Tutto", "All")}</button></div></div>`}</div><div class="csbf"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(20)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
   const rsbBtn = !ph && !rsbOpen ? `<button class="ibtn rsbo" data-rsb title="${T("Da ripianificare", "To reschedule")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>` : "";
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
@@ -9036,7 +9112,7 @@ function renderKaiFace(){
   const CAL31 = FIN_31;
   const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${sola ? "" : `${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button>`}</div>` : "";
   $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet && !sola ? `<span class="nbedge r"></span>` : ""}
-    <nav class="rail">${NAV.filter(x => !KNB || x[0] !== "progetti").map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x; return `<button class="nav ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${(k === "azioni" && ripCount()) || (k === "promemoria" && promList().some(promLate)) ? `<span class="b"></span>` : ""}</button>`; }).join("")}${KNB ? railListe() : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 15, 2.1)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(28)}${nl(T("Profilo", "Profile"))}</button></nav>
+    <nav class="rail">${KNB ? `<div class="rtit fermo">${T("Plancia", "Bridge")}</div><div class="ncas">` : ""}${NAV.filter(x => !KNB || (x[0] !== "progetti" && x !== "-")).map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x; return `<button class="nav ${KNB && k === "promemoria" ? "lar" : ""} ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${l}"><span class="nci">${ic}</span>${nl(l)}${(k === "azioni" && ripCount()) || (k === "promemoria" && promList().some(promLate)) ? `<span class="b"></span>` : ""}</button>`; }).join("")}${KNB ? `</div>${railListe()}` : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 15, 2.1)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(20)}${nl(T("Profilo", "Profile"))}</button></nav>
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
     ${sola && !withDet ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
@@ -10154,26 +10230,58 @@ function bindSetNav(){
   $$("[data-goset]").forEach(b => b.onclick = () => { state.calScreen = "impostazioni"; render(); });
   $$("[data-prof]").forEach(b => b.onclick = () => { if (state.face === "cal") state.calScreen = "profilo"; else state.screen = "profilo"; render(); });
 }
-/* la foto come si salva: il quadrato al centro, 240 px (l'avatar più grande è di 76, sugli schermi densi il triplo), JPEG: circa 15 KB */
-const FOTO_PX = 240;
+/* la foto come si salva: il quadrato al centro, piccola. 25 dicembre 2026, sera (Francesco: «un sistema di ottimizzazione della foto al caricamento, per essere
+   ottimizzata per Kairos»): 256 px (era 240: nel Profilo è 76, e sul suo telefono, 3,25 punti per px, ne servono 247), rimpicciolita a metà per volta così
+   resta nitida anche partendo da una foto da 12 megapixel, in WebP dove il browser lo sa scrivere e in JPEG dove no (Safari e l'app del Mac), al massimo 16 KB:
+   sta in dati.json, che viaggia intero a ogni salvataggio. Ridisegnandola si perdono anche i dati dello scatto, posizione compresa */
+const FOTO_PX = 256, FOTO_KB = 16;
 async function fotoPiccola(file){
   const url = URL.createObjectURL(file);
   try { const im = new Image(); im.src = url; await im.decode();
     const L = Math.min(im.naturalWidth, im.naturalHeight); if (!L) throw new Error("vuota");
-    const c = document.createElement("canvas"); c.width = c.height = FOTO_PX; const x = c.getContext("2d");
-    x.fillStyle = "#fff"; x.fillRect(0, 0, FOTO_PX, FOTO_PX); x.imageSmoothingQuality = "high";   // sotto una foto trasparente, bianco: il JPEG la farebbe nera
-    x.drawImage(im, (im.naturalWidth - L) / 2, (im.naturalHeight - L) / 2, L, L, 0, 0, FOTO_PX, FOTO_PX);
-    return c.toDataURL("image/jpeg", .85);
+    const fine = Math.min(FOTO_PX, L);   // una foto più piccola resta com'è: ingrandirla la sfoca e pesa di più
+    const quadro = (da, x0, y0, lato, px) => { const c = document.createElement("canvas"); c.width = c.height = px; const x = c.getContext("2d");
+      x.fillStyle = "#fff"; x.fillRect(0, 0, px, px); x.imageSmoothingQuality = "high";   // sotto una foto trasparente, bianco: il JPEG la farebbe nera
+      x.drawImage(da, x0, y0, lato, lato, 0, 0, px, px); return c; };
+    let px = Math.max(fine, Math.min(2048, Math.ceil(L / 2))), c = quadro(im, (im.naturalWidth - L) / 2, (im.naturalHeight - L) / 2, L, px);
+    while (px > fine) { const giu = Math.max(fine, Math.ceil(px / 2)); c = quadro(c, 0, 0, px, giu); px = giu; }
+    const prova = await new Promise(ok => c.toBlob(ok, "image/webp", .8)), tipo = prova && prova.type === "image/webp" ? prova.type : "image/jpeg";   // chi non sa scrivere il WebP torna un PNG, che pesa dieci volte tanto
+    let foto = ""; for (const q of [.88, .8, .72, .62, .5]) { foto = c.toDataURL(tipo, q); if (foto.length * .75 <= FOTO_KB * 1024) break; }
+    return foto;
   } finally { URL.revokeObjectURL(url); }
 }
 function salvaFoto(foto){ KD.impostazioni = {...(KD.impostazioni || {}), foto}; saveSoon(); render(); }   // "" = tolta: resta scritto, così la toglie anche sugli altri dispositivi
+async function prendiFoto(file){
+  try { const foto = await fotoPiccola(file); K.suono.premi(); salvaFoto(foto); return true; }
+  catch (e) { toast(T("Questa foto non si apre: prova con un JPG o un PNG", "This photo won't open: try a JPG or a PNG")); return false; }
+}
+/* 25 dicembre 2026 (Francesco: «dai la possibilità di trascinare un file nella zona profilo dove si cambia foto»): col Profilo aperto, un file
+   trascinato sulla finestra accende la zona della foto; lasciato lì diventa la foto. Lasciato fuori non fa niente: senza preventDefault il
+   browser aprirebbe l'immagine al posto di Kairos */
+const FOTOD = {t: 0};
+// dove non si trascina (telefono, tablet col dito) l'invito non lo promette
+const fotoInvito = () => !phoneMQ.matches && matchMedia("(hover:hover)").matches ? T("Trascina qui una foto o <b>scegli un file</b>", "Drag a photo here or <b>choose a file</b>") : `<b>${fotoMia() ? T("Cambia foto", "Change photo") : T("Aggiungi una foto", "Add a photo")}</b>`;
+function fotoTrascina(e){
+  const z = $(".prof"); if (!z || !e.dataTransfer || ![...e.dataTransfer.types].includes("Files")) return;
+  const r = z.getBoundingClientRect(), su = e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 12 && e.clientY <= r.bottom + 12;
+  const sm = z.querySelector(".pdrop span"); if (!sm) return;
+  const fine = () => { clearTimeout(FOTOD.t); z.classList.remove("trasc", "sopra"); sm.innerHTML = fotoInvito(); };
+  e.preventDefault();
+  if (e.type === "drop") { fine(); if (!su) return;
+    const x = [...e.dataTransfer.files].find(q => q.type.startsWith("image/")) || e.dataTransfer.files[0]; if (x) prendiFoto(x); return; }
+  e.dataTransfer.dropEffect = su ? "copy" : "none";
+  const w = sm.offsetWidth; if (!z.classList.contains("trasc")) { sm.style.minWidth = w + "px"; sm.textContent = T("Lascia qui la foto", "Drop the photo here"); }   // la larghezza resta quella: niente salti
+  z.classList.add("trasc"); z.classList.toggle("sopra", su);
+  clearTimeout(FOTOD.t); FOTOD.t = setTimeout(fine, 400);   // dragover arriva di continuo: se smette, il file è uscito dalla finestra
+}
+["dragover", "drop"].forEach(k => document.addEventListener(k, fotoTrascina));
 /* Profilo: foto, nome, account (3 dicembre 2026). 25 dicembre 2026 (Francesco: «google account collegato: personale e lavoro non ha senso metti solo che è
    collegato google»): una riga sola, che dice lo stato vero; prima erano due e dicevano sempre «collegato» */
 function renderProfile(){
   const info = (l, v, d) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><em>${v}</em></div>`;
   $("#main").innerHTML = `${setHead(T("Profilo", "Profile"))}<div class="scroll"><div class="sset">
-    <div class="prof"><label class="pav" title="${T("Cambia foto", "Change photo")}">${AVATAR(76)}<span class="pedit">${ICO("cam", 14, 1.9)}</span><input type="file" accept="image/*" id="pf-file" hidden></label>
-      <div class="pt"><b>${esc(ME.nome)}</b><small>Kairos · ${T("solo per te", "just for you")}</small><div class="pfb"><label class="btn" for="pf-file">${fotoMia() ? T("Cambia foto", "Change photo") : T("Aggiungi una foto", "Add a photo")}</label>${fotoMia() ? `<button class="btn ann" id="pf-via">${T("Togli", "Remove")}</button>` : ""}</div></div></div>
+    <div class="prof">${AVATAR(76)}<input type="file" accept="image/*" id="pf-file" hidden>
+      <div class="pt"><b>${esc(ME.nome)}</b><small>Kairos · ${T("solo per te", "just for you")}</small><div class="pfb"><button class="pdrop" id="pf-scegli">${ICO("cam", 16, 1.8)}<span>${fotoInvito()}</span></button>${fotoMia() ? `<button class="btn ann" id="pf-via">${T("Togli", "Remove")}</button>` : ""}</div></div></div>
     <div class="sgh">${T("Tu", "You")}</div><div class="sgrp">
       ${info(T("Nome", "Name"), esc(ME.nome))}
       ${info(T("Lingua", "Language"), T("Italiano", "English"))}
@@ -10182,8 +10290,8 @@ function renderProfile(){
     <div class="sgh">Account</div><div class="sgrp">
       ${info("Google", state.gLogin ? T("da ricollegare", "reconnect needed") : KG.on ? T("collegato", "connected") : T("non collegato", "not connected"))}
     </div>${state.face === "cal" && phoneMQ.matches ? `<div class="sgh">Kairos</div><div class="sgrp"><button class="srow sgo" data-goset><span><b>${T("Impostazioni", "Settings")}</b><small>${T("Calendari, giorni e orari", "Calendars, days and hours")}</small></span>${ICO("chev", 16, 2)}</button></div>` : ""}</div></div>`;
-  const f = $("#pf-file"); if (f) f.onchange = async () => { const x = f.files && f.files[0]; if (!x) return;
-    try { const foto = await fotoPiccola(x); K.suono.premi(); salvaFoto(foto); } catch (e) { f.value = ""; toast(T("Questa foto non si apre: prova con un JPG o un PNG", "This photo won't open: try a JPG or a PNG")); } };
+  const f = $("#pf-file"), sc = $("#pf-scegli"); if (sc) sc.onclick = () => f.click();
+  if (f) f.onchange = async () => { const x = f.files && f.files[0]; if (x && !await prendiFoto(x)) f.value = ""; };
   const fz = $("#pf-fuso"); if (fz) fz.onchange = () => { K.suono.scelta(1, 1.3); fusoMetti(fz.value); };
   const fv = $("#pf-via"); if (fv) fv.onclick = () => { K.suono.premi(); salvaFoto(""); };
   bindSetNav();
@@ -10568,7 +10676,7 @@ function renderSettings(){
 const consegnaTra = v => { const n = daysTo(v); return n == null ? T("senza consegna", "no due date") : n > 1 ? T(`mancano ${n} giorni`, `${n} days left`) : n === 1 ? T("consegna domani", "due tomorrow") : n === 0 ? T("consegna oggi", "due today")
   : n === -1 ? T("consegna scaduta ieri", "due yesterday") : T(`consegna scaduta da ${-n} giorni`, `${-n} days overdue`); };
 /* 25 dicembre 2026 (Francesco: «voglio lo stesso ordine nella home del telefono»): come nella barra del Mac. Prima Piano e Revisione, poi Obiettivi e Azioni;
-   sotto le Rotte Maggiori, ognuna coi suoi progetti rientrati, e in «Progetti» quelli per conto loro */
+   sotto le Rotte Maggiori e poi tutti i Progetti, senza righe annidate */
 function renderHome(){
   const rip = ripCount(), dp = daPian().length, wk = actions.filter(a => OPEN.includes(a.stato) || a.stato === "pianificata").length;
   const cosa = (id, area, cls, ic, l, meta, riga = "") => `<button class="hrow cosa ${riga}" data-hgo="${esc(id)}" style="--a:${areaColor(area)}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${esc(l)}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
@@ -10586,8 +10694,8 @@ function renderHome(){
       ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => vivoG(g) && !daSetup(g) && okArea(g.area)).length} ${T("in corso", "in progress")}${(n => n ? ` · ${n} ${T("da setuppare", "to set up")}` : "")(goals.filter(g => daSetup(g) && okArea(g.area)).length)}`)}
       ${row("azioni", I.list, T("Azioni", "Actions"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
     </div></div>
-    ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().flatMap(j => [cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j)), ...figliDi(j).map(m => prog(m, "figlio"))]))}
-    ${elenco(T("Progetti", "Projects"), soliP().map(m => prog(m)))}
+    ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().map(j => cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j))))}
+    ${elenco(T("Progetti", "Projects"), progVivi().map(m => prog(m)))}
     <div class="hgrp">${row("impostazioni", ICO("gear", 15, 2.1), T("Impostazioni", "Settings"), T("tema, stagione, notifiche e suoni", "theme, season, notifications and sounds"))}${row("profilo", AVATAR(34), T("Profilo", "Profile"), T("la tua foto e l'account Google", "your photo and Google account"), "hft")}</div></div>`;
   $$("#main [data-hgo]").forEach(b => b.onclick = () => { const id = b.dataset.hgo; clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     vt(1, "x", () => { state.daHome = true; openItem(id); }); });
