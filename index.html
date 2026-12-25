@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "69b35296494d";</script>
+<script>window.KAIROS_VER = "4651c6c6c3f7";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8459,7 +8459,7 @@ function renderSel(){
 
 /* icone a linea, come quelle della barra dei calendari (2 dicembre 2026: niente emoji nella scheda) */
 const ICP = {
-  luna:'<path d="M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z"/>',   // la stessa di I.review
+  tramonto:'<path d="M2.5 17h19M7 17a5 5 0 0 1 10 0M12 5v3.5M4.6 9.6l2 2M19.4 9.6l-2 2M8 21h8"/>',   // «La sera» in Revisione
   link:'<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>',
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/>',
   clip:'<path d="M20.5 11.2l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.4 3.4 0 014.8 4.8l-8.6 8.5a1.7 1.7 0 01-2.4-2.4l7.9-7.8"/>',
@@ -11852,10 +11852,11 @@ function renderReview(){
       <div class="rfoot"><button class="btn" id="rsave">${T("Salva", "Save")}</button><button class="btn main" id="toplan">${T("Pianifica la settimana dopo →", "Plan next week →")}</button></div>`;
   };
   /* 25 dicembre 2026 (Francesco): sul telefono, al posto del selettore, un pulsante come quello accanto, che passa all'altra vista. L'icona dice dove sei:
-     la luna è la sera, il calendario con la spunta la settimana. Sul Mac resta il selettore */
+     il tramonto è la sera, il calendario con la spunta la settimana (26 dicembre 2026, Francesco, «B» di mockup/revisione-icona-vista.html; per poche ore
+     la luna, che è già il segno della pagina). Sul Mac resta il selettore */
   const viste = [["sera",T("La sera", "Evening")],["dom",T(GIORNI_L[revDay()].replace(/^./, c => c.toUpperCase()), GIORNI[revDay()])]];
   const qui = viste.find(v => v[0] === state.rview), altra = viste.find(v => v[0] !== state.rview);
-  const scegli = phoneMQ.matches ? `<button class="hbtn" data-rv="${altra[0]}" aria-label="${qui[1]}. ${T("Passa a", "Switch to")}: ${altra[1]}">${ICO(qui[0] === "sera" ? "luna" : "calchk", 15, 2)}</button>`
+  const scegli = phoneMQ.matches ? `<button class="hbtn" data-rv="${altra[0]}" aria-label="${qui[1]}. ${T("Passa a", "Switch to")}: ${altra[1]}">${ICO(qui[0] === "sera" ? "tramonto" : "calchk", 15, 2)}</button>`
     : `<div class="tabs">${viste.map(([k,l]) => `<button data-rv="${k}" class="${state.rview===k?"on":""}">${l}</button>`).join("")}</div>`;
   $("#main").innerHTML = `<header class="top"><h1>${T("Revisione", "Review")}</h1><span class="sp"></span>${scegli}${pills()}</header>
     <div class="scroll"><div class="rev">${state.rview==="sera"?sera():dom()}</div></div>`;
