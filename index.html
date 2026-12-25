@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "3751a2cca54c";</script>
+<script>window.KAIROS_VER = "202257ebf897";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,6 +41,7 @@ svg{display:block}
 .ring.half{border-color:var(--muted);background:linear-gradient(90deg,var(--muted) 50%,transparent 50%)}
 .act:hover .ring.half,.az .rw:hover .ring.half{border-color:var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
 .ring.wait{border-color:var(--wait);border-style:dotted}
+.ring.bloc{border-color:var(--warn);background:linear-gradient(var(--warn),var(--warn)) center/58% 1.5px no-repeat}   /* 25 dicembre 2026: bloccata, una sbarra */
 .ring.done{background:var(--ok);border-color:var(--ok)}
 .ring.plan{border-color:var(--cal)}
 .bar{height:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 17%,transparent);overflow:hidden}   /* 3 dicembre 2026: prima var(--line), il fondo quasi non si vedeva */
@@ -75,7 +76,7 @@ svg{display:block}
 .hmarks i.m{background:transparent;box-shadow:inset 0 0 0 1.5px var(--warn)} .hmarks i.p{background:transparent;box-shadow:inset 0 0 0 1.5px #4A4A54}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
 .st i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.st.in_linea,.st.raggiunto,.st.fatta{color:var(--ok)} .st.da_correggere,.st.in_attesa{color:var(--wait)} .st.fuori_strada,.st.da_ripianificare{color:var(--warn)} .st.abbandonato,.st.scartata{color:var(--faint)} .st.pianificata{color:var(--cal)}
+.st.in_linea,.st.raggiunto,.st.fatta{color:var(--ok)} .st.da_correggere,.st.in_attesa{color:var(--wait)} .st.fuori_strada,.st.da_ripianificare,.st.bloccata{color:var(--warn)} .st.abbandonato,.st.scartata{color:var(--faint)} .st.pianificata{color:var(--cal)}
 
 /* barra del mockup */
 .mk{display:flex;gap:12px;align-items:center;padding:0 14px;background:#141417;border-bottom:1px solid #26262B;font:12.5px/1.2 system-ui,sans-serif;height:40px;color:#888;white-space:nowrap}
@@ -153,9 +154,9 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 /* azione (riga comune) */
 .act{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px}
 .act[draggable="true"]{cursor:grab}
-.act:hover{background:var(--col)}
+.act:hover,.act.azq{background:var(--col)}
 .act .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.act .t small{color:var(--wait);font-size:11.5px;margin-left:6px}
+.act .t small{color:var(--wait);font-size:11.5px;margin-left:6px} .act .t small.bl{color:var(--warn)}
 .act .d{font-size:11.5px;color:var(--faint);white-space:nowrap}
 .act .plus{display:none;align-items:center;gap:5px;font-size:11.5px;color:var(--acc);white-space:nowrap}
 .act .plus svg,.az .go svg{width:13px;height:13px}
@@ -349,6 +350,7 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .az .gut.rep > span{visibility:hidden}
 .az .tt{font-size:14px;line-height:1.4}
 .az .anote{font-size:12.5px;color:var(--wait);margin-top:3px;line-height:1.4}
+.rw.bloccata .anote{color:var(--warn)}
 .az .gl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--faint);margin-top:5px;min-width:0;max-width:100%}
 .az button.gl:hover span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
 .az .gl i{width:3px;height:10px;border-radius:2px;background:var(--a,var(--faint));flex:none}
@@ -511,10 +513,10 @@ body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.
 /* dashboard del progetto */
 .pwrap{padding:18px 22px 50px;max-width:1180px}
 .pd .crumb{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--faint);margin-bottom:12px}
-.pd .crumb .bk{color:var(--muted)} .pd .crumb .bk:hover{color:var(--ink)}
 .pd .crumb .sp{flex:1}
 .pd .pdh{padding-left:14px;border-left:3px solid var(--a);margin-bottom:18px}
 .pdt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pdi{display:inline-block;vertical-align:-3px;margin-right:9px;color:var(--a)} .pdi .ico{display:block}
 .pdt h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .pdm{font-size:12.5px;color:var(--faint);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .pdm b{color:var(--muted);font-weight:400}
@@ -873,6 +875,16 @@ select.fi{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 .pmenu [data-stpick]{cursor:pointer;font-size:12.5px} .pmenu [data-stpick] .ring{width:13px;height:13px} .pmenu [data-stpick].on{font-weight:600}
 .pmenu .stwait{display:flex;gap:6px;padding:6px 4px 2px} .pmenu .stwait .btn{height:32px}
 .pmenu.portal [data-pi],.pmenu.portal [data-slotgo]{cursor:pointer}
+/* 25 dicembre 2026 · la striscia di un'azione nel Piano (AZM): sta sopra la pagina, perché le colonne tagliano quello che esce */
+.azm{position:fixed;z-index:70;width:0;height:0} .azm > *{position:absolute;right:0;background:var(--float);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(14,14,18,.55)}
+.azs3{top:0;display:flex;align-items:center;gap:2px;padding:3px;width:max-content} .azm.su .azs3{top:auto;bottom:0}
+.azs3 button{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--muted)} .azs3 button:is(:hover,[aria-expanded=true]){background:var(--hover);color:var(--ink)} .azs3 .ring{width:15px;height:15px}
+.azs3 hr{width:1px;height:16px;margin:0 3px;border:0;background:var(--line)} .azs3 .azo{display:flex;gap:3px;width:auto;padding:0 5px 0 8px;font-size:12.5px} .azs3 .azo svg{transform:rotate(90deg)} .azm.su .azo svg{transform:rotate(-90deg)}
+.azp{top:37px;width:236px;padding:5px;border-radius:12px} .azm.su .azp{top:auto;bottom:37px}
+.azp::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px} .azm.su .azp::before{bottom:auto;top:100%}   /* il mouse passa dalla striscia al menù senza perderlo */
+.azp .dvm{max-height:min(330px,46vh)} .azp .dvm button > small{white-space:nowrap} .azp .dvm button.on{font-weight:600} .azp .dvm button > svg{width:15px;height:15px} .azp .ph{font-size:11px;color:var(--faint);padding:5px 8px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.azp .stwait{display:flex;gap:6px;padding:4px} .azp .stwait .fi{min-width:0;flex:1} .azp .stwait .btn{height:32px}
+body.light .azm > *{box-shadow:0 0 0 1px rgba(20,20,30,.08),0 14px 34px rgba(20,20,32,.14)}
 .pmenu.portal small.b{color:var(--muted);margin-left:6px;margin-right:auto}
 /* passaggio tra le pagine: solo il contenuto si muove, barra e sorriso restano fermi */
 #main{view-transition-name:kmain}
@@ -1807,7 +1819,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
 /* l'illustrazione è velata: si intravede e prende il colore della colonna; al passaggio torna piena */
 .board.nocol .pcico{opacity:.26;filter:saturate(.55);transition:opacity 260ms cubic-bezier(.2,0,0,1),filter 260ms cubic-bezier(.2,0,0,1)}
 .board.nocol .pc:hover .pcico{opacity:1;filter:none}
-.board.nocol .pc[data-ar] .act:hover{background:color-mix(in srgb,var(--ac) 20%,rgba(255,255,255,.035))}
+.board.nocol .pc[data-ar] :is(.act:hover,.act.azq){background:color-mix(in srgb,var(--ac) 20%,rgba(255,255,255,.035))}
 .board.nocol .pc[data-ar=L] .add:hover{background:color-mix(in srgb,var(--ac) 20%,rgba(255,255,255,.035))}   /* sul blu scuro del Lavoro il fondo scuro spariva (3 dicembre 2026) */
 /* Azioni: l'illustrazione piccola dell'area, a destra */
 .rw .en .aico{width:26px;height:26px;flex:none;display:grid;place-items:center;margin-left:4px}
@@ -2064,6 +2076,15 @@ body.light .qpass{color:var(--ink)!important}   /* in chiaro il corallo non regg
 /* 21 dicembre 2026 (Francesco): «Archivio ›» sulla riga del titolo, a destra; prima era in fondo alla pagina, al centro */
 .darch{display:inline-flex;align-items:center;gap:2px;flex:none;height:36px;padding:0 2px 0 8px;background:none;color:var(--muted);font-size:13px;white-space:nowrap}
 .darch svg{flex:none} .darch:hover{color:var(--ink)}
+/* 25 dicembre 2026 (Francesco, C di mockup/archivio-titolo.html): sul Mac «Archivio ›» non si vede più a destra; il conto accanto al titolo, passandoci sopra
+   (non sul titolo), sale e lascia il posto ad «Archivio ›». Tutto il conto si clicca. Con Tab compare lo stesso; dove il mouse non c'è (tablet) stanno affiancati */
+.arcc{position:relative;cursor:pointer;display:grid;align-items:center;flex:none;overflow:hidden;min-height:32px;border-left:1px solid var(--line)}
+.arcc > *{grid-area:1/1;transition:transform .16s cubic-bezier(.2,0,0,1),opacity .12s} .arcc .hmeta{border-left:0}
+.arcc .darch{height:100%;padding:0 4px 0 13px;opacity:0;transform:translateY(100%);cursor:pointer} .arcc .darch:focus-visible{outline-offset:-2px;border-radius:8px}
+.arcc:is(:hover,:has(:focus-visible)) > *{transition:transform .24s cubic-bezier(.2,.8,.2,1) .08s,opacity .18s .08s}
+.arcc:is(:hover,:has(:focus-visible)) .hmeta{transform:translateY(-100%);opacity:0} .arcc:is(:hover,:has(:focus-visible)) .darch{transform:none;opacity:1}
+@media (hover:none){ .arcc{display:flex;overflow:visible} .arcc .hmeta,.arcc .darch{transform:none!important;opacity:1!important} }
+@media (prefers-reduced-motion:reduce){ .arcc .hmeta,.arcc .darch{transform:none!important} }
 .dsq{display:block;width:100%;height:44px;margin:4px 0 6px;border:0;border-radius:14px;background:var(--col);color:var(--ink);font:inherit;font-size:15px;padding:0 14px;outline:none}
 .arkt{width:max-content;max-width:100%;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none} .arkt::-webkit-scrollbar{display:none} .arkt button{flex:none}
 .drow[data-aopen],.ring[data-gundo]{cursor:pointer}
@@ -2870,7 +2891,7 @@ body.light[data-sfo=centro] :is(.rail,.csb,.day,.rsb){--col:#EEEEF2;--hover:#E8E
 body.light[data-sfo=centro] .rail .nav:not(.on){color:#97979B}
 body.light .adev{background:color-mix(in srgb,var(--c) 34%,#F6F6FA)}
 body.light .adev:hover{background:color-mix(in srgb,var(--c) 40%,#F6F6FA)}
-body.light .board.nocol .pc[data-ar] .act:hover{background:color-mix(in srgb,var(--ac) 20%,rgba(20,20,30,0.03))}
+body.light .board.nocol .pc[data-ar] :is(.act:hover,.act.azq){background:color-mix(in srgb,var(--ac) 20%,rgba(20,20,30,0.03))}
 body.light .board.nocol .pc[data-ar=L] .add:hover{background:color-mix(in srgb,var(--ac) 20%,rgba(20,20,30,0.03))}
 body.light .rw .en .aico .aimg{filter:drop-shadow(0 3px 4px rgba(20,20,32,0.18))}
 body.light .tabbar .fab{color:#F9F9FD;box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 35%,transparent),0 0 0 5px rgba(20,20,32,0.22)}
@@ -2956,7 +2977,7 @@ body.light .board.nocol .pc[data-ar],body.light .board.nocol .pc[data-ar=P]{back
 body.light .pc .pch h3{color:#15151A}
 body.light .pc .act:hover{background:rgba(255,255,255,.7)}
 /* caselle delle azioni: bordo più scuro */
-body.light .ring{border-color:#8A8A94}
+body.light .ring{border-color:#8A8A94} body.light .ring.bloc{background-image:linear-gradient(#8A8A94,#8A8A94)}
 body.light .ring.km{--km-anello:#8A8A94}
 /* timeline delle consegne: la parte piena col colore dell'area */
 body.light .cons2{background:#F5F5F8;box-shadow:inset 0 0 0 1px var(--line)}
@@ -3148,12 +3169,16 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb > .rail .nav:not(.av){gap:6px} .kapp.nb > .rail .nav.on .nci{color:var(--acc)}
 .season + .cons2w{margin-top:14px}
 .rlist{position:relative;flex:1 1 0;min-height:104px;margin:0 -8px;padding:0 8px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
-.rtit{flex:none;display:flex;align-items:center;gap:4px;margin-top:14px;padding:4px 8px;border-radius:6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:left}
-.rtit:hover,.rtit.on{color:var(--ink)} .rtit svg{flex:none;transform:rotate(90deg)} .rtit[aria-expanded=false] svg{transform:none}
+.rtit{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:4px;margin-top:14px;padding:4px 8px;border-radius:6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:left}
+.rtit:hover,.rtit.on{color:var(--acc)}   /* 25 dicembre 2026: il titolo porta alla sua pagina; corallo sotto il mouse, senza sottolineatura, e nella pagina in cui sei */
+/* le pagine Progetti e Rotte Maggiori */
+.prpg .gc{padding-left:16px;min-height:0} .prpg .gc::before{display:none} .gc .gfin{margin-top:auto}
+.prfin{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 10px;border-radius:8px;text-align:left} .prfin:hover{background:var(--hover)} .prfin b{font-weight:400;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prfin span:not(.ric){flex:none;font-size:12.5px;color:var(--faint)} .prfin small{margin-left:auto;padding-left:12px;flex:none;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .kapp.nb > .rail .nav.cosa,body[data-sfo] .kapp.nb > .rail .nav.cosa:not(.on){height:32px;gap:11px;padding:0 8px 0 9px}
 .kapp.nb > .rail .nav.cosa .nl{min-width:0;margin-right:0;overflow:hidden;text-overflow:ellipsis}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:8px;padding-left:4px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} .ric{display:grid;place-items:center;flex:none;width:17px} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.figlio.figlio{padding-left:29px}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:8px;padding-left:4px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:8px;padding-left:4px} .ric{display:grid;place-items:center;flex:none;width:17px} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.figlio.figlio{padding-left:29px}
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
   /* schede e pulsanti delle Impostazioni più grandi */
@@ -6020,7 +6045,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   }
   function vArch() {
     const doms = S.dom === "tutto" ? ["G", "B"] : [S.dom], arch = R.filter(r => r.arch && doms.includes(r.dom));
-    return `<div class="page"><div class="shd"><button class="cback pho" data-s="spese">${IC.back}Spese ricorrenti</button><h1>Archivio</h1></div>
+    return `<div class="page"><div class="shd"><h1>Archivio</h1></div>
       <p class="note" style="margin:6px 0 24px">Le spese che non paghi più: fuori dai conti. Con Ripristina tornano attive.</p>
       ${arch.length ? `<div class="list arch">${arch.map(r => `<div class="row"><i class="dot" style="--c:${DOM[r.dom].c};opacity:.55"></i><span class="t">${esc(r.t)}${usdT(r)}</span><span class="s">${esc(r.cat)} · ${ogniTxt(r.ogni).toLowerCase()}</span><span class="v">${eurS(r)}</span><button class="rip" data-rip="${r.id}">Ripristina</button></div>`).join("")}</div>`
         : `<p class="note">Niente in archivio${S.dom === "tutto" ? "" : " per " + esc(filName())}.</p>`}</div>`;
@@ -6029,7 +6054,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   /* ---------- Impostazioni e Profilo ---------- */
   const STABS = [["gen", "Generale"], ["ent", "Entrate"], ["spese", "Spese ricorrenti"], ["tasse", "Scadenze fiscali"], ["avv", "Notifiche"], ["dati", "Dati"]];
   const pctIn = (k, v) => `<input class="fi eur num" data-fis="${k}" value="${String(+(v * 100).toFixed(2)).replace(".", ",")}"><em>%</em>`;
-  const setHead = (t, tabs = "") => `<div class="shd"><button class="cback pho" data-back>${IC.back}Finance</button><h1>${t}</h1>${tabs}</div>`;
+  const setHead = (t, tabs = "") => `<div class="shd"><h1>${t}</h1>${tabs}</div>`;
   const srow = (l, d, ctl, cls = "") => `<div class="srow ${cls}"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><div class="sctl">${ctl}</div></div>`;
   const tog = (k, on, dis) => `<input type="checkbox" class="stog" data-tog="${k}" ${on ? "checked" : ""} ${dis ? "disabled" : ""}>`;
   const pills = (k, opts, v) => `<div class="fpills">${opts.map(([x, l]) => `<button data-pl="${k}" data-v="${x}" class="${String(v) === String(x) ? "on" : ""}">${l}</button>`).join("")}</div>`;
@@ -6141,7 +6166,6 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const $ = s => face.querySelector(s), $$ = s => face.querySelectorAll(s);
     const go = f => e => { e.stopPropagation(); f(e); render(); };
     $$("[data-s]").forEach(b => b.onclick = go(() => { const k = b.dataset.s; if (!["set", "prof"].includes(S.sez)) S.prev = S.sez; if (k === "set" && S.sez !== "set") S.stab = "gen"; S.sez = k; top(); }));
-    $$("[data-back]").forEach(b => b.onclick = go(() => { S.sez = S.prev || "pan"; top(); }));
     $$("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); S.sez = b.dataset.go; top(); render(); });
     $$("[data-dom]").forEach(b => b.onclick = go(() => { S.dom = b.dataset.dom; b.blur(); }));
     $$("[data-face]").forEach(b => b.onclick = () => H.face(b.dataset.face));
@@ -6436,6 +6460,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     // 16 dicembre 2026: ricaricando si resta nella pagina in cui eri (postoSegna in app/index.html). Senza argomenti dice dove sei, con un posto ci torna
     posto(p) { const K = ["sez", "prev", "dom", "sp", "ev", "tv", "anno", "stab"]; if (!p) return S.sez ? Object.fromEntries(K.map(k => [k, S[k]])) : null;
       if (![...SEZ.map(x => x[0]), "arch", "anni", "set", "prof"].includes(p.sez)) return; K.forEach(k => { if (p[k] != null) S[k] = p[k]; }); },
+    // 25 dicembre 2026: le pagine sopra le quattro della barra in basso, dalla più lontana: da qui torna il gesto Indietro del telefono (LAYERS in app/index.html)
+    passi() { const vai = k => () => { S.sez = k; top(); render(); }, sopra = ["set", "prof"].includes(S.sez), sotto = sopra ? S.prev : S.sez;
+      return [...(["arch", "anni"].includes(sotto) ? [vai(sotto === "arch" ? "spese" : "pan")] : []), ...(sopra ? [vai(S.prev || "pan")] : [])]; },
     close: chiudi,
     esci,
     get loaded() { return loaded; },
@@ -6548,7 +6575,7 @@ const T = (it, en) => EN ? en : it;
 const ORE = {v: LS0("kairos-ore", "24", ["24", "12"])};
 const GIORNI = EN ? ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] : ["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
 const AREA = EN ? {P:"Personal", L:"Work"} : {P:"Personale", L:"Lavoro"};
-const STATI_AZ = EN ? {da_fare:"To do", pianificata:"Scheduled", in_corso:"In progress", in_attesa:"Waiting", fatta:"Done", da_ripianificare:"To reschedule", scartata:"Dropped"} : {da_fare:"Da fare", pianificata:"Pianificata", in_corso:"In corso", in_attesa:"In attesa", fatta:"Fatta", da_ripianificare:"Da ripianificare", scartata:"Scartata"};
+const STATI_AZ = EN ? {da_fare:"To do", pianificata:"Scheduled", in_corso:"In progress", in_attesa:"Waiting", bloccata:"Blocked", fatta:"Done", da_ripianificare:"To reschedule", scartata:"Dropped"} : {da_fare:"Da fare", pianificata:"Pianificata", in_corso:"In corso", in_attesa:"In attesa", bloccata:"Bloccata", fatta:"Fatta", da_ripianificare:"Da ripianificare", scartata:"Scartata"};
 const MESI = EN ? ["January","February","March","April","May","June","July","August","September","October","November","December"] : ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const MS3 = EN ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const L7 = EN ? "MTWTFSS" : "LMMGVSD";
@@ -6599,7 +6626,7 @@ const goals = KD.obiettivi, milestones = KD.traguardi, journeys = KD.journey, cl
 const J = id => journeys.find(j => j.id === id);
 /* 21 dicembre 2026 (Francesco, mockup/percorsi-lavoro.html): il journey si chiama Rotta Maggiore e sta nel Lavoro o nel Personale (j.area).
    Nei dati e nel codice resta «journey». Quelle nate prima non hanno l'area: sono Personali */
-/* 22 dicembre 2026 (Francesco): ziggurat stondata per il Lavoro (mockup/home-telefono.html, «ZS2») e germoglio per il Personale: la montagna e l'albero delle aree, in piccolo. La bussola è il segno delle Rotte in generale:
+/* 25 dicembre 2026 (Francesco): una cima innevata a spigoli vivi per il Lavoro (mockup/icona-lavoro.html, «T»; dal 22 dicembre una ziggurat) e germoglio per il Personale: la montagna e l'albero delle aree, in piccolo. La bussola è il segno delle Rotte in generale:
    una Rotta che ha ancora la bussola o la foglia, o nessuna icona, mostra quella della sua area */
 const ICO_AREA = {L: "ziggurat", P: "germoglio"}, rottaIco = j => j.ico && ICP[j.ico] && !["compass", "leaf"].includes(j.ico) ? j.ico : ICO_AREA[areaJ(j)];
 const areaJ = j => j.area === "L" ? "L" : "P", rotteDi = area => journeys.filter(j => areaJ(j) === area);
@@ -6879,8 +6906,13 @@ const ore = h => (Math.round(h*10)/10).toString().replace(".", EN ? "." : ",");
 const areaColor = a => a === "P" ? "var(--pers)" : "var(--lav)";
 const adot = a => `<span class="dot" style="background:${areaColor(a)}"></span>`;
 const st = (k, map=STATI_AZ) => `<span class="st ${k}"><i></i>${map[k]}</span>`;
-const ringCls = a => ({da_ripianificare:"rip", in_corso:"half", in_attesa:"wait", fatta:"done", pianificata:"plan"}[a.stato] || "");
-const OPEN = ["da_fare","in_corso","in_attesa"];
+const ringCls = a => ({da_ripianificare:"rip", in_corso:"half", in_attesa:"wait", bloccata:"bloc", fatta:"done", pianificata:"plan"}[a.stato] || "");
+const OPEN = ["da_fare","in_corso","in_attesa","bloccata"];
+/* 25 dicembre 2026 (Francesco, mockup/menu-piano.html): «Bloccata» è una che non può andare avanti finché non risolvi un problema; «In attesa» aspetta
+   qualcun altro. Tutte e due sono ferme: Kairos non le propone, e chiedono (se vuoi scriverlo) cosa aspetti o cosa le blocca */
+const FERME = {in_attesa: [T("in attesa", "waiting"), "var(--wait)", T("Cosa aspetti? Es. le foto da Anna", "What are you waiting for? E.g. the photos from Anna")],
+  bloccata: [T("bloccata", "blocked"), "var(--warn)", T("Cosa la blocca? Es. manca il preventivo", "What's blocking it? E.g. the quote is missing")]};
+const fermaS = a => FERME[a.stato] ? `<small ${a.stato === "bloccata" ? 'class="bl"' : ""}>${FERME[a.stato][0]}</small>` : "";
 const blockOf = a => blocks.find(b => b.a === a.id);
 const whenOf = b => b.d === TODAY ? `${T("oggi", "today")} ${hhmm(b.s)}` : `${EN ? DAYS[b.d][0] : DAYS[b.d][0].toLowerCase()} ${hhmm(b.s)}`;
 const linkOf = a => { const g = goalOf(a); if (g) return [g.area, g.breve]; if (a.ms) return [M(a.ms).area, M(a.ms).breve]; return [areaOf(a), DP_LBL]; };
@@ -7186,11 +7218,13 @@ const AZI = { v: "orlo" };   // 3 dicembre 2026: dentro il riquadro, contro l'or
 const CPAL = { v: "bc" };   // "Blu e caldi" scelto il 1 dicembre 2026
 /* suggerimento della barra dei calendari ridotta: sta fuori dalla parte che scorre, così non viene tagliato */
 document.addEventListener("mouseover", e => {
-  const t = e.target.closest && e.target.closest(".csb.min .csbs [data-tip], .aago[data-tip], .rlist [data-tip]"); let tip = document.getElementById("ktip");
+  const t = e.target.closest && e.target.closest(".csb.min .csbs [data-tip], .aago[data-tip], .rlist [data-tip], .azs3 [data-tip]"); let tip = document.getElementById("ktip");
   const n = t && t.closest(".rlist") && t.querySelector(".nl");   // un progetto col nome che ci sta non ha bisogno del fumetto (22 dicembre 2026)
   if (!t || n && n.scrollWidth <= n.clientWidth) { if (tip) tip.hidden = true; return; }
   if (!tip) { tip = document.createElement("div"); tip.id = "ktip"; tip.className = "ktip"; document.body.appendChild(tip); }
   const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.hidden = false;
+  if (t.closest(".azs3")) { const s = AZM.el.classList.contains("su"), h = tip.offsetHeight / 2 + 8;   // nella striscia sotto (o sopra) l'icona: di fianco coprirebbe le altre
+    tip.style.left = (r.left + r.width / 2 - tip.offsetWidth / 2) + "px"; tip.style.top = (s ? r.top - h : r.bottom + h) + "px"; return; }
   tip.style.left = (r.right + 8) + "px"; tip.style.top = (r.top + r.height / 2) + "px";
 });
 /* 7 dicembre 2026: il titolo intero di un evento che non ci sta (troppo corto o troppo stretto), sopra l'evento, subito */
@@ -7268,8 +7302,8 @@ function vt(dir, axis, fn, seq){
   r.setProperty("--vt-in", inn + "ms"); r.setProperty("--vt-out", out + "ms"); r.setProperty("--vt-delay", out + "ms");
   const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p && p.catch(() => {}));
 }
-const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab === "progetti" ? "progetti" : "obiettivi") : state.screen;
-const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","dapian","obiettivi","progetti","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","revisione","obiettivi","progetti","progetto","azioni","promemoria","impostazioni","profilo"];
+const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab) : state.screen;
+const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","dapian","obiettivi","progetti","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","revisione","obiettivi","azioni","promemoria","rotte","progetti","progetto","impostazioni","profilo"];
 const navDir = (from, to) => Math.sign(NAVORD().indexOf(to) - NAVORD().indexOf(from));
 const NAVP = [["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
 /* 22 dicembre 2026 (Francesco, mockup/barra-sezioni.html): quattro voci senza titolo, poi gli elenchi Progetti e Rotte Maggiori. La pagina «Progetti e Rotte»
@@ -7277,7 +7311,7 @@ const NAVP = [["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder]
 const barraN = () => KBAR.v === "notion" && !phoneMQ.matches, senzaPR = () => KBAR.v === "notion" || phoneMQ.matches;
 // 25 dicembre 2026 (Francesco: «possiamo raggruppare piano e revisione, separarli da obiettivi e azioni con un divisore»): "-" è il divisore. E i promemoria da soli, sotto un altro divisore (B di mockup/pagina-promemoria.html)
 const NAV = [["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review],"-",["obiettivi",T("Obiettivi", "Goals"),I.target],["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["azioni",T("Azioni", "Actions"),I.list],"-",["promemoria",T("Promemoria", "Reminders"),I.bell]];
-const RAIL = {top: 0, on: null, chiusi: LS("kairos-rail-chiusi", "").split(",").filter(Boolean)};   // quali elenchi sono chiusi, su questo dispositivo
+const RAIL = {top: 0, on: null};
 const progVivi = () => milestones.filter(m => !m.goal && okArea(m.area) && !chiusoP(m)).sort((u, v) => (pD(u.a) || 9e15) - (pD(v.a) || 9e15));
 const rotteVive = () => ["L","P"].filter(okArea).flatMap(rotteDi);
 /* il progetto o la Rotta Maggiore aperti, se stanno negli elenchi: allora è accesa la loro riga e non Obiettivi */
@@ -7290,17 +7324,16 @@ const inBarra = () => [...rotteVive().flatMap(j => [j.id, ...figliDi(j).map(m =>
 // una data dei prossimi mesi senza l'anno: nella barra e sulla rotta il posto è poco
 const dBreve = s => { const d = pD(s); return !d ? "" : Math.abs(d - TD) < 300 * 864e5 ? EN ? `${MS3[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MS3[d.getMonth()]}` : showD(s); };
 const haPagina = id => isProj(id) || !!J(id);
-const navOn = k => k === "progetti" ? state.screen === "obiettivi" && state.gtab === "progetti" : k === "obiettivi" ? state.screen === "obiettivi" && state.gtab !== "progetti" && !railOn() : state.screen === k;
+const navOn = k => ["obiettivi", "progetti", "rotte"].includes(k) ? state.screen === "obiettivi" && state.gtab === k && !railOn() : state.screen === k;
 function railListe(){
   const on = railOn();
   const riga = (id, n, segno, cls = "", fine = "") => `<button class="nav cosa ${cls} ${id === on ? "on" : ""}" data-rv="${esc(id)}" data-tip="${esc(n)}">${segno}<span class="nl">${esc(n)}</span>${fine ? `<span class="rfin">${fine}</span>` : ""}</button>`;
-  const prog = (m, cls) => riga(m.id, m.breve || m.titolo, cls ? "" : adot(m.area), cls, dBreve(m.a));
-  const el = (k, t, ids, righe) => { if (!ids.length) return ""; const giu = RAIL.chiusi.includes(k);
-    return `<button class="rtit ${giu && ids.includes(on) ? "on" : ""}" data-rtit="${k}" aria-expanded="${!giu}">${t}${ICO("chev", 14, 2)}</button>${giu ? "" : righe()}`; };
-  const rotte = rotteVive(), soli = soliP();
-  const inR = inBarra().filter(id => !soli.some(m => m.id === id));
-  const righeR = () => rotte.map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 17, 1.8)}</span>`, "rot") + figliDi(j).map(m => prog(m, "figlio")).join("")).join("");
-  return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), inR, righeR)}${el("progetti", T("Progetti", "Projects"), soli.map(m => m.id), () => soli.map(m => prog(m, "")).join(""))}</div>`;
+  const prog = (m, cls) => riga(m.id, m.breve || m.titolo, cls ? "" : `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 17, 1.8)}</span>`, cls || "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino. Sotto una Rotta l'icona è la sua
+  // 25 dicembre 2026 (Francesco, A di mockup/pagine-progetti.html): il titolo apre la pagina con quelli in corso e i finiti; prima comprimeva l'elenco.
+  // Il titolo resta anche quando sotto non c'è niente (tutti finiti, o tutti dentro una Rotta): è la strada per la pagina
+  const el = (k, t, ce, righe) => ce ? `<button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}</button>${righe}` : "";
+  const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 17, 1.8)}</span>`, "rot") + figliDi(j).map(m => prog(m, "figlio")).join("")).join("");
+  return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, righeR)}${el("progetti", T("Progetti", "Projects"), milestones.some(m => !m.goal), soliP().map(m => prog(m, "")).join(""))}</div>`;
 }
 function bindRail(){
   const l = $(".rlist"), tip = $("#ktip"); if (tip) tip.hidden = true;
@@ -7310,10 +7343,6 @@ function bindRail(){
   const on = l.querySelector(".nav.on"), id = on && on.dataset.rv;
   if (on && RAIL.on !== id) { const y = on.offsetTop, h = on.offsetHeight; if (y < l.scrollTop) l.scrollTop = y - 34; else if (y + h > l.scrollTop + l.clientHeight) l.scrollTop = y + h - l.clientHeight + 8; RAIL.top = l.scrollTop; }
   RAIL.on = id || null;
-  $$("[data-rtit]").forEach(b => b.onclick = () => { const k = b.dataset.rtit, via = RAIL.chiusi.includes(k);
-    RAIL.chiusi = via ? RAIL.chiusi.filter(x => x !== k) : [...RAIL.chiusi, k];
-    try { localStorage.setItem("kairos-rail-chiusi", RAIL.chiusi.join(",")); } catch (e) {}
-    K.suono.premi(); render(); kFocus($(`[data-rtit="${k}"]`)); });
   $$("[data-rv]").forEach(b => b.onclick = () => guardForm(() => { const id = b.dataset.rv, from = navKey(), prima = railOn();
     if (prima === id && !state.gopen) return;
     clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
@@ -7361,7 +7390,10 @@ function render(rebuild){
   delPulisci(); promoteMs();
   if (state.screen !== "obiettivi" || !(state.projOpen || state.gopen)) state.daHome = false;   // un progetto o una Rotta aperti dalla Home del telefono: chiudendoli si torna lì
   if (phoneMQ.matches && state.screen === "promemoria") state.screen = "scadenze";   // la pagina Promemoria c'è solo sul Mac: sul telefono i promemoria stanno in Scadenze
-  if (senzaPR() && state.gtab === "progetti" && !state.projOpen) state.gtab = "obiettivi";   // con la barra nuova la pagina «Progetti e Rotte» non c'è (22 dicembre 2026)
+  // le pagine Progetti e Rotte Maggiori ci sono solo sul Mac (25 dicembre 2026): sul telefono gli elenchi stanno in Home. Chi apre un progetto o una Rotta da un'altra parte torna alla pagina giusta
+  if (phoneMQ.matches) { if (!state.projOpen) state.gtab = "obiettivi"; }
+  else if (!barraN()) { if (state.gtab === "rotte") state.gtab = "progetti"; }
+  else if (state.projOpen && state.gtab !== "obiettivi") state.gtab = J(state.projOpen) ? "rotte" : "progetti";
   const exOld = state.evDraft ? null : document.getElementById("evx"), exOldR = exOld && exOld.getBoundingClientRect(), exOldRef = render.exRef;   // 7 dicembre 2026: per l'uscita della scheda
   render.exRef = state.evDraft ? state.evDraft.ref : null;
   if (!state.evDraft) { state.exMenu = null; state.dpM = null; }   // 7 dicembre 2026: prima il menu chiuso con la scheda si riapriva con la scheda nuova
@@ -7503,7 +7535,7 @@ function panelOut(cb){
 })();
 const NAVPREV = {};
 function navInd(){
-  [["rail", ".rail", ".nav.on", .7], ["tab", ".tabbar", "button.on", .7]].forEach(([k, sel, onSel, w]) => {
+  [["rail", ".rail", ".nav.on,.rtit.on", .7], ["tab", ".tabbar", "button.on", .7]].forEach(([k, sel, onSel, w]) => {
     const c = $(sel); if (!c || getComputedStyle(c).display === "none") { delete NAVPREV[k]; return; }
     const on = c.querySelector(onSel); if (!on) { delete NAVPREV[k]; return; }
     const dove = on.closest(".rlist") || c, ind = document.createElement("div"); ind.className = "navind"; dove.prepend(ind);   // negli elenchi della barra scorre con la riga
@@ -7574,12 +7606,12 @@ function bindCommon(){
   $$("[data-ord]").forEach(b => b.onclick = () => { if (state.screen === b.dataset.ord) return; const to = b.dataset.ord; vt(to === "azioni" ? 1 : -1, "x", () => { state.screen = to; render(); }); });
   $$("[data-s]").forEach(b => b.onclick = () => guardForm(() => { const k = b.dataset.s, from = navKey(); clearPops(); state.dueArch = false;
     const go = () => { state.planScroll = null;
-      if (k === "obiettivi" || k === "progetti") { if (state.screen === "obiettivi" && state.gtab !== k) state.gopen = false; state.gtab = k; state.screen = "obiettivi"; state.projOpen = null; }
+      if (["obiettivi", "progetti", "rotte"].includes(k)) { if (state.screen === "obiettivi" && state.gtab !== k) state.gopen = false; state.gtab = k; state.screen = "obiettivi"; state.projOpen = null; }
       else state.screen = k;
       render(); };
-    const to = k === "obiettivi" || k === "progetti" ? k : k;
+    const to = k;
     if (from === to) return go();
-    vt(navDir(from, to), phoneMQ.matches ? "x" : "y", go, ["obiettivi","progetti"].includes(from) && ["obiettivi","progetti"].includes(to)); }));
+    vt(navDir(from, to), phoneMQ.matches ? "x" : "y", go, !barraN() && ["obiettivi","progetti"].includes(from) && ["obiettivi","progetti"].includes(to)); }));
   const tr = $("#tr"); if (tr) tr.onclick = () => { state.right = !state.right; render(); };
   $$("[data-dayx]").forEach(b => b.onclick = () => { state.right = false; render(); });
   $$(".board .pc.hov").forEach(c => { const h = c.querySelector("h3[data-go]"); if (!h) return; c.classList.add("go");
@@ -8283,7 +8315,7 @@ const ICP = {
   route:'<circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="5.5" r="2.2"/><path d="M8.2 18.5H15a3.2 3.2 0 0 0 0-6.4H9a3.2 3.2 0 0 1 0-6.4h6.8"/>',
   compass:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   heart:'<path d="M12 19.5s-7-4.3-7-9.3A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.2c0 5-7 9.3-7 9.3z"/>',
-  ziggurat:'<rect x="2.8" y="15" width="18.4" height="5.2" rx="1.7"/><rect x="6" y="9.8" width="12" height="5.2" rx="1.7"/><rect x="9" y="4.6" width="6" height="5.2" rx="1.7"/>',
+  ziggurat:'<path d="M12 4.7 22.25 14.95 19 18.2 15.5 14.7 12 18.2 8.5 14.7 5 18.2 1.75 14.95z" stroke-linejoin="miter" stroke-miterlimit="6"/>',   // 25 dicembre 2026: la cima innevata, «T» di mockup/icona-lavoro.html; nei dati si chiama ancora ziggurat
   germoglio:'<path d="M12 20v-9M8 20h8"/><path d="M12 14.2c0-3.5-2.4-5.7-6.8-5.7 0 3.8 2.3 5.7 6.8 5.7z"/><path d="M12 11c0-4 2.5-6.8 7.2-6.8 0 4.4-2.6 6.8-7.2 6.8z"/>',
   leaf:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
   plane:'<path d="M21 4 3 11l7 2.5L12.5 21z"/><path d="M10 13.5 21 4"/>',
@@ -8294,6 +8326,8 @@ const ICP = {
   hour:'<path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 5 9 5 9 8.5s-9 3.5-9 8.5M16.5 3.5c0 5-9 5-9 8.5s9 3.5 9 8.5"/>',
   calchk:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
   arch:'<path d="M3.5 4.5h17v4.5h-17zM5 9v10.5h14V9M10 13h4"/>',
+  pen:'<path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/>',
+  ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6.2 6.2l11.6 11.6"/>',
   chev:'<path d="M9 6l6 6-6 6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   al:'<path d="M19 12H5.5M11 6l-6 6 6 6"/>',
@@ -9052,7 +9086,7 @@ function placePeek(){
 addEventListener("resize", () => { if ($("#day.gside")) placePeek(); });
 const dayBtn = () => `<button class="ibtn desk ${state.right?"on":""}" id="tr" title="${T("La giornata", "Your day")}">${PANEL(false, state.right)}</button>`;
 const altBtn = a => a.stato === "da_ripianificare" ? `<button class="plus alt" data-alt="${a.id}">${T("altro momento", "another time")}</button>` : "";
-const actRow = a => `<div class="act" draggable="true" data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${a.stato==="in_attesa"?`<small>${T("in attesa", "waiting")}</small>`:""}</span><span class="d">${dur(a.dur)}</span><button class="plus" data-plus="${a.id}">${I.calIn}${state.day===TODAY?T("oggi", "today"):EN ? DAYS[state.day][0] : DAYS[state.day][0].toLowerCase()}</button></div>`;
+const actRow = a => `<div class="act" draggable="true" data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${fermaS(a)}</span><span class="d">${dur(a.dur)}</span><button class="plus" data-plus="${a.id}">${I.calIn}${state.day===TODAY?T("oggi", "today"):EN ? DAYS[state.day][0] : DAYS[state.day][0].toLowerCase()}</button></div>`;
 /* 16 dicembre 2026 (Francesco, dalla Bacheca: «tutte le azioni devono vedersi subito»): via il pulsante «altre 5». Prima se ne vedevano 3 o 4.
    Sul Mac una colonna lunga scorre sotto il suo titolo; sul telefono il titolo resta in cima finché scorri le sue azioni (titoli) */
 /* 16 dicembre 2026 (Francesco, dalla Bacheca) · il campo di «Nuova azione» nelle colonne e nei riquadri: Invio aggiunge subito, la freccia in fondo
@@ -9083,7 +9117,7 @@ function planAdd(key, t, dur, due){
 /* «Da pianificare» (22 dicembre 2026, A di mockup/azioni-da-pianificare.html): una fascia sul Mac, una striscia col numero che apre la sua pagina sul
    telefono. «Dove va?» dà all'azione il suo obiettivo o progetto, o la fa diventare un promemoria; vuota, sparisce */
 const dpRow = a => { const b = a.stato === "pianificata" && blocksAhead(a.id)[0];
-  return `<div class="act" ${b ? "" : `draggable="true"`} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${a.stato === "in_attesa" ? `<small>${T("in attesa", "waiting")}</small>` : ""}</span><span class="d ${b ? "cal" : ""}">${b ? promLblD(fromKey(b.date), b.s) : dur(a.dur)}</span><button class="dove" data-dove="${a.id}" aria-haspopup="menu">${T("Dove va?", "Where does it go?")}</button></div>`; };
+  return `<div class="act" ${b ? "" : `draggable="true"`} data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${a.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${fermaS(a)}</span><span class="d ${b ? "cal" : ""}">${b ? promLblD(fromKey(b.date), b.s) : dur(a.dur)}</span><button class="dove" data-dove="${a.id}" aria-haspopup="menu">${T("Dove va?", "Where does it go?")}</button></div>`; };
 const dpQuante = n => n === 1 ? T("azione senza obiettivo", "action without a goal") : T("azioni senza obiettivo", "actions without a goal");
 function dpMenu(){
   const voce = (k, ar, t, s = "") => `<button data-va="${esc(k)}"><i style="--a:${areaColor(ar)}"></i>${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</button>`;
@@ -9125,7 +9159,7 @@ function renderDaPian(){
    la freccia accanto mostra altri momenti, quella accanto al titolo propone un'altra azione. Il triangolo resta. Solo sul desktop.
    25 dicembre 2026 (Francesco: «quando clicco su una task … si devono aprire i dettagli»): il titolo apre i dettagli come nelle altre righe; prima apriva anche lui le altre azioni */
 const PGIU = `<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.7"><path d="M2 3.5l3 3 3-3"/></svg>`;
-const propCands = gr => gr.open.filter(a => a.stato !== "in_attesa").sort((x, y) => (x.due ? dueDate(x.due) : 9e15) - (y.due ? dueDate(y.due) : 9e15));
+const propCands = gr => gr.open.filter(a => !FERME[a.stato]).sort((x, y) => (x.due ? dueDate(x.due) : 9e15) - (y.due ? dueDate(y.due) : 9e15));
 function planProp(gr){
   if (!gr.warn) return null;
   const c = propCands(gr); if (!c.length) return null;
@@ -9146,6 +9180,92 @@ function bindPlanProp(){
       m => m.querySelectorAll("[data-pi]").forEach(it => it.onclick = ev => { ev.stopPropagation(); state.propSel[k] = +it.dataset.pi; menuClose(); render(); }));
   });
 }
+
+/* 25 dicembre 2026 (Francesco, mockup/menu-piano.html) · passando su un'azione del Piano, sul Mac, compare una striscia con gli stati in cui puoi metterla
+   (quello in cui è già lascia il posto a «Da fare») e «Opzioni», che si apre senza cliccare. Sta sotto la riga, o sopra se sotto non ci sta anche il
+   menù aperto. In attesa e Bloccata aprono il campo «Cosa aspetti?» / «Cosa la blocca?»: quello che scrivi si salva anche se vai via, Esc no */
+const AZM = {el: null, id: null, vista: null, t: 0, via: 0};
+const AZM_RIGHE = "#main .pcb .act[data-a], #main .plist .act[data-a]", AZM_H = 260;   // AZM_H: striscia e menù aperto
+const azmRiga = () => AZM.id && [...$$(AZM_RIGHE)].find(r => r.dataset.a === AZM.id);
+function azmVia(salva = true){
+  clearTimeout(AZM.t); clearTimeout(AZM.via); if (!AZM.el) return;
+  const w = AZM.el.querySelector("#azw"), a = A(AZM.id), nuova = salva && w && a && w.value.trim() !== notaPrima(a.nota) ? w.value.trim() : null;
+  AZM.el.remove(); AZM.oss.disconnect(); $$("#main .act.azq").forEach(r => r.classList.remove("azq")); const tip = $("#ktip"); if (tip) tip.hidden = true;
+  AZM.el = AZM.id = AZM.vista = null;
+  if (nuova !== null) { a.nota = conPrima(a.nota, nuova); render(); }
+}
+function azmPosto(scegli){
+  const r = azmRiga(); if (!r) return azmVia(); r.classList.add("azq");
+  const q = r.getBoundingClientRect(), c = r.closest(".pcb, #pscroll").getBoundingClientRect(), giu = Math.min(q.bottom, c.bottom), su = Math.max(q.top, c.top);
+  if (q.bottom < c.top + 8 || q.top > c.bottom - 8) return azmVia();
+  if (scegli) AZM.el.classList.toggle("su", innerHeight - giu < AZM_H && su > innerHeight - giu);
+  AZM.el.style.left = q.right - 4 + "px"; AZM.el.style.top = (AZM.el.classList.contains("su") ? su + 3 : giu - 3) + "px";
+}
+function azmPannello(a){
+  const v = AZM.vista, voce = (k, ico, t, s = "", on) => `<button data-azv="${k}" class="${on ? "on" : ""}">${ico}<span>${t}</span>${s ? `<small>${s}</small>` : ""}</button>`;
+  if (!v) return "";
+  if (v === "ferma") return `<div class="azp"><div class="stwait"><input class="fi" id="azw" placeholder="${FERME[a.stato][2].split("? ")[0]}?" value="${esc(notaPrima(a.nota))}" autocomplete="off"><button class="btn main" data-azv="ok">Ok</button></div></div>`;
+  if (v === "scadenza") return `<div class="azp"><div class="ph">${T("Scadenza", "Deadline")}</div><div class="dvm">${Array.from({length: 8}, (_, i) => addD(TD, i)).map((d, i) => voce("g:" + dueKey(d), "", i < 2 ? dayName(d) : dayShort(d), "", a.due === dueKey(d))).join("")}<hr>${voce("altro", "", T("Un altro giorno…", "Another day…"))}${a.due ? voce("g:", "", T("Togli la scadenza", "Remove the deadline")) : ""}</div></div>`;
+  if (v === "durata") return `<div class="azp"><div class="ph">${T("Durata", "Duration")}</div><div class="dvm">${DURS.map(([m, l]) => voce("d:" + m, "", l, "", a.dur === m)).join("")}</div></div>`;
+  if (v === "sposta") { const qui = goalOf(a), x = qui ? qui.id : a.ms;
+    const ob = (k, ar, t, s = "") => `<button data-azv="v:${esc(k)}"><i style="--a:${areaColor(ar)}"></i><span>${esc(t)}</span>${s ? `<small>${s}</small>` : ""}</button>`;
+    return `<div class="azp"><div class="dvm">${["L", "P"].map(ar => { const l = goals.filter(g => g.area === ar && vivoG(g) && g.id !== x).map(g => ob(g.id, ar, g.breve || g.titolo))
+      .concat(milestones.filter(m => !m.goal && m.da && m.area === ar && m.id !== x && !["raggiunto", "abbandonato"].includes(m.stato)).map(m => ob(m.id, ar, m.breve || m.titolo, T("progetto", "project"))));
+      return l.length ? `<div class="ph">${AREA[ar]}</div>${l.join("")}` : ""; }).join("") || `<div class="ph">${T("Non ci sono altri obiettivi", "There are no other goals")}</div>`}</div></div>`; }
+  const sc = a.due && dueDate(a.due), n = sc && Math.round((sc - TD) / 864e5), ic = (k, w = 15) => ICO(k, w, 1.8);
+  return `<div class="azp" role="menu"><div class="dvm">${voce("quando", I.calIn, T("Quando…", "When…"))}${voce("scadenza", ic("flag"), T("Scadenza", "Deadline"), sc ? n === 0 || n === 1 ? dayName(sc).toLowerCase() : dayShort(sc) : "")}${voce("durata", ic("clock"), T("Durata", "Duration"), dur(a.dur))}${
+    voce("sposta", ic("ar"), T("Sposta in un altro obiettivo", "Move to another goal"))}<hr>${voce("modifica", ic("pen"), T("Modifica", "Edit"))}${voce("via", ic("ban"), T("Non serve più", "No longer needed"))}</div></div>`;
+}
+function azmDisegna(){
+  const a = A(AZM.id); if (!a || !AZM.el) return azmVia();
+  const st3 = ["in_corso", "in_attesa", "bloccata"].map(k => k === a.stato ? "da_fare" : k), menu = AZM.vista && AZM.vista !== "ferma";
+  AZM.el.innerHTML = `<div class="azs3">${st3.map(k => `<button data-azst="${k}" data-tip="${STATI_AZ[k]}" aria-label="${STATI_AZ[k]}"><span class="ring ${ringCls({stato: k})}"></span></button>`).join("")}<hr><button class="azo" aria-haspopup="menu" aria-expanded="${!!menu}">${T("Opzioni", "Options")}${ICO("chev", 13, 2)}</button></div>${azmPannello(a)}`;
+  const o = AZM.el.querySelector(".azo"), apri = () => { clearTimeout(AZM.t); if (AZM.vista === "opzioni") return; AZM.vista = "opzioni"; azmDisegna(); };
+  o.onmouseenter = () => { if (!AZM.vista) AZM.t = setTimeout(apri, 120); }; o.onmouseleave = () => clearTimeout(AZM.t); o.onclick = apri;
+  AZM.el.querySelectorAll("[data-azst]").forEach(b => b.onclick = () => { const k = b.dataset.azst; a.stato = k; AZM.vista = FERME[k] ? "ferma" : null; K.suono.scelta(1, 1.3); const tip = $("#ktip"); if (tip) tip.hidden = true;
+    render(); if (!AZM.el) return; azmDisegna(); const w = AZM.el.querySelector("#azw"); if (w) { w.focus(); w.select(); } });
+  AZM.el.querySelectorAll("[data-azv]").forEach(b => b.onclick = () => azmFai(a, b.dataset.azv));
+  const w = AZM.el.querySelector("#azw"); if (w) w.onkeydown = e => { if (e.key === "Enter") { K.suono.premi(); azmVia(); } };
+}
+function azmFai(a, v){
+  if (["scadenza", "durata", "sposta"].includes(v)) { AZM.vista = v; K.suono.premi(); return azmDisegna(); }
+  const riga = azmRiga(), [k, x] = [v.slice(0, 2), v.slice(2)];
+  azmVia(v === "ok"); if (v === "ok") return K.suono.premi();
+  if (v === "quando") return whenPicker(a, riga);
+  if (v === "modifica") return openEdit(a.id);
+  if (v === "altro") { openEdit(a.id); const b = $("#qsheet [data-qpick]"); if (b) b.click(); return; }
+  const esce = f => riga && riga.isConnected ? K.via(riga, {togli: false}).then(f) : f();
+  if (v === "via") { K.suono.premi(); return esce(() => { if (!A(a.id)) return render(); scartaAzione(a); toast(T("Scartata: la trovi nell'Archivio", "Dropped: you'll find it in the Archive")); }); }
+  if (k === "g:") { a.due = x || undefined; if (!x) { a.time = undefined; a.rem = undefined; } K.suono.scelta(1, 1.3); return render(); }
+  if (k === "d:") { a.dur = +x; K.suono.scelta(1, 1.3); return render(); }
+  if (k === "v:") { K.suono.posato(); return esce(() => { const y = G(x) || M(x); if (!A(a.id) || !y) return render(); a.fase = undefined; lega(a, planLink(x)); toast(`${a.t} · ${y.breve || y.titolo}`); }); }
+}
+function azmApri(r){
+  if (AZM.id === r.dataset.a) return; azmVia(); if (!r.isConnected || !A(r.dataset.a)) return;
+  AZM.id = r.dataset.a; AZM.el = document.createElement("div"); AZM.el.className = "azm"; document.body.append(AZM.el);
+  AZM.el.onclick = e => e.stopPropagation();
+  // la pagina si ridisegna da sola (il minuto, i dati di un altro dispositivo): la striscia ritrova la sua riga, o se ne va con lei
+  AZM.oss = AZM.oss || new MutationObserver(() => AZM.el && azmPosto()); AZM.oss.observe($("#main"), {childList: true});
+  azmDisegna(); azmPosto(true);
+  if (!K.ridotto()) K.anima(AZM.el, [{opacity: 0}, {opacity: 1}], {ms: 120, ease: "m3.standard", tieni: false});
+}
+document.addEventListener("mouseover", e => {
+  if (e.buttons || phoneMQ.matches || !matchMedia("(hover:hover)").matches || !e.target.closest) return;
+  if (AZM.el && AZM.el.contains(e.target)) return clearTimeout(AZM.via);
+  const r = state.face === "kai" && state.screen === "piano" && !MENU.el && !state.qadd && e.target.closest(AZM_RIGHE);
+  if (AZM.el && AZM.vista === "ferma") return;   // stai scrivendo cosa aspetti: non si chiude perché il mouse esce
+  if (r && r.dataset.a === AZM.id) return clearTimeout(AZM.via);
+  clearTimeout(AZM.t); clearTimeout(AZM.via);
+  if (AZM.el) AZM.via = setTimeout(azmVia, AZM.vista ? 220 : 60);
+  if (r) AZM.t = setTimeout(() => azmApri(r), 250);
+});
+document.addEventListener("mousedown", e => { if (!(AZM.el && AZM.el.contains(e.target))) azmVia(); }, true);
+document.addEventListener("contextmenu", () => azmVia(), true);
+document.addEventListener("wheel", e => { if (!(AZM.el && AZM.el.contains(e.target))) azmVia(); }, {capture: true, passive: true});
+document.addEventListener("scroll", e => { if (AZM.el && !AZM.el.contains(e.target)) azmPosto(); }, true);   // anche il ridisegno rimette lo scorrimento della colonna: lì la striscia segue la riga
+document.addEventListener("keydown", e => { if (AZM.el && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); azmVia(false); } }, true);
+document.documentElement.addEventListener("mouseleave", () => { if (AZM.vista !== "ferma") azmVia(); });
+addEventListener("resize", () => azmVia());
 
 /* --- Piano --- */
 function planGroups(){
@@ -9315,7 +9435,7 @@ function menuOpen(trigger, key, html, bind){
 document.addEventListener("click", () => { if (MENU.el) menuClose(); });
 /* Stato di un'azione (3 dicembre 2026): clic destro su una riga. "In attesa" (giallo) vuol dire che aspetti qualcun altro:
    chiede cosa aspetti, e la nota compare sotto il titolo. */
-const STMENU = [["da_fare",T("Da fare", "To do"),T("Ancora da fare", "Not started yet")],["in_corso",T("In corso", "In progress"),T("L'hai cominciata", "You've started it")],["in_attesa",T("In attesa", "Waiting"),T("Aspetti qualcun altro", "Waiting on someone else")],["fatta",T("Fatta", "Done"),""],["scartata",T("Scartata", "Dropped"),T("Non la fai più", "Not doing it anymore")]];
+const STMENU = [["da_fare",T("Da fare", "To do"),T("Ancora da fare", "Not started yet")],["in_corso",T("In corso", "In progress"),T("L'hai cominciata", "You've started it")],["in_attesa",T("In attesa", "Waiting"),T("Aspetti qualcun altro", "Waiting on someone else")],["bloccata",T("Bloccata", "Blocked"),T("C'è un problema da risolvere", "There's a problem to solve")],["fatta",T("Fatta", "Done"),""],["scartata",T("Scartata", "Dropped"),T("Non la fai più", "Not doing it anymore")]];
 /* 9 dicembre 2026: un clic su un'azione (Piano, Azioni, traguardi, progetti) apre la finestra Modifica.
    L'anello la spunta, i pulsanti e i link fanno la loro cosa; il trascinamento resta com'era */
 document.addEventListener("click", e => {
@@ -9330,11 +9450,11 @@ document.addEventListener("contextmenu", e => {
   const a = A(r.dataset.a); if (!a) return; e.preventDefault();
   const at = {getBoundingClientRect: () => ({left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY})};
   const html = () => `<div class="ph">${esc(a.t)}</div><span data-stedit><span class="ring" style="visibility:hidden"></span>${T("Modifica", "Edit")}<small>${T("Titolo, scadenza, durata", "Title, deadline, duration")}</small></span>${STMENU.map(([k, l, d]) => `<span data-stpick="${k}" class="${a.stato === k ? "on" : ""}"><span class="ring ${ringCls({stato:k})}"></span>${l}<small>${d}</small></span>`).join("")}
-    ${a.stato === "in_attesa" || state.stWait === a.id ? `<div class="stwait"><input class="fi" id="stw" placeholder="${T("Cosa aspetti? Es. le foto da Anna", "What are you waiting for? E.g. the photos from Anna")}" value="${esc(notaPrima(a.nota))}" autocomplete="off"><button class="btn main" id="stwok">Ok</button></div>` : ""}`;
+    ${FERME[a.stato] ? `<div class="stwait"><input class="fi" id="stw" placeholder="${FERME[a.stato][2]}" value="${esc(notaPrima(a.nota))}" autocomplete="off"><button class="btn main" id="stwok">Ok</button></div>` : ""}`;
   const bind = m => {
     const ed = m.querySelector("[data-stedit]"); if (ed) ed.onclick = ev => { ev.stopPropagation(); menuClose(() => openEdit(a.id)); };
     m.querySelectorAll("[data-stpick]").forEach(it => it.onclick = ev => { ev.stopPropagation(); const k = it.dataset.stpick;
-      if (k === "in_attesa") { a.stato = k; state.stWait = a.id; m.innerHTML = html(); bind(m); m.querySelector("#stw")?.focus(); return; }
+      if (FERME[k]) { a.stato = k; state.stWait = a.id; m.innerHTML = html(); bind(m); m.querySelector("#stw")?.focus(); return; }
       // 14 dicembre 2026: come «Modifica». «Fatta» segna anche il giorno (per l'Archivio di Scadenze) e chiude il traguardo se era l'ultima;
       // «Scartata» toglie i blocchi dal calendario. Prima il menu cambiava solo la parola
       if (k === "fatta") { if (a.stato !== "fatta") fattaAzione(a); } else if (k === "scartata") scartaAzione(a); else a.stato = k;
@@ -9438,6 +9558,39 @@ const gCard = g => { const [d,t,u] = goalProgress(g);
     <span class="gt ${g.misura || !ms.length ? "" : "sm"}">${esc(g.titolo)}</span>
     <span class="gm">${g.proposto === "raggiunto" ? T("Finito: aprilo e conferma", "Finished: open it to confirm") : `${g.misura && cur ? `${T("Traguardo", "Milestone")}: <b>${esc(cur.titolo)}</b> · ${T("entro", "by")} ${showD(cur.a)}<br>` : ""}${mins ? `${ore(mins/60)} ${T("h nel calendario questa settimana", "h on the calendar this week")}` : prop.length ? "" : T("Nessun blocco questa settimana", "No blocks this week")}`}</span>
     ${prop.length ? propRow(g.id, prop) : ""}</button>`; };
+/* ---------- Le pagine Progetti e Rotte Maggiori del Mac (25 dicembre 2026, Francesco, A di mockup/pagine-progetti.html) ----------
+   Ci si arriva dai titoli della barra. In alto quelli in corso: i progetti dalla consegna più vicina, anche quelli dentro una Rotta, le Rotte prima quelle del
+   Lavoro. Sotto i progetti finiti, dal più recente, con l'icona della loro area. Una Rotta per ora non finisce: si può solo eliminare */
+const segnoA = (ar, ico) => `<span class="ric" style="color:${areaColor(ar)}">${ICO(ico || ICO_AREA[ar] || "germoglio", 17, 1.8)}</span>`;
+const doveP = m => m.journey && J(m.journey) ? J(m.journey).nome : m.cliente && C(m.cliente) ? C(m.cliente).nome : AREA[m.area];
+function prCard(m){
+  const [d, t, u] = msProgress(m), mins = minsOf(a => a.ms === m.id), n = daysTo(m.a), fasi = m.fasi || [], fi = fasi.findIndex(f => f.stato !== "raggiunto"), sc = stCol(m.stato);
+  const big = n == null ? `<span>${T("senza consegna", "no due date")}</span>` : n === 0 ? `<b>${T("Oggi", "Today")}</b><span>${T("la consegna", "it's due")}</span>`
+    : `<b>${Math.abs(n)}</b><span>${n < 0 ? T(n === -1 ? "giorno di ritardo" : "giorni di ritardo", n === -1 ? "day late" : "days late") : T(n === 1 ? "giorno alla consegna" : "giorni alla consegna", n === 1 ? "day until due" : "days until due")}</span>`;
+  const passo = fasi.length && fi >= 0 ? `${T("Fase", "Phase")} ${fi + 1} ${T("di", "of")} ${fasi.length}: <b>${esc(fasi[fi].t)}</b>` : t ? `${d} ${T("di", "of")} ${t} ${esc(u)}` : T("ancora nessuna azione", "no actions yet");
+  return `<button class="gc" data-g="${m.id}" data-ar="${m.area}" data-st="${m.stato}" style="--a:${areaColor(m.area)}"><span class="gtop"><span>${segnoA(m.area)}${esc(doveP(m))}</span></span>
+    <span class="gbig">${big}${stWord(m.stato)}</span>${fasi.length ? segs(fasi.length, fasi.filter(f => f.stato === "raggiunto").length, fi, sc) : t ? segs(t, d, -1, sc) : ""}
+    <span class="gt">${esc(m.titolo)}</span><span class="gm">${passo}${mins ? ` · ${ore(mins / 60)} ${T("h questa settimana", "h this week")}` : ""}</span></button>`;
+}
+function rtCard(j){
+  const ar = areaJ(j), mins = minsOf(a => azRotta(j, a));
+  return `<button class="gc" data-g="${esc(j.id)}" data-ar="${ar}" style="--a:${areaColor(ar)}"><span class="gtop"><span>${segnoA(ar, rottaIco(j))}${AREA[ar]}</span></span>
+    <span class="gt">${esc(j.nome)}</span>${j.perche ? `<span class="gm">${esc(j.perche)}</span>` : ""}<span class="gm gfin">${rottaN(j)}${mins ? ` · ${ore(mins / 60)} ${T("h questa settimana", "h this week")}` : ""}</span></button>`;
+}
+function prPag(rotte){
+  const sez = (t, n, h) => n ? `<div class="gh2">${t}<span>${n}</span></div>${h}` : "", corso = T("In corso", "In progress"), incorso = n => `${n} ${T("in corso", "in progress")}`;
+  const testa = (t, conto) => `<header class="top"><h1>${t}</h1>${conto}<span class="sp"></span>${pills()}</header>`;
+  if (rotte) { const js = rotteVive();
+    return `${testa(T("Rotte Maggiori", "Journeys"), hmeta(incorso(js.length), T("continuano nel tempo", "they go on over time")))}<div class="scroll"><div class="gwrap prpg">
+      ${sez(corso, js.length, `<div class="gcards">${js.map(rtCard).join("")}</div>`)}${js.length ? "" : invito("journey", T("Nuova Rotta Maggiore", "New journey"), journeys.length ? T("Nessuna Rotta Maggiore in quest'area.", "No journeys in this area.") : T("Nessuna Rotta Maggiore ancora.", "No journeys yet."))}</div></div>`; }
+  const vivi = progVivi(), fin = milestones.filter(m => !m.goal && okArea(m.area) && chiusoP(m)).map(m => ({m, at: fattoIl(m, a => a.ms === m.id)})).sort((x, y) => y.at - x.at);
+  const tardi = vivi.filter(m => daysTo(m.a) < 0).length, poi = vivi.find(m => pD(m.a) && daysTo(m.a) >= 0);
+  const sotto = tardi ? `${tardi} ${T("in ritardo", "late")}` : poi ? T(`prossima consegna: ${dBreve(poi.a)}`, `next due: ${dBreve(poi.a)}`) : `${fin.length} ${T(fin.length === 1 ? "finito" : "finiti", "finished")}`;
+  return `${testa(T("Progetti", "Projects"), archConto("progetto", incorso(vivi.length), esc(sotto)))}<div class="scroll"><div class="gwrap prpg">
+    ${sez(corso, vivi.length, `<div class="gcards">${vivi.map(prCard).join("")}</div>`)}
+    ${vivi.length ? "" : invito("progetto", T("Nuovo progetto", "New project"), fin.length ? T("Nessun progetto in corso.", "No projects in progress.") : milestones.some(m => !m.goal) ? T("Nessun progetto in quest'area.", "No projects in this area.") : T("Nessun progetto ancora.", "No projects yet."))}
+    ${sez(T("Finiti", "Finished"), fin.length, fin.map(({m, at}) => `<button class="prfin" data-g="${m.id}">${segnoA(m.area)}<b>${esc(m.titolo)}</b><span>${esc(doveP(m))}</span><small>${at ? archGiorno(at) : ""}</small></button>`).join(""))}</div></div>`;
+}
 function renderGoals(){
   state.propSel = state.propSel || {};
   const vis = goals.filter(g => okArea(g.area));
@@ -9459,8 +9612,8 @@ function renderGoals(){
   const rotteRiga = ar => { const l = rotteDi(ar); return l.length ? `<div class="grotte"><div class="sect">${T("Rotte Maggiori", "Journeys")}</div>${l.map(rotta).join("")}</div>` : ""; };
   const projBody = ["L","P"].filter(okArea).map(ar => { const n = inArea(ar).length, k = rotteDi(ar).length; if (!n && !k) return "";
     return rowWrap(ar, n || k, n ? n === 1 ? T("progetto", "project") : T("progetti", "projects") : k === 1 ? T("Rotta Maggiore", "journey") : T("Rotte Maggiori", "journeys"), inArea(ar).map(msCard).join("") + rotteRiga(ar)); }).join("");
-  $("#main").innerHTML = `
-    <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? hmeta(`${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : hmeta(`${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
+  $("#main").innerHTML = barraN() && tab !== "obiettivi" ? prPag(tab === "rotte") : `
+    <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? archConto("progetto", `${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : archConto("obiettivo", `${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
       <span class="sp"></span>${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}${pills()}</header>
     <div class="scroll"><div class="gwrap">
       ${tab === "obiettivi" ? `
@@ -9694,8 +9847,8 @@ function renderGoalSide(){
 function msActs(m){
   const as = actions.filter(a => a.ms === m.id && a.stato !== "scartata");
   const row = a => { const b = blockOf(a);
-    const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : a.stato === "in_attesa" ? T("in attesa", "waiting") : dur(a.dur);
-    const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : a.stato === "in_attesa" ? "var(--wait)" : "";
+    const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : FERME[a.stato] ? FERME[a.stato][0] : dur(a.dur);
+    const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : FERME[a.stato] ? FERME[a.stato][1] : "";
     return `<div class="act" ${OPEN.includes(a.stato)||a.stato==="da_ripianificare"?'draggable="true"':""} data-a="${a.id}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span></div>`; };
   const adding = state.addTo === m.id;
   return `<div class="acts">${as.map(row).join("")}${adding
@@ -9705,8 +9858,8 @@ function msActs(m){
 const isProj = id => { const m = M(id); return !!(m && !m.goal); };
 const closeProj = () => vt(-1, "x", () => { state.projOpen = null; state.addTo = null; if (state.daHome) state.screen = "home"; render(); });
 const actLine = a => { const b = blockOf(a);
-  const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : a.stato === "in_attesa" ? T("in attesa", "waiting") : dur(a.dur);
-  const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : a.stato === "in_attesa" ? "var(--wait)" : "";
+  const meta = a.stato === "fatta" ? T("fatta", "done") : a.stato === "da_ripianificare" ? T("da ripianificare", "to reschedule") : b ? whenOf(b) : FERME[a.stato] ? FERME[a.stato][0] : dur(a.dur);
+  const col = a.stato === "da_ripianificare" ? "var(--warn)" : a.stato === "pianificata" ? "var(--cal)" : FERME[a.stato] ? FERME[a.stato][1] : "";
   return `<div class="act" data-a="${a.id}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}"></span><span class="t" ${a.stato==="fatta"?'style="color:var(--faint);text-decoration:line-through"':""}>${esc(a.t)}</span><span class="d" ${col?`style="color:${col}"`:""}>${meta}</span>${phoneMQ.matches && (OPEN.includes(a.stato) || a.stato === "da_ripianificare") ? `<button class="plus" data-plus="${a.id}">${I.calIn}${state.day===TODAY?T("oggi", "today"):EN ? DAYS[state.day][0] : DAYS[state.day][0].toLowerCase()}</button>` : ""}</div>`; };   // sul telefono «oggi», come nel Piano: qui non si trascina (21 dicembre 2026)
 function projDash(m, page){
   const cl = m.cliente && C(m.cliente), as = actions.filter(a => a.ms === m.id && a.stato !== "scartata");
@@ -9736,8 +9889,8 @@ function projDash(m, page){
       ${state.addTo === key ? `<div class="aadd"><span class="ring"></span>${aaIn("aat")}${aaGio("aag")}${aaDur("aad")}<button class="repb ${state.repDraftNew && state.repDraftNew.unit ? "on" : ""}" data-repnew>↻ ${repShort(state.repDraftNew)}</button></div>${state.repFor === "new" ? repPop(state.repDraftNew = state.repDraftNew || repNew(), null) : ""}<div class="hint3" style="padding-left:8px">${T("Invio per aggiungere · Esc per chiudere", "Enter to add · Esc to close")}</div>`
         : `<button class="add" style="opacity:1" data-addto="${key}"><span class="ring"></span>${T("Nuova azione", "New action")}</button>`}</section>`; }).join("");
   return `<div class="pd" style="--a:${areaColor(m.area)}">
-    ${page && barraN() ? "" : `<div class="crumb"><button class="bk" data-pclose>‹ ${state.daHome ? "Home" : senzaPR() ? T("Obiettivi", "Goals") : T("Progetti e Rotte", "Projects & Journeys")}</button><span class="sp"></span>${page ? "" : `<button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button>`}</div>`}
-    <div class="pdh"><div class="pdt"><h2>${esc(m.titolo)}</h2>${stPill(m.stato) || `<span class="st in_linea"><i></i>${T("In linea", "On track")}</span>`}</div>
+    ${page ? "" : `<div class="crumb"><span class="sp"></span><button class="ibtn" data-pclose title="${T("Chiudi", "Close")}">${I.x}</button></div>`}
+    <div class="pdh"><div class="pdt"><h2><span class="pdi">${ICO(ICO_AREA[m.area] || "germoglio", 24, 1.7)}</span>${esc(m.titolo)}</h2>${stPill(m.stato) || `<span class="st in_linea"><i></i>${T("In linea", "On track")}</span>`}</div>
       <div class="pdm">${cl ? `<button class="cl" data-cl="${cl.id}">${esc(cl.nome)}</button> ·` : m.journey && J(m.journey) ? `<button class="cl" data-cl="${m.journey}">${esc(J(m.journey).nome)}</button> ·` : `${AREA[m.area]} ·`} ${T("dal", "from")} ${showD(m.da)} · ${T("consegna", "due")} <b>${showD(m.a)}</b>${m.cal ? ` · ${T("blocchi in", "blocks in")} <b>${esc(m.cal)}</b>` : ""}</div></div>
     <div class="kpis"><div><b>${done}/${as.length}</b><span>${T("azioni fatte", "actions done")}</span></div><div><b>${ore(doneH)} h</b><span>${T("fatte finora", "done so far")}</span></div><div><b>${ore(weekH)} h</b><span>${T("nel calendario questa settimana", "in the calendar this week")}</span></div><div class="${days != null && days <= 14 ? "warnk" : ""}"><b>${days == null ? "—" : days + T(days === 1 ? " giorno" : " giorni", days === 1 ? " day" : " days")}</b><span>${T("alla consegna", "until due")}</span></div></div>
     <div class="pgrid">
@@ -9863,12 +10016,12 @@ const goalRiga = (g, at) => { const [d,t,u] = goalProgress(g); return `<button c
    obiettivo, perché non finisce. Le tappe sono in ordine di data, non in scala. Sotto: Adesso, le prossime azioni di tutto quello che contiene, il già fatto.
    Prima si apriva in un pannello a destra. projOpen tiene il suo id come quello di un progetto: Indietro, la barra e il ricaricamento valgono da soli */
 const RT = {top: {}};   // dove avevi scorso la rotta, per ognuna
+const fattoIl = (x, sue) => x.raggiuntoIl || Math.max(0, ...actions.filter(a => a.fattaIl && sue(a)).map(a => a.fattaIl));   // come nell'Archivio: prima del 21 dicembre 2026 la data non c'era
 const inRotta = (j, x) => x.journey === j.id || !!(x.progetto && M(x.progetto) && M(x.progetto).journey === j.id);
 const azRotta = (j, a) => { const g = goalOf(a); return g ? inRotta(j, g) : !!a.ms && !!M(a.ms) && M(a.ms).journey === j.id; };
 function rottaPag(j){
   const gs = goals.filter(g => inRotta(j, g) && g.stato !== "abbandonato"), ps = milestones.filter(m => isProj(m.id) && m.journey === j.id && m.stato !== "abbandonato");
   const gv = gs.filter(vivoG), pv = ps.filter(m => !chiusoP(m)).sort((x, y) => (pD(x.a) || 9e15) - (pD(y.a) || 9e15));
-  const fattoIl = (x, sue) => x.raggiuntoIl || Math.max(0, ...actions.filter(a => a.fattaIl && sue(a)).map(a => a.fattaIl));   // come nell'Archivio: prima del 21 dicembre 2026 la data non c'era
   const fatti = [...gs.filter(g => !vivoG(g)).map(g => ({id: g.id, n: g.breve || g.titolo, t: g.titolo, at: fattoIl(g, a => goalOf(a) === g)})), ...ps.filter(chiusoP).map(m => ({id: m.id, n: m.breve || m.titolo, t: m.titolo, at: fattoIl(m, a => a.ms === m.id), p: true}))].sort((x, y) => x.at - y.at);
   const meseA = at => { const d = new Date(at); return `${MS3[d.getMonth()]}${d.getFullYear() !== TD.getFullYear() ? " " + d.getFullYear() : ""}`; };
   // un obiettivo arriva fin dove arriva il suo ultimo traguardo
@@ -9883,7 +10036,6 @@ function rottaPag(j){
   const az = actions.filter(a => !["fatta", "scartata"].includes(a.stato) && azRotta(j, a)).map(a => ({a, r: a.stato === "da_ripianificare" ? 0 : quando(a) ? 1 : a.due ? 2 : 3, q: quando(a)})).sort((x, y) => x.r - y.r || (x.r === 1 ? (x.q < y.q ? -1 : 1) : x.r === 2 ? dueDate(x.a.due) - dueDate(y.a.due) : 0));
   const N = 7, riga = m => { const [d, t, u] = msProgress(m); return `<button class="prow" data-rg="${esc(m.id)}"><span class="pri">${I.folder}<span><b>${esc(m.titolo)}</b><small>${pD(m.a) ? `${T("consegna", "due")} ${showD(m.a)} · ` : ""}${t ? `${d} ${T("di", "of")} ${t} ${esc(u)}` : T("ancora nessuna azione", "no actions yet")} ${stWord(m.stato)}</small></span></span></button>`; };
   return `<div class="pd rp" style="--a:${areaColor(areaJ(j))}">
-    ${barraN() ? "" : `<div class="crumb"><button class="bk" data-pclose>‹ ${state.daHome ? "Home" : senzaPR() ? T("Obiettivi", "Goals") : T("Progetti e Rotte", "Projects & Journeys")}</button></div>`}
     <div class="rph">${ICO(rottaIco(j), 28, 1.7)}<h1>${esc(j.nome)}</h1></div>
     <textarea id="rpw" class="rpw" rows="1" placeholder="${T("Il perché, in una riga", "The why, in one line")}" aria-label="${T("Il perché", "The why")}">${esc(j.perche || "")}</textarea>
     ${linea}
@@ -9956,6 +10108,9 @@ const LAYERS = () => { const ph = phoneMQ.matches, qw = [ph && MENU.el && MENU.e
     [ph && state.ripSheet, () => { state.ripSheet = false; render(); }],
     [ph && state.evDraft, () => evClose()], fz, qw].filter(l => l[0]);
   if (!ph) return [];
+  // 25 dicembre 2026 (Francesco: «i ritorni indietro sul telefono devi toglierli»): in Finance il gesto esce anche da Impostazioni, Profilo, Archivio e Resoconti
+  // (prima solo dalla scheda di una spesa); in Goals non ci sono più «‹ Home» e «‹ Obiettivi» in un progetto e in una Rotta, né la freccia dell'Archivio
+  if (state.face === "fin") return [...KF.passi().map(f => [true, f]), [KF.open, () => KF.esci()], [state.delAsk, () => delChiudi()], fz, qw].filter(l => l[0]);
   return [
     [!["home", "scadenze"].includes(state.screen), () => { state.screen = "home"; render(); }],
     [state.dueArch && state.screen === "scadenze", () => archChiudi()],   // 21 dicembre 2026: dall'Archivio, Indietro torna alla pagina da cui l'hai aperto
@@ -9964,8 +10119,6 @@ const LAYERS = () => { const ph = phoneMQ.matches, qw = [ph && MENU.el && MENU.e
     // 14 dicembre 2026: la pagina intera di un'azione o di un promemoria che c'è già salva (una nuova chiede, 15 dicembre 2026: qEsci); dal selettore della data si torna alla pagina, come con la sua freccia
     [state.qadd, () => { const q = state.qadd; if (q && q.full && q.pick) { Object.assign(q, q.prev || {}); q.prev = null; q.pick = false; q.dpScroll = null; render(); }
       else if (q && q.edit && q.full && qFullBack) qFullBack(); else qEsci(); }],
-    // 15 dicembre 2026: in Finance la scheda di una spesa o di un'entrata; Indietro la chiude, e se è nuova chiede (prima usciva dall'app)
-    [state.face === "fin" && KF.open, () => KF.esci()],
     [state.delAsk, () => delChiudi()], fz, qw].filter(l => l[0]); };
 // 16 dicembre 2026: dopo un ricaricamento i passi già nella cronologia ci sono ancora: si riparte da lì, così Indietro chiude la pagina ritrovata e non gira a vuoto
 const HS = {depth: +(history.state || {}).kairos || 0, skip: 0};
@@ -10410,7 +10563,7 @@ const consegnaTra = v => { const n = daysTo(v); return n == null ? T("senza cons
 function renderHome(){
   const rip = ripCount(), dp = daPian().length, wk = actions.filter(a => OPEN.includes(a.stato) || a.stato === "pianificata").length;
   const cosa = (id, area, cls, ic, l, meta, riga = "") => `<button class="hrow cosa ${riga}" data-hgo="${esc(id)}" style="--a:${areaColor(area)}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${esc(l)}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
-  const prog = (m, riga) => { const d = pD(m.a); return cosa(m.id, m.area, d ? "hdt" : "", d ? `<b>${d.getDate()}</b><i>${MS3[d.getMonth()]}</i>` : ICO("folder2", 18, 1.8), m.breve || m.titolo, consegnaTra(m.a), riga); };
+  const prog = (m, riga) => { const d = pD(m.a); return cosa(m.id, m.area, d ? "hdt" : "", d ? `<b>${d.getDate()}</b><i>${MS3[d.getMonth()]}</i>` : ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8), m.breve || m.titolo, consegnaTra(m.a), riga); };
   const elenco = (t, l) => l.length ? `<h2 class="hsec">${t}</h2><div class="hgrp">${l.join("")}</div>` : "";
   const row = (k, ic, l, meta, cls = "") => `<button class="hrow" data-s="${k}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${l}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
   $("#main").innerHTML = `<header class="top hmtop"><h1>${GIORNI[TODAY]}${EN ? "," : ""} ${dM(DAYS[TODAY][1], MESI[TD.getMonth()])}</h1></header><div class="hm">
@@ -10475,7 +10628,7 @@ function renderDue(){
    (dal 9 dicembre) stavano in una colonna dentro Azioni. Sul telefono restano in Scadenze */
 function renderProm(){
   const gruppi = dueGruppi(true);
-  $("#main").innerHTML = `<header class="top"><h1>${T("Promemoria", "Reminders")}</h1><span class="sp"></span>${archBtn("promemoria")}${pills()}</header><div class="scroll"><div class="dl prpag">${gruppi}
+  $("#main").innerHTML = `<header class="top"><h1>${T("Promemoria", "Reminders")}</h1>${archConto("promemoria", promList().length + promDaPian().length, T("da fare", "to do"))}<span class="sp"></span>${pills()}</header><div class="scroll"><div class="dl prpag">${gruppi}
     ${invito("promemoria", T("Nuovo promemoria", "New reminder"), gruppi ? "" : T("Nessun promemoria.", "No reminders."))}</div></div>`;
   bindProm();
 }
@@ -10483,8 +10636,8 @@ function renderProm(){
    per titolo. Promemoria (ogni volta fatta) e azioni fatte; quelle fatte prima di oggi non hanno il momento e stanno nel giorno
    della scadenza (senza scadenza non ci sono). Vale il filtro Tutto / Personale / Lavoro. Un tocco sull'anello pieno di un
    promemoria lo rimette da fare. */
-/* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta sulla
-   riga del titolo di Obiettivi, Progetti, Azioni e Scadenze, a destra (prima era in fondo alla pagina), e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
+/* 21 dicembre 2026 (chiesto da Francesco): ci sono anche obiettivi, progetti e traguardi raggiunti, e un filtro per tipo. «Archivio ›» sta accanto
+   al titolo di Obiettivi, Progetti, Azioni e Promemoria (archConto; sul telefono è un tondo a destra), e si apre già sul tipo di quella pagina; da Scadenze su Tutto */
 const ARCHK = [["tutto", T("Tutto", "All")], ["obiettivo", T("Obiettivi", "Goals")], ["progetto", T("Progetti", "Projects")], ["traguardo", T("Traguardi", "Milestones")], ["azione", T("Azioni", "Actions")], ["promemoria", T("Promemoria", "Reminders")]];
 const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o raggiungi sta qui, nel giorno in cui l'hai fatto.", "What you tick off or reach stays here, on the day you did it.")],
   obiettivo: [T("Nessun obiettivo raggiunto", "No goals reached"), T("Quando un obiettivo è raggiunto lo trovi qui.", "When you reach a goal, you'll find it here.")],
@@ -10493,7 +10646,9 @@ const ARCHV = {tutto: [T("Ancora niente", "Nothing yet"), T("Quello che spunti o
   azione: [T("Nessuna azione fatta", "No actions done"), T("Quando spunti un'azione, la trovi qui.", "When you tick off an action, you'll find it here.")],
   promemoria: [T("Nessun promemoria fatto", "No reminders done"), T("Quando spunti un promemoria, lo trovi qui.", "When you tick off a reminder, you'll find it here.")]};
 // sul telefono è un tondo con la scatola, come il filtro accanto: scritto, tagliava «Progetti e Rotte»
-const archBtn = k => phoneMQ.matches ? `<button class="hbtn" data-darch="${k}" aria-label="${T("Archivio", "Archive")}">${ICO("arch", 16, 2)}</button>` : `<button class="darch" data-darch="${k}"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 14, 2)}</button>`;
+const archBtn = k => phoneMQ.matches ? `<button class="hbtn" data-darch="${k}" aria-label="${T("Archivio", "Archive")}">${ICO("arch", 16, 2)}</button>` : k === "tutto" ? `<button class="darch" data-darch="tutto"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 14, 2)}</button>` : "";   // Scadenze a schermo largo (dal telefono girato) non ha un conto: lì resta scritto
+// 25 dicembre 2026: sul Mac l'Archivio sta dentro il conto accanto al titolo e compare passandoci sopra
+const archConto = (k, a, b) => phoneMQ.matches ? "" : `<span class="arcc">${hmeta(a, b)}<button class="darch" data-darch="${k}"><span>${T("Archivio", "Archive")}</span>${ICO("chev", 14, 2)}</button></span>`;
 const archGiorno = at => { const d = new Date(at); return `${d.getDate()} ${MS3[d.getMonth()]}${annoD(d)}`; };
 function archApri(k){ guardForm(() => { state.archFrom = state.screen; state.gopen = false; state.screen = "scadenze"; state.dueArch = true; state.archK = k || "tutto"; state.dueQ = ""; K.suono.premi(); render(); }); }
 function archChiudi(){ state.dueArch = false; state.dueQ = ""; state.screen = state.archFrom || (phoneMQ.matches ? "scadenze" : "azioni"); render(); }
@@ -10531,7 +10686,7 @@ function archHtml(){
     return `<div class="dgh">${lbl}<span>${ys.length}</span></div><div class="dcard">${ys.map(archRow).join("")}</div>`; }).join("");
 }
 function renderArch(){
-  $("#main").innerHTML = `<header class="top"><button class="ibtn dbk" data-darx aria-label="${T("Indietro", "Back")}">${ICO("al", 18, 1.9)}</button><h1>${T("Archivio", "Archive")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
+  $("#main").innerHTML = `<header class="top">${phoneMQ.matches ? "" : `<button class="ibtn dbk" data-darx aria-label="${T("Indietro", "Back")}">${ICO("al", 18, 1.9)}</button>`}<h1>${T("Archivio", "Archive")}</h1><span class="sp"></span>${pills()}</header><div class="dl">
     <div class="tabs arkt">${ARCHK.map(([k, l]) => `<button data-ark="${k}" class="${(state.archK || "tutto") === k ? "on" : ""}">${l}</button>`).join("")}</div>
     <input id="dsq" class="dsq" type="search" placeholder="${T("Cerca tra le cose fatte", "Search what you've done")}" value="${esc(state.dueQ || "")}" autocomplete="off" spellcheck="false"><div id="darl">${archHtml()}</div></div>`;
   $$("#main [data-ark]").forEach(b => b.onclick = () => { state.archK = b.dataset.ark; render(); });
@@ -11208,10 +11363,10 @@ function renderQuickAdd(){
   const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; if (q.journey && q.cliente) { q.cliente = ""; render(); $("#qjo")?.focus(); } };   // di un cliente o di una Rotta Maggiore, non di tutti e due
   // 9 dicembre 2026: in Modifica anche durata e stato (e cosa aspetti, se è in attesa)
   $$("#qsheet [data-qdur]").forEach(b => b.onclick = () => { q.dur = !q.edit && q.dur === +b.dataset.qdur ? undefined : +b.dataset.qdur; K.suono.scelta(1, 1.3); render(); });
-  $$("#qsheet [data-qst]").forEach(b => b.onclick = () => { q.stato = b.dataset.qst; K.suono.scelta(1, 1.3); render(); if (q.stato === "in_attesa") $("#qnotaEd textarea")?.focus(); });
+  $$("#qsheet [data-qst]").forEach(b => b.onclick = () => { q.stato = b.dataset.qst; K.suono.scelta(1, 1.3); render(); if (FERME[q.stato]) $("#qnotaEd textarea")?.focus(); });
   // 15 dicembre 2026: la nota dell'azione e la descrizione del promemoria sono a blocchi (noteEditor)
   const nEd = $("#qnotaEd"); if (nEd) noteEditor(nEd, q.nota || "", {memo: q, onChange: v => { q.nota = v; }, onSubmit: () => save(),
-    ph: q.stato === "in_attesa" ? T("Cosa aspetti? Es. le foto da Anna", "What are you waiting for? E.g. the photos from Anna") : T("Una nota, se serve", "A note, if you need one")});
+    ph: FERME[q.stato] ? FERME[q.stato][2] : T("Una nota, se serve", "A note, if you need one")});
   const dEd = $("#qdescEd"); if (dEd) noteEditor(dEd, q.desc || "", {memo: q, ph: T("Descrizione", "Description"), onChange: v => { q.desc = v; }, onSubmit: () => save()});
   $$("#qsheet [data-qpq]").forEach(b => b.onclick = () => { const [, d, m] = promQuick()[+b.dataset.qpq]; q.due = dueKey(d); q.time = m; q.senza = false; K.suono.scelta(1, 1.3); render(); });
   $$("#qsheet [data-qpz]").forEach(b => b.onclick = () => { q.senza = true; q.due = ""; q.time = null; q.rep = ""; K.suono.scelta(1, 1.3); render(); });   // Senza data (20 dicembre 2026)
@@ -11374,7 +11529,7 @@ function bindProm(){
     const chiudi = () => { promDone(p); render(); };
     K.attendi(ms + 180).then(() => row ? K.via(row, {togli:false}).then(chiudi) : chiudi()); });
   $$("#main [data-pundo]").forEach(r => r.onclick = e => { e.stopPropagation(); const p = PR(r.dataset.pundo); if (!p) return; promUndo(p); K.suono.premi(); render(); });
-  $$("#main [data-darch]").forEach(b => b.onclick = e => { e.stopPropagation(); archApri(b.dataset.darch); });
+  $$("#main [data-darch]").forEach(b => (b.closest(".arcc") || b).onclick = e => { e.stopPropagation(); archApri(b.dataset.darch); });   // tutto il conto si clicca, anche prima che «Archivio ›» sia salito
   $$("#main [data-gundo]").forEach(r => r.onclick = e => { e.stopPropagation(); rimetti(r.dataset.gundo); });
   $$("#main [data-aopen]").forEach(r => r.onclick = () => { const m = M(r.dataset.aopen); state.dueArch = false; K.suono.premi(); if (m && m.goal) { state.msSel = m.id; openItem(m.goal); } else openItem(r.dataset.aopen); });
   $$("#main [data-darx]").forEach(b => b.onclick = archChiudi);
@@ -11424,18 +11579,19 @@ function renderActions(onlyRip){
   ].join("") || (vis.some(a => a.stato !== "fatta") ? `<div class="card"><div class="empty">${T("Niente da mettere in calendario.", "Nothing to schedule.")}</div></div>`
     : invito("azione", T("Nuova azione", "New action"), actions.some(a => !["fatta","scartata"].includes(a.stato)) ? T("Nessuna azione da fare in quest'area.", "No actions to do in this area.") : T("Nessuna azione da fare.", "No actions to do.")));
 
-  const prog = vis.filter(a => a.stato === "in_corso"), wait = vis.filter(a => a.stato === "in_attesa");
+  const prog = vis.filter(a => a.stato === "in_corso"), wait = vis.filter(a => a.stato === "in_attesa"), bloc = vis.filter(a => a.stato === "bloccata");
   const plan = vis.filter(a => a.stato === "pianificata"), done = vis.filter(a => a.stato === "fatta");
   const aside = onlyRip ? "" : `<div class="aside">
     ${sec(T("In corso", "In progress"), prog, {h:"", row:{nog:true, noplus:true}})}
     ${sec(T("In attesa", "Waiting"), wait, {h:"", row:{nog:true, nota:true, noplus:true}})}
+    ${sec(T("Bloccate", "Blocked"), bloc, {h:"", row:{nog:true, nota:true, noplus:true}})}
     <div class="gh">${T("Questa settimana", "This week")}</div>
     <div class="card"><button class="sum" id="azcal"><span><b>${plan.length}</b>${T("nel calendario", "in the calendar")}</span><span class="ar2">${T("apri ›", "open ›")}</span></button><button class="sum" id="sd"><span><b>${done.length}</b>${T(done.length===1?"fatta":"fatte", "done")}</span><span class="ar2">${state.showDone?T("nascondi", "hide"):T("mostra ›", "show ›")}</span></button>${state.showDone ? rows(done, {nog:true}) : ""}</div>
     <p class="foot">${T("Le azioni già in calendario stanno sulla faccia Calendario: qui c'è solo il conto.", "Actions already in the calendar live on the Calendar side: here you only see the count.")}</p>
   </div>`;
   const n = todo.length + rip.length;
   $("#main").innerHTML = `
-    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : T("Azioni", "Actions")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : hmeta(n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${onlyRip ? "" : archBtn("azione")}${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
+    <header class="top"><h1>${onlyRip ? T("Da ripianificare", "To reschedule") : T("Azioni", "Actions")}</h1>${onlyRip ? hmeta(rip.length, rip.length === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")) : archConto("azione", n, T("da mettere in calendario", "to schedule"))}<span class="sp"></span>${onlyRip ? "" : archBtn("azione")}${phoneMQ.matches && !onlyRip ? ordBtn("azioni") : ""}${onlyRip ? "" : pills()}</header>
     ${onlyRip ? `<p class="ripnote">${T("Il blocco in calendario è passato senza che le facessi. Rimettile oggi o scegli tu quando.", "Their calendar block passed without you doing them. Put them back today or choose when.")}</p>` : ""}
     <div class="scroll azs"><div class="az ${onlyRip ? "solo" : ""}"><div>${left}</div>${aside}</div></div>`;
   bindProm();
