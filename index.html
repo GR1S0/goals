@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "29ecd69a02d5";</script>
+<script>window.KAIROS_VER = "46dd21ed4948";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3221,6 +3221,10 @@ body.light .sset .pills button.on{color:var(--ink)}
   /* le schede più grandi: se non ci stanno si scorrono di lato */
   .shd .tabs{width:auto;max-width:calc(100% + 16px);margin-right:-16px;overflow-x:auto;scrollbar-width:none;padding:4px}
   .shd .tabs::-webkit-scrollbar{display:none}
+  /* 25 dicembre 2026 (Francesco: «deve avere l'effetto fade ambo i lati quando ci sono elementi da mostrare»): la barra svanisce dal lato dove ci sono altre schede.
+     --fl e --fr le scrive barraSchede: quanto manca da quel lato, al massimo 36 px, quindi arrivati in fondo il bordo tondo è intero. Dal lato che continua
+     il bordo non è tondo, se no sembra che la barra finisca lì (23 px: metà dell'altezza). Vale anche per .ftabs di Finance */
+  .shd .tabs,.shd .ftabs{--rl:max(0px,23px - var(--fl,0px));--rr:max(0px,23px - var(--fr,0px));border-radius:var(--rl) var(--rr) var(--rr) var(--rl);scroll-padding:0 40px;--fade:linear-gradient(to right,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
   .shd .tabs button{flex:none;height:38px;padding:0 18px;font-size:15px}
   .shd .tabs .goo i{top:4px;bottom:4px}
   /* selettori, campi e interruttori più grandi, per il dito */
@@ -5436,7 +5440,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   .top .nav3:has(.yseg){margin-left:0;width:100%} .yseg{width:100%} .yseg button{flex:1;justify-content:center}
   .ytab .yr0,.ytab .yr1{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:6px;padding:0 8px;font-size:12px} .ytab .yr1 > b{font-size:15px} .ytab .yr1 small{display:none}
   .ym{grid-template-columns:1fr}
-  .shd .ftabs{max-width:100%;overflow-x:auto;scrollbar-width:none} .shd .ftabs::-webkit-scrollbar{display:none} .shd .ftabs button{flex:none;padding:0 12px;font-size:13px}
+  .shd .ftabs{max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:var(--rl) var(--rr) var(--rr) var(--rl)} .shd .ftabs::-webkit-scrollbar{display:none} .shd .ftabs button{flex:none;padding:0 12px;font-size:13px}
   .srow{flex-wrap:wrap} .sctl{flex-wrap:wrap}
   .tcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .fapx.veil{place-items:end stretch}
@@ -6235,6 +6239,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   }
   const render = () => H && H.render();
   const top = () => { S.top = true; };
+  const SCHEDE = {};   // dov'è la barra delle schede delle Impostazioni, vedi barraSchede in index.html
   function bind(face) {
     const $ = s => face.querySelector(s), $$ = s => face.querySelectorAll(s);
     const go = f => e => { e.stopPropagation(); f(e); render(); };
@@ -6261,7 +6266,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     $$("[data-rip]").forEach(b => b.onclick = go(() => { const r = byId(b.dataset.rip); if (r) { r.arch = false; persist(); } }));
     // Impostazioni
     if (typeof KDISP !== "undefined") KDISP.bind();
-    $$("[data-stab]").forEach(b => b.onclick = go(() => { S.stab = b.dataset.stab; setTimeout(() => face.querySelector(".shd .ftabs button.on")?.scrollIntoView({inline: "nearest", block: "nearest"})); }));
+    $$("[data-stab]").forEach(b => b.onclick = go(() => { S.stab = b.dataset.stab; }));
+    if (S.sez !== "set") SCHEDE.k = null;   // le Impostazioni si riaprono dalla prima scheda
+    else barraSchede($(".shd .ftabs"), SCHEDE, S.stab || "gen");   // in index.html: sul telefono la barra scorre di lato, svanisce ai lati e resta dov'era
     $$("[data-pl]").forEach(b => b.onclick = go(() => { S[b.dataset.pl] = b.dataset.v; persist(); }));
     $$("[data-tog]").forEach(b => b.onchange = go(() => { S[b.dataset.tog] = b.checked; persist(); }));
     $$("[data-fnot]").forEach(b => b.onclick = () => { const k = b.dataset.fnot; if (!H) return; k === "on" ? H.notifOn() : k === "off" ? H.notifOff() : H.notifProva(); });
@@ -7434,6 +7441,25 @@ const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").lengt
 /* 4 dicembre 2026: quando il traguardo corrente è raggiunto (o lasciato), il primo dei prossimi diventa il corrente */
 function promoteMs(){
   goals.forEach(g => { const ms = milestones.filter(m => m.goal === g.id);
+/* La barra delle schede delle Impostazioni quando scorre di lato, sul telefono (25 dicembre 2026), nelle tre app: le sfumature ai lati e il posto.
+   La pagina si ridisegna a ogni tocco e la barra è nuova ogni volta: m ricorda dov'era (x), dove stava andando (va) e la scheda scelta (k).
+   Se la scheda è cambiata la barra ci va scorrendo e la mette al centro; se no resta dov'è, anche quando l'hai spostata tu */
+const SCHEDE = {};
+function barraSchede(bar, m, k){
+  if (!bar) return;
+  const px = n => Math.max(0, Math.min(36, n)) + "px";
+  const sfuma = () => { bar.style.setProperty("--fl", px(bar.scrollLeft)); bar.style.setProperty("--fr", px(bar.scrollWidth - bar.clientWidth - bar.scrollLeft)); };
+  const on = bar.querySelector("button.on"), prima = m.k; m.k = k;
+  const centro = () => { const b = bar.getBoundingClientRect(), o = on.getBoundingClientRect();
+    return Math.max(0, Math.min(bar.scrollWidth - bar.clientWidth, Math.round(bar.scrollLeft + o.left - b.left - (b.width - o.width) / 2))); };
+  bar.scrollLeft = prima == null && on ? centro() : prima === k && m.va != null ? m.va : m.x || 0;
+  m.x = bar.scrollLeft; m.va = null;
+  if (prima != null && prima !== k && on && centro() !== m.x) { m.va = centro(); bar.scrollTo({left: m.va, behavior: K.ridotto() ? "auto" : "smooth"}); }
+  bar.onscroll = () => { m.x = bar.scrollLeft; if (m.va != null && Math.abs(m.va - m.x) < 1) m.va = null; sfuma(); };
+  bar.onpointerdown = bar.onwheel = () => { m.va = null; };   // l'hai presa tu: non deve più andare da nessuna parte
+  const ro = new ResizeObserver(sfuma); ro.observe(bar); [...bar.children].forEach(b => ro.observe(b));   // anche le voci: si allargano quando arriva il font
+  sfuma();
+}
     if (ms.some(m => !m.futuro && !["raggiunto","abbandonato"].includes(m.stato))) return;
     const next = ms.find(m => m.futuro && !["raggiunto","abbandonato"].includes(m.stato)); if (next) next.futuro = false; });
   // 21 dicembre 2026: con tutti i traguardi raggiunti Kairos propone «Raggiunto» anche qui, come per un obiettivo con un numero; lo confermi tu
@@ -7477,7 +7503,7 @@ function render(rebuild){
   const exOld = state.evDraft ? null : document.getElementById("evx"), exOldR = exOld && exOld.getBoundingClientRect(), exOldRef = render.exRef;   // 7 dicembre 2026: per l'uscita della scheda
   render.exRef = state.evDraft ? state.evDraft.ref : null;
   if (!state.evDraft) { state.exMenu = null; state.dpM = null; }   // 7 dicembre 2026: prima il menu chiuso con la scheda si riapriva con la scheda nuova
-  { const inSet = state.calScreen === "impostazioni" || state.screen === "impostazioni"; if (inSet && !render.inSet) state.setTab = "gen"; render.inSet = inSet; }   // 6 dicembre 2026: le Impostazioni si aprono sempre su Generale
+  { const inSet = state.calScreen === "impostazioni" || state.screen === "impostazioni"; if (inSet && !render.inSet) { state.setTab = "gen"; SCHEDE.k = null; } render.inSet = inSet; }   // 6 dicembre 2026: le Impostazioni si aprono sempre su Generale
   const root = $("#root");
   const _av = $("#aat") ? [$("#aat").value, $("#aad") && $("#aad").value, $("#aag") && $("#aag").value] : null;   // il testo che stai scrivendo sopravvive al render
   const _kp = keepFields();   // 13 dicembre 2026: e così ogni altro campo, quando il ridisegno arriva da solo
@@ -10623,8 +10649,7 @@ function renderSettings(){
   $("#main").innerHTML = `${setHead(T("Impostazioni", "Settings"), `<div class="tabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
     <div class="scroll"><div class="sset">${tab === "gen" ? gen : tab === "cal" ? cal : tab === "not" ? notif : tab === "snd" ? snd : obi}</div></div>`;
   bindSetNav(); KDISP.bind();
-  { const tb = $(".shd .tabs"), on = tb && tb.querySelector("button.on");   // 7 dicembre 2026: sul telefono le schede scorrono, quella scelta resta in vista
-    if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = Math.max(0, on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2); }
+  barraSchede($(".shd .tabs"), SCHEDE, tab);   // sul telefono le schede scorrono di lato
   $$("[data-stab]").forEach(b => b.onclick = () => { if (state.setTab === b.dataset.stab) return; const ord = STABS.map(x => x[0]);
     K.suono.scelta(Math.sign(ord.indexOf(b.dataset.stab) - ord.indexOf(tab)) || 1, 2); state.setTab = b.dataset.stab; render(); });
   if (tab === "not") {
