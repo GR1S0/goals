@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "46dd21ed4948";</script>
+<script>window.KAIROS_VER = "545c8c90a304";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7436,11 +7436,6 @@ function bindRail(){
     const ord = inBarra(), dir = from === "progetto" ? Math.sign(ord.indexOf(id) - ord.indexOf(state.projOpen)) : navDir(from, "progetto");
     vt(dir, "y", () => { state.screen = "obiettivi"; state.gtab = "obiettivi"; state.gopen = false; state.projOpen = id; render(); }); }));
 }
-const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").length;
-
-/* 4 dicembre 2026: quando il traguardo corrente è raggiunto (o lasciato), il primo dei prossimi diventa il corrente */
-function promoteMs(){
-  goals.forEach(g => { const ms = milestones.filter(m => m.goal === g.id);
 /* La barra delle schede delle Impostazioni quando scorre di lato, sul telefono (25 dicembre 2026), nelle tre app: le sfumature ai lati e il posto.
    La pagina si ridisegna a ogni tocco e la barra è nuova ogni volta: m ricorda dov'era (x), dove stava andando (va) e la scheda scelta (k).
    Se la scheda è cambiata la barra ci va scorrendo e la mette al centro; se no resta dov'è, anche quando l'hai spostata tu */
@@ -7460,6 +7455,11 @@ function barraSchede(bar, m, k){
   const ro = new ResizeObserver(sfuma); ro.observe(bar); [...bar.children].forEach(b => ro.observe(b));   // anche le voci: si allargano quando arriva il font
   sfuma();
 }
+const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").length;
+
+/* 4 dicembre 2026: quando il traguardo corrente è raggiunto (o lasciato), il primo dei prossimi diventa il corrente */
+function promoteMs(){
+  goals.forEach(g => { const ms = milestones.filter(m => m.goal === g.id);
     if (ms.some(m => !m.futuro && !["raggiunto","abbandonato"].includes(m.stato))) return;
     const next = ms.find(m => m.futuro && !["raggiunto","abbandonato"].includes(m.stato)); if (next) next.futuro = false; });
   // 21 dicembre 2026: con tutti i traguardi raggiunti Kairos propone «Raggiunto» anche qui, come per un obiettivo con un numero; lo confermi tu
