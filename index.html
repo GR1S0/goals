@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "d2eacde3c80b";</script>
+<script>window.KAIROS_VER = "cbc93b013d5c";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1878,7 +1878,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
 .cvm{width:38px;height:38px;color:var(--muted)}
 @media (max-width:720px){
   .top{flex-wrap:nowrap}
-  .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-bottom:.22em;margin-bottom:-.22em}   /* 27 dicembre 2026: la coda di g e p («Progetti», «Rotte Maggiori», «Da pianificare») era tagliata; il titolo non si sposta */
   .top .hbtn + .hbtn{margin-left:-2px}
   .top .sp:has(+ [data-darch]){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
   .arow.rdc .head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;min-height:0;gap:10px}
@@ -1924,7 +1924,16 @@ body[data-azi=bordo] .az .rw:hover .aico,body[data-azi=fuori] .az .rw:hover .aic
 /* 22 dicembre 2026 (Francesco, mockup/home-telefono.html): due gruppi staccati da uno spazio di 6 px (provati 4 e 8; dal 25 dicembre Piano e Revisione, Obiettivi e Azioni); le icone delle pagine sono corallo; sotto, i progetti con la data di consegna
    nella casellina e le Rotte Maggiori con la loro icona, nel colore dell'area (--a); la foto ha la forma delle caselline; al tocco (.giu) la casellina si accende */
 .hrev{display:flex;flex-direction:column;gap:6px} .hgrp .hrow:not(.cosa) .hic{color:var(--acc)} .hrev .hgrp:first-child{border-radius:16px 16px 4px 4px} .hrev .hgrp:last-child{border-radius:4px 4px 16px 16px}
-.hsec{margin:6px 2px -6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.hsec{margin:6px 2px -6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+/* il titolo si tocca (27 dicembre 2026, Francesco: «dal titolo, ma senza chevron»): corallo sotto il dito, come sotto il mouse nella barra del Mac. L'area è più grande della scritta */
+.hsec button{position:relative;display:block;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:color .18s} .hsec button::after{content:"";position:absolute;inset:-20px -14px -8px} .hsec button.giu{color:var(--acc);transition-duration:0s}
+/* le forme vuote di un progetto e di una Rotta Maggiore: stessi angoli, spazi e altezza, coi trattini al posto del fondo */
+.gvuoto,.hrow.hvuoto{border:1.5px dashed color-mix(in srgb,var(--faint) 60%,transparent);color:var(--muted);transition:color .15s,border-color .15s}
+.gvuoto{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:107px;padding:15px 16px 14px;border-radius:14px;text-align:left} .gvuoto.progetto{min-height:161px}
+.gvuoto b{font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em} .gvuoto svg{color:var(--faint);transition:color .15s}
+.hrow.hvuoto{min-height:70px;padding:12.5px 14px 12.5px 14.5px;border-radius:16px} .hrow.hvuoto .hic{background:none;border:1.5px dashed color-mix(in srgb,var(--faint) 60%,transparent);color:var(--faint)}
+.hrow.hvuoto.giu,.gvuoto:active{color:var(--ink);border-color:var(--faint)} @media (hover:hover){ .gvuoto:hover,.hrow.hvuoto:hover{color:var(--ink);border-color:var(--faint)} .gvuoto:hover svg{color:var(--ink)} }
+.prconto{margin:-2px 2px 14px;font-size:13px;color:var(--faint)} .prconto b{font-weight:600;color:var(--ink)}
 .hrow.cosa .hl :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hrow.cosa .hic{color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
 body.light .hrow.cosa .hic,body.light .hgrp .hrow.cosa.giu .hic{color:color-mix(in srgb,var(--a) 72%,#121216)}   /* in chiaro la data è piccola: il colore dell'area più scuro */
@@ -3220,10 +3229,13 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
    --fb la scrive bindRail: è quanto manca alla fine, al massimo 36, quindi in fondo all'elenco l'ultima riga è intera. In alto, sotto Promemoria, lo stesso con --ft,
    20 px (Francesco: «Sfuma anche sopra»). Il margine di scorrimento tiene fuori dalle sfumature la riga raggiunta con Tab */
 .rlist{scroll-padding:28px 0 44px;--fade:linear-gradient(to bottom,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
-.rtit{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:4px;margin-top:14px;padding:4px 8px;border-radius:6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);text-align:left}
+.rtit{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:4px;margin-top:16px;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left}
+/* 27 dicembre 2026 (Francesco): le etichette Plancia, Progetti e Rotte Maggiori sono quelle di Lavoro e Personale nel Calendario (.csb h4): 11,5 px, 600, .08em, a 6 px dalla bolla; erano 11 px, peso 400, a 10. L'area da toccare resta quella di prima */
+.rtit:not(.fermo)::after{content:"";position:absolute;inset:-4px 0 -2px}
+.rlist:has(.rtit.on) > .navind{background:none}   /* nella pagina aperta il titolo è corallo e basta: il fondo grigio finiva attaccato alla bolla, e nel Calendario non c'è (27 dicembre 2026) */
 .rtit:hover,.rtit.on{color:var(--acc)}   /* 25 dicembre 2026: il titolo porta alla sua pagina; corallo sotto il mouse, senza sottolineatura, e nella pagina in cui sei */
 /* 25 dicembre 2026, notte (Francesco, A di mockup/barra-titolo-pagine.html): «Plancia» sopra le pagine, da dove si governa la nave. Non apre niente, quindi non è un pulsante e resta grigio. 5 px dalle caselle, come gli altri titoli dalle loro bolle */
-.rtit.fermo{margin:0 0 2px;cursor:default} .rtit.fermo:hover{color:var(--faint)}
+.rtit.fermo{margin:2px 0 -1px;cursor:default} .rtit.fermo:hover{color:var(--faint)}
 /* le pagine Progetti e Rotte Maggiori */
 .prpg .gc{padding-left:16px;min-height:0} .prpg .gc::before{display:none} .gc .gfin{margin-top:auto}
 .prfin{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 10px;border-radius:8px;text-align:left} .prfin:hover{background:var(--hover)} .prfin b{font-weight:400;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3233,7 +3245,7 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
 :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
 /* le bolle: il titolo fuori, le righe in un riquadro dello stesso fondo delle caselle. 4 px dentro, come i selettori (26 dicembre 2026, Francesco, A di mockup/bacheca-giro-5.html; erano 3), tolti alle righe: icone e nomi restano in colonna. .bol non ha position, navInd misura da .rlist */
-.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:2px;padding:4px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:6px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:-1px;padding:4px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:6px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
 :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .bol.bol .nav.cosa.cosa.cosa{padding:0 4px 0 7px;border-radius:6px} .rail .bol.bol .nav.cosa:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
@@ -7612,7 +7624,7 @@ function vt(dir, axis, fn, seq){
   const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p && p.catch(() => {}));
 }
 const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab) : state.screen;
-const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","dapian","obiettivi","progetti","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","revisione","obiettivi","azioni","promemoria","rotte","progetti","progetto","impostazioni","profilo"];
+const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","dapian","obiettivi","progetti","rotte","progetto","piano","azioni","revisione","impostazioni","profilo","scadenze"] : ["piano","revisione","obiettivi","azioni","promemoria","rotte","progetti","progetto","impostazioni","profilo"];
 const navDir = (from, to) => Math.sign(NAVORD().indexOf(to) - NAVORD().indexOf(from));
 const NAVP = [["progetti",T("Progetti e Rotte", "Projects & Journeys"),I.folder],["piano",T("Piano", "Plan"),I.board],["revisione",T("Revisione", "Review"),I.review]];   // telefono: tre voci (1 dicembre 2026)
 /* 22 dicembre 2026 (Francesco, mockup/barra-sezioni.html): quattro voci senza titolo, poi gli elenchi Progetti e Rotte Maggiori. La pagina «Progetti e Rotte»
@@ -7732,9 +7744,8 @@ function render(rebuild){
   delPulisci(); promoteMs();
   if (state.screen !== "obiettivi" || !(state.projOpen || state.gopen)) state.daHome = false;   // un progetto o una Rotta aperti dalla Home del telefono: chiudendoli si torna lì
   if (phoneMQ.matches && state.screen === "promemoria") state.screen = "scadenze";   // la pagina Promemoria c'è solo sul Mac: sul telefono i promemoria stanno in Scadenze
-  // le pagine Progetti e Rotte Maggiori ci sono solo sul Mac (25 dicembre 2026): sul telefono gli elenchi stanno in Home. Chi apre un progetto o una Rotta da un'altra parte torna alla pagina giusta
-  if (phoneMQ.matches) { if (!state.projOpen) state.gtab = "obiettivi"; }
-  else if (!barraN()) { if (state.gtab === "rotte") state.gtab = "progetti"; }
+  // le pagine Progetti e Rotte Maggiori: dal 25 dicembre 2026 sul Mac, dal 27 anche sul telefono, dai titoli della Home. Chi apre un progetto o una Rotta da un'altra parte torna alla pagina giusta
+  if (!senzaPR()) { if (state.gtab === "rotte") state.gtab = "progetti"; }
   else if (state.projOpen && state.gtab !== "obiettivi") state.gtab = J(state.projOpen) ? "rotte" : "progetti";
   const exOld = state.evDraft ? null : document.getElementById("evx"), exOldR = exOld && exOld.getBoundingClientRect(), exOldRef = render.exRef;   // 7 dicembre 2026: per l'uscita della scheda
   render.exRef = state.evDraft ? state.evDraft.ref : null;
@@ -9981,9 +9992,11 @@ const gCard = g => { const [d,t,u] = goalProgress(g);
     <span class="gt ${g.misura || !ms.length ? "" : "sm"}">${esc(g.titolo)}</span>
     <span class="gm">${g.proposto === "raggiunto" ? T("Finito: aprilo e conferma", "Finished: open it to confirm") : `${g.misura && cur ? `${T("Traguardo", "Milestone")}: <b>${esc(cur.titolo)}</b> · ${T("entro", "by")} ${showD(cur.a)}<br>` : ""}${mins ? `${ore(mins/60)} ${T("h nel calendario questa settimana", "h on the calendar this week")}` : prop.length ? "" : T("Nessun blocco questa settimana", "No blocks this week")}`}</span>
     ${prop.length ? propRow(g.id, prop) : ""}</button>`; };
-/* ---------- Le pagine Progetti e Rotte Maggiori del Mac (25 dicembre 2026, Francesco, A di mockup/pagine-progetti.html) ----------
+/* ---------- Le pagine Progetti e Rotte Maggiori (25 dicembre 2026, Francesco, A di mockup/pagine-progetti.html) ----------
    Ci si arriva dai titoli della barra. In alto quelli in corso: i progetti dalla consegna più vicina, anche quelli dentro una Rotta, le Rotte prima quelle del
-   Lavoro. Sotto i progetti finiti, dal più recente, con l'icona della loro area; lo stesso per le Rotte segnate come finite */
+   Lavoro. Sotto i progetti finiti, dal più recente, con l'icona della loro area; lo stesso per le Rotte segnate come finite.
+   27 dicembre 2026 (Francesco, A di mockup/progetti-rotte-telefono.html, «dal titolo, ma senza chevron»): anche sul telefono, dai titoli della Home. Il conto sta
+   sotto il titolo, l'Archivio è il tondo con la scatola, e in fondo non ci sono i finiti: stanno nell'Archivio */
 const segnoA = (ar, ico) => `<span class="ric" style="color:${areaColor(ar)}">${ICO(ico || ICO_AREA[ar] || "germoglio", 18, 1.8)}</span>`;
 const doveP = m => m.journey && J(m.journey) ? J(m.journey).nome : m.cliente && C(m.cliente) ? C(m.cliente).nome : AREA[m.area];
 function prCard(m){
@@ -10000,19 +10013,27 @@ function rtCard(j){
   return `<button class="gc" data-g="${esc(j.id)}" data-ar="${ar}" style="--a:${areaColor(ar)}"><span class="gtop"><span>${segnoA(ar, rottaIco(j))}${AREA[ar]}</span></span>
     <span class="gt">${esc(j.nome)}</span>${j.perche ? `<span class="gm">${esc(j.perche)}</span>` : ""}<span class="gm gfin">${rottaN(j)}${mins ? ` · ${ore(mins / 60)} ${T("h questa settimana", "h this week")}` : ""}</span></button>`;
 }
+/* 27 dicembre 2026 (Francesco: «un tasto contornato di trattini che ha la stessa estetica di un progetto e una rotta, con dentro scritto crea un progetto / crea una
+   rotta maggiore»): quando non ce ne sono in corso, la casella vuota, alta come una vera; nella Home del telefono la riga vuota. Aprono la stessa creazione del «+» */
+const creaPR = {progetto: T("Crea un progetto", "Create a project"), journey: T("Crea una Rotta Maggiore", "Create a journey")};
+const prVuoto = (tipo, riga) => { const ico = QDIAL.find(x => x[0] === tipo)[3];
+  return riga ? `<button class="hrow hvuoto" data-qnew="${tipo}"><span class="hic">${ico}</span><span class="hl"><b>${creaPR[tipo]}</b></span></button>`
+    : `<div class="gcards"><button class="gvuoto ${tipo}" data-qnew="${tipo}">${ico}<b>${creaPR[tipo]}</b></button></div>`; };
 function prPag(rotte){
-  const sez = (t, n, h) => n ? `<div class="gh2">${t}<span>${n}</span></div>${h}` : "", corso = T("In corso", "In progress"), incorso = n => `${n} ${T("in corso", "in progress")}`;
-  const testa = (t, conto) => `<header class="top"><h1>${t}</h1>${conto}<span class="sp"></span>${pills()}</header>`;
+  const ph = phoneMQ.matches, sez = (t, n, h) => !n ? "" : ph ? (t === corso ? h : "") : `<div class="gh2">${t}<span>${n}</span></div>${h}`, corso = T("In corso", "In progress"), incorso = n => `${n} ${T("in corso", "in progress")}`;
+  const testa = (t, k, a, b) => `<header class="top"><h1>${t}</h1>${archConto(k, a, b)}<span class="sp"></span>${archBtn(k)}${pills()}</header>`;
+  const conto = (a, b) => ph ? `<p class="prconto"><b>${a}</b> · ${b}</p>` : "";
   if (rotte) { const js = rotteVive(), fin = rotteFinite();
-    return `${testa(T("Rotte Maggiori", "Journeys"), archConto("journey", incorso(js.length), fin.length ? `${fin.length} ${T(fin.length === 1 ? "finita" : "finite", "finished")}` : T("continuano nel tempo", "they go on over time")))}<div class="scroll"><div class="gwrap prpg">
-      ${sez(corso, js.length, `<div class="gcards">${js.map(rtCard).join("")}</div>`)}${js.length ? "" : invito("journey", T("Nuova Rotta Maggiore", "New journey"), fin.length ? T("Nessuna Rotta Maggiore in corso.", "No journeys in progress.") : journeys.length ? T("Nessuna Rotta Maggiore in quest'area.", "No journeys in this area.") : T("Nessuna Rotta Maggiore ancora.", "No journeys yet."))}
+    const sotto = fin.length ? `${fin.length} ${T(fin.length === 1 ? "finita" : "finite", "finished")}` : T("continuano nel tempo", "they go on over time");
+    return `${testa(T("Rotte Maggiori", "Journeys"), "journey", incorso(js.length), sotto)}<div class="scroll"><div class="gwrap prpg">${conto(incorso(js.length), sotto)}
+      ${sez(corso, js.length, `<div class="gcards">${js.map(rtCard).join("")}</div>`)}${js.length ? "" : prVuoto("journey")}
       ${sez(T("Finite", "Finished"), fin.length, fin.map(j => `<button class="prfin" data-g="${esc(j.id)}">${segnoA(areaJ(j), rottaIco(j))}<b>${esc(j.nome)}</b><span>${AREA[areaJ(j)]}</span><small>${archGiorno(j.finitaIl)}</small></button>`).join(""))}</div></div>`; }
   const vivi = progVivi(), fin = milestones.filter(m => !m.goal && okArea(m.area) && chiusoP(m)).map(m => ({m, at: fattoIl(m, a => a.ms === m.id)})).sort((x, y) => y.at - x.at);
   const tardi = vivi.filter(m => daysTo(m.a) < 0).length, poi = vivi.find(m => pD(m.a) && daysTo(m.a) >= 0);
   const sotto = tardi ? `${tardi} ${T("in ritardo", "late")}` : poi ? T(`prossima consegna: ${dBreve(poi.a)}`, `next due: ${dBreve(poi.a)}`) : `${fin.length} ${T(fin.length === 1 ? "finito" : "finiti", "finished")}`;
-  return `${testa(T("Progetti", "Projects"), archConto("progetto", incorso(vivi.length), esc(sotto)))}<div class="scroll"><div class="gwrap prpg">
+  return `${testa(T("Progetti", "Projects"), "progetto", incorso(vivi.length), esc(sotto))}<div class="scroll"><div class="gwrap prpg">${conto(incorso(vivi.length), esc(sotto))}
     ${sez(corso, vivi.length, `<div class="gcards">${vivi.map(prCard).join("")}</div>`)}
-    ${vivi.length ? "" : invito("progetto", T("Nuovo progetto", "New project"), fin.length ? T("Nessun progetto in corso.", "No projects in progress.") : milestones.some(m => !m.goal) ? T("Nessun progetto in quest'area.", "No projects in this area.") : T("Nessun progetto ancora.", "No projects yet."))}
+    ${vivi.length ? "" : prVuoto("progetto")}
     ${sez(T("Finiti", "Finished"), fin.length, fin.map(({m, at}) => `<button class="prfin" data-g="${m.id}">${segnoA(m.area)}<b>${esc(m.titolo)}</b><span>${esc(doveP(m))}</span><small>${at ? archGiorno(at) : ""}</small></button>`).join(""))}</div></div>`;
 }
 function renderGoals(){
@@ -10036,7 +10057,7 @@ function renderGoals(){
   const rotteRiga = ar => { const l = rotteDi(ar); return l.length ? `<div class="grotte"><div class="sect">${T("Rotte Maggiori", "Journeys")}</div>${l.map(rotta).join("")}</div>` : ""; };
   const projBody = ["L","P"].filter(okArea).map(ar => { const n = inArea(ar).length, k = rotteDi(ar).length; if (!n && !k) return "";
     return rowWrap(ar, n || k, n ? n === 1 ? T("progetto", "project") : T("progetti", "projects") : k === 1 ? T("Rotta Maggiore", "journey") : T("Rotte Maggiori", "journeys"), inArea(ar).map(msCard).join("") + rotteRiga(ar)); }).join("");
-  $("#main").innerHTML = barraN() && tab !== "obiettivi" ? prPag(tab === "rotte") : `
+  $("#main").innerHTML = senzaPR() && tab !== "obiettivi" ? prPag(tab === "rotte") : `
     <header class="top"><h1>${tab === "progetti" ? T("Progetti e Rotte", "Projects & Journeys") : T("Obiettivi", "Goals")}</h1>${tab === "progetti" ? archConto("progetto", `${sola.length} ${T("in corso", "in progress")}`, `${clients.length} ${clients.length === 1 ? T("cliente", "client") : T("clienti", "clients")}`) : archConto("obiettivo", `${active.length} ${T("in corso", "in progress")}`, `${ore(minsOf(a => { const g = goalOf(a); return !!g && okArea(g.area); }) / 60)} ${T("h in calendario questa settimana", "h on the calendar this week")}`)}
       <span class="sp"></span>${archBtn(tab === "progetti" ? "progetto" : "obiettivo")}${pills()}</header>
     <div class="scroll"><div class="gwrap">
@@ -11058,8 +11079,9 @@ function renderHome(){
   const rip = ripCount(), dp = daPian().length, wk = actions.filter(a => OPEN.includes(a.stato) || a.stato === "pianificata").length;
   const cosa = (id, area, cls, ic, l, meta, riga = "") => `<button class="hrow cosa ${riga}" data-hgo="${esc(id)}" style="--a:${areaColor(area)}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${esc(l)}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
   const prog = (m, riga) => { const d = pD(m.a); return cosa(m.id, m.area, d ? "hdt" : "", d ? `<b>${d.getDate()}</b><i>${MS3[d.getMonth()]}</i>` : ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8), m.breve || m.titolo, consegnaTra(m.a), riga); };
-  const elenco = (t, l) => l.length ? `<h2 class="hsec">${t}</h2><div class="hgrp">${l.join("")}</div>` : "";
   const row = (k, ic, l, meta, cls = "") => `<button class="hrow" data-s="${k}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${l}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
+  // 27 dicembre 2026: il titolo apre la pagina, dove sta anche l'Archivio. Resta anche quando non ce ne sono in corso, con la riga vuota per crearne uno (prVuoto)
+  const elenco = (k, t, l, tipo) => `<h2 class="hsec"><button data-s="${k}">${t}</button></h2>${l.length ? `<div class="hgrp">${l.join("")}</div>` : prVuoto(tipo, true)}`;
   $("#main").innerHTML = `<header class="top hmtop"><h1><span>${esc(SEASON.nome)}</span> <span>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span></h1></header><div class="hm">
     ${rip ? `<button class="hrow alert" data-s="ripianifica"><span class="hic">${I.calIn}</span><span class="hl"><b>${T("Da ripianificare", "To reschedule")}</b><small>${rip} ${rip === 1 ? T("azione saltata", "missed action") : T("azioni saltate", "missed actions")}</small></span>${ICO("chev", 16, 2)}</button>` : ""}
     ${dp ? `<button class="hrow alert gia" data-s="dapian"><span class="hic">${I.target}</span><span class="hl"><b>${DP_LBL}</b><small>${dp} ${dpQuante(dp)}</small></span>${ICO("chev", 16, 2)}</button>` : ""}
@@ -11070,13 +11092,13 @@ function renderHome(){
       ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => vivoG(g) && !daSetup(g) && okArea(g.area)).length} ${T("in corso", "in progress")}${(n => n ? ` · ${n} ${T("da setuppare", "to set up")}` : "")(goals.filter(g => daSetup(g) && okArea(g.area)).length)}`)}
       ${row("azioni", I.list, T("Azioni", "Actions"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
     </div></div>
-    ${elenco(T("Progetti", "Projects"), progVivi().map(m => prog(m)))}
-    ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().map(j => cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j))))}
+    ${elenco("progetti", T("Progetti", "Projects"), progVivi().map(m => prog(m)), "progetto")}
+    ${elenco("rotte", T("Rotte Maggiori", "Journeys"), rotteVive().map(j => cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j))), "journey")}
     <div class="hgrp">${row("impostazioni", ICO("gear", 15, 2.1), T("Impostazioni", "Settings"), T("tema, stagione, notifiche e suoni", "theme, season, notifications and sounds"))}${row("profilo", AVATAR(34), T("Profilo", "Profile"), T("la tua foto e l'account Google", "your photo and Google account"), "hft")}</div></div>`;
   $$("#main [data-hgo]").forEach(b => b.onclick = () => { const id = b.dataset.hgo; clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     vt(1, "x", () => { state.daHome = true; openItem(id); }); });
   // il tocco: col dito giù la riga si schiarisce e la casellina si accende; resta accesa mentre la pagina esce, e se scorri si spegne subito
-  $$("#main .hgrp .hrow").forEach(b => { const via = () => b.classList.remove("giu"); b.onpointerdown = () => b.classList.add("giu"); b.onpointercancel = via; b.onpointerup = () => setTimeout(via, 260);
+  $$("#main .hgrp .hrow, #main .hsec button, #main .hvuoto").forEach(b => { const via = () => b.classList.remove("giu"); b.onpointerdown = () => b.classList.add("giu"); b.onpointercancel = via; b.onpointerup = () => setTimeout(via, 260);
     b.onpointerleave = e => { if (e.pointerType === "mouse") via(); }; });
 }
 /* Scadenze: le azioni con una data, anche senza obiettivo o progetto; si spuntano qui (come in Superlist) */
