@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "fe3dc5182dfc";</script>
+<script>window.KAIROS_VER = "bc6d8473cdad";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7517,10 +7517,16 @@ function barraSchede(bar, m, k){
   sfuma();
 }
 const ripCount = () => actions.filter(a => a.stato === "da_ripianificare").length;
-/* il numero nella barra del Mac: in Azioni quelle da ripianificare, in Promemoria gli scaduti e quelli di oggi (25 dicembre 2026) */
+/* i numeri rossi nelle barre: sul Mac, in Azioni quelle da ripianificare e in Promemoria gli scaduti; sul telefono, in Scadenze le azioni e i promemoria scaduti,
+   gli stessi del gruppo «Scadute» della pagina. Solo gli scaduti dal 26 dicembre 2026 (Francesco; prima anche le cose di oggi): il rosso vuol dire che qualcosa è già passato.
+   Un promemoria di oggi entra nel conto quando passa la sua ora: navScad lo guarda ogni minuto, senza ridisegnare la pagina */
 const navNum = k => k === "azioni" ? actions.filter(a => a.stato === "da_ripianificare" && okArea(areaOf(a))).length
-  : k === "promemoria" ? promList().filter(p => promDays(p) <= 0).length : 0;
-const navDice = (k, l, n) => !n ? l : `${l}, ${n} ${k === "azioni" ? T("da ripianificare", "to reschedule") : T(n === 1 ? "scaduto o di oggi" : "scaduti o di oggi", "overdue or due today")}`;
+  : k === "promemoria" ? promList().filter(promLate).length
+  : k === "scadenze" ? dueList().filter(a => dueDays(a) < 0).length + promList().filter(promLate).length : 0;
+const navDice = (k, l, n) => !n ? l : `${l}, ${n} ${k === "azioni" ? T("da ripianificare", "to reschedule") : k === "scadenze" ? T(n === 1 ? "scaduta" : "scadute", "overdue") : T(n === 1 ? "scaduto" : "scaduti", "overdue")}`;
+const navScad = () => [['.rail .nav[data-s="promemoria"]', "promemoria", "span", "b", T("Promemoria", "Reminders")], ['.tabbar [data-s="scadenze"]', "scadenze", "i", "bdg", T("Scadenze", "Deadlines")]].forEach(([dove, k, tag, cl, l]) => {
+  const el = $(dove); if (!el) return; const n = navNum(k), b = el.querySelector("." + cl); if (n === +(b ? b.textContent : 0)) return;
+  if (b) b.remove(); if (n) el.insertAdjacentHTML("beforeend", `<${tag} class="${cl}">${n}</${tag}>`); el.setAttribute("aria-label", navDice(k, l, n)); });
 
 /* 4 dicembre 2026: quando il traguardo corrente è raggiunto (o lasciato), il primo dei prossimi diventa il corrente */
 function promoteMs(){
@@ -9208,7 +9214,7 @@ function renderKaiFace(){
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
     ${sola && !withDet ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
-    <nav class="tabbar t3"><button class="${state.screen === "home" ? "on" : ""}" data-s="home" aria-label="Home">${ICO("home", 23, 1.8)}Home</button><button class="fab" data-qadd aria-label="${T("Aggiungi", "Add")}">${ICO("plus", 24, 2.4)}</button><button class="${state.screen === "scadenze" ? "on" : ""}" data-s="scadenze" aria-label="${T("Scadenze", "Deadlines")}">${ICO(DUEIC.v, 23, 1.8)}${T("Scadenze", "Deadlines")}${(n => n ? `<i class="bdg">${n}</i>` : "")(dueList().filter(a => dueDays(a) <= 0).length + promList().filter(p => promDays(p) <= 0).length)}</button></nav>
+    <nav class="tabbar t3"><button class="${state.screen === "home" ? "on" : ""}" data-s="home" aria-label="Home">${ICO("home", 23, 1.8)}Home</button><button class="fab" data-qadd aria-label="${T("Aggiungi", "Add")}">${ICO("plus", 24, 2.4)}</button><button class="${state.screen === "scadenze" ? "on" : ""}" data-s="scadenze" aria-label="${navDice("scadenze", T("Scadenze", "Deadlines"), navNum("scadenze"))}">${ICO(DUEIC.v, 23, 1.8)}${T("Scadenze", "Deadlines")}${(n => n ? `<i class="bdg">${n}</i>` : "")(navNum("scadenze"))}</button></nav>
   </div>`;
   ({impostazioni:renderSettings, profilo:renderProfile, home:renderHome, ripianifica:() => renderActions(true), dapian:renderDaPian, scadenze:renderDue, promemoria:renderProm, piano:renderPlan, obiettivi: projPage ? renderProjPage : renderGoals, azioni:renderActions, revisione:renderReview})[state.screen]();
   if (state.qadd) renderQuickAdd();
@@ -12450,7 +12456,7 @@ setInterval(() => { const n = new Date();
   // 14 dicembre 2026: passata la mezzanotte il giorno cambia da solo, appena non stai facendo niente: nessun tocco, tasto o scorrimento da un minuto,
   // niente campo, scheda o menu aperto (si riprova al minuto dopo). Senza rete si aspetta che torni: ripartire vuol dire ricaricare la pagina
   if (!sameD(n, TD)) { if (mustRoll(n, {vista: document.visibilityState === "visible", rete: navigator.onLine !== false, fermo: Date.now() - lastTouch, aperto: !!(state.evDraft || state.qadd || MENU.el || typingNow() || document.querySelector("#fveil.on"))})) newDay(); return; }
-  NOW_MIN = n.getHours() * 60 + n.getMinutes(); const nw = $(".now"); if (nw && document.visibilityState === "visible" && !state.evDraft && !state.qadd && !MENU.el && !typingNow()) render(); }, 60e3);   // 13 dicembre 2026: non mentre scrivi (la linea dell'ora si sposta al minuto dopo)
+  navScad(); NOW_MIN = n.getHours() * 60 + n.getMinutes(); const nw = $(".now"); if (nw && document.visibilityState === "visible" && !state.evDraft && !state.qadd && !MENU.el && !typingNow()) render(); }, 60e3);   // 13 dicembre 2026: non mentre scrivi (la linea dell'ora si sposta al minuto dopo)
 
 /* 16 dicembre 2026 (Francesco, dalla Bacheca) · tirare giù la pagina sul telefono la ricarica. Prima non succedeva niente: la pagina di Goals è ferma
    e scorrono i riquadri dentro, quindi il gesto del browser non partiva mai. Si tira dalla cima (nel Piano la stagione, che sta sopra il bordo, compare
