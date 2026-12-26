@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "7f561893c34a";</script>
+<script>window.KAIROS_VER = "74abb979a3e3";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1808,9 +1808,15 @@ body[data-sfo=centro] .csb .crow .ci{opacity:.94} body[data-sfo=centro] .csb .cr
 .wkad .adico svg{grid-area:1/1}
 .wkad.one .adico{justify-content:start;padding:0 0 0 36px}
 body.light .wkad:not(.one) .adico{font-weight:600}
+/* 26 dicembre 2026 (Francesco, A di mockup/bacheca-giro-5.html): sotto la riga «tutto il giorno» una linea netta, 2 px di grigio neutro (era 1 px, quasi invisibile;
+   in Giorno sul telefono non c'era), e niente vuoto tra lei e le ore: erano 8 px in Settimana e 10 in Giorno. Sparisce anche «00:00» in cima al Giorno, come già in Settimana */
+.capp .wkad{border-bottom:2px solid color-mix(in srgb,var(--ink) 20%,var(--bg))}
+.capp :is(.wkb,.dayv,.tlwrap){padding-top:0}
 @media (max-width:720px){
   .capp .wk.p3 .wkad .adico{padding-right:4px;font-size:11px}
-  .capp .pday .wkad .adico.ab{justify-content:start;padding:0 0 0 2px}
+  .capp .pday .wkad .adico.ab{justify-content:start;padding:0 0 0 2px;left:14px}
+  .capp .pday .wkad{margin:0 -14px;padding-left:54px;padding-right:14px}   /* la linea va da bordo a bordo */
+  :is(.capp .pday .wkad + #ptl,.capp .wk.p3 .wkad + #wkb).scr{-webkit-mask-image:none;mask-image:none}   /* con la linea le ore si fermano lì; la sfumatura ci rifaceva il vuoto */
 }
 .adn{flex:none;margin-left:auto;padding-left:8px;font-style:normal;font-weight:500;font-size:.88em;color:color-mix(in srgb,var(--ink) 62%,transparent);font-variant-numeric:tabular-nums}
 .sev b .adn{margin-left:7px;padding-left:0}
@@ -1932,7 +1938,9 @@ body.light .hrow.cosa .hic,body.light .hgrp .hrow.cosa.giu .hic{color:color-mix(
 .hrow.alert .hic svg{width:18px;height:18px} .hrow.alert{background:color-mix(in srgb,var(--warn) 10%,var(--col));border-radius:16px} .hrow.alert .hic{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)} .hrow.alert .hl b{color:var(--warn)}
   .hrow.alert.gia{background:color-mix(in srgb,var(--wait) 10%,var(--col))} .hrow.alert.gia .hic{background:color-mix(in srgb,var(--wait) 22%,transparent);color:var(--wait)} .hrow.alert.gia .hl b{color:var(--wait)}
 /* Scadenze */
-.dl{padding:0 16px 120px} .dl.prpag{max-width:764px;padding:0 22px 110px} .prpag .invito{margin-top:6px}   /* la pagina Promemoria del Mac (25 dicembre 2026) */
+.dl{padding:0 16px 120px} .dl.prpag{max-width:764px;margin:0 auto;padding:0 22px 110px} .prpag .invito{margin-top:6px}   /* la pagina Promemoria del Mac (25 dicembre 2026) */
+/* 26 dicembre 2026 (Francesco: «il centro della pagina essere più centrato rispetto al core della pagina»): la colonna sta in mezzo, e il titolo parte dal suo bordo */
+.top.prtop{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}
 .dgh{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)} .dgh span{color:var(--muted)}
 .dcard{background:var(--col);border-radius:16px;padding:4px}
 .dcard.dim{background:color-mix(in srgb,var(--col) 60%,var(--bg))}   /* Senza data (20 dicembre 2026), come «Senza scadenza» delle Azioni sul Mac (.az .card.dim) */
@@ -2190,13 +2198,18 @@ body.light .kpg button{box-shadow:0 1px 3px rgba(20,20,32,.14)}
 .rail .nav.av{margin-top:4px}
 .rail .nav.av.on .avt,.csb .sf.on .avt{box-shadow:0 0 0 2px var(--side),0 0 0 3.5px var(--acc)}
 .prof{display:flex;align-items:center;gap:18px;margin:10px 4px 6px}
-.prof .pt{display:flex;flex-direction:column;gap:3px;align-items:flex-start} .prof .pt b{font-size:20px;font-weight:600} .prof .pt small{color:var(--faint);font-size:13px}
+.prof .pt{flex:1;min-width:0} .prof .pno{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px} .prof .pno > b{font-size:20px;line-height:24px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 26 dicembre 2026 (Francesco: «il togli immagine lo metterei direttamente se si fa over sull'immagine profilo» e «allargare il blocco»; mockup/profilo-comune.html).
+   Il velo è il fondo scuro al 62%, uguale nei due temi, perché sotto c'è una foto. Col dito non si passa sopra: una crocetta da 26 px, 44 da toccare */
+.prof .pav{position:relative;flex:none} .prof .pto{position:absolute;inset:0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,26,.62);color:#F4F4F7;font-size:13px;font-weight:600;opacity:0;transition:opacity 140ms;cursor:pointer}
+.prof .pav:hover .pto,.prof .pto:focus-visible{opacity:1}
+.prof.dito .pto{inset:-12px -12px auto auto;width:44px;height:44px;background:none;opacity:1} .prof.dito .pto span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hover);color:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.prof .pvia{flex:none;font-size:13px;color:var(--muted)} .prof .pvia button{margin-left:10px;color:var(--ink);font-size:13px;font-weight:600} .prof .pvia button:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 /* 25 dicembre 2026, sera (Francesco: «il trascina foto non si capisce… ci sono due pulsanti per caricare una foto. è inutile»): un comando solo, tratteggiato come
    tutto quello che aspetta di essere riempito; dice che ci trascini un'immagine e se lo clicchi scegli il file. Via la fotocamera sulla foto e «Cambia foto» */
-.pdrop{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px 0 11px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--faint) 70%,transparent);color:var(--muted);font-size:13.5px;transition:border-color 140ms,background-color 140ms,color 140ms}
+.pdrop{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:44px;padding:0 14px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--faint) 70%,transparent);color:var(--muted);font-size:13.5px;transition:border-color 140ms,background-color 140ms,color 140ms}
 .prof .pdrop b{font-size:inherit;font-weight:600;color:var(--ink)} .pdrop:hover{border-color:var(--muted)} .pdrop:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .prof.trasc .pdrop{border-color:color-mix(in srgb,var(--acc) 60%,transparent);color:var(--ink)} .prof.sopra .pdrop{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
-.prof .pt .btn{cursor:pointer} .prof .pfb{display:flex;align-items:center;gap:6px;margin-top:6px}
 .sctl{display:flex;align-items:center;gap:6px;flex:none} .sctl .fi{flex:none;width:auto;min-width:150px} .sctl .fi.t{min-width:0;width:96px} .sto{color:var(--faint)}
 .sdays{display:flex;gap:4px} .sdays button{width:30px;height:30px;border-radius:8px;background:var(--hover);color:var(--faint);font-size:12.5px;font-weight:600;display:grid;place-items:center}
 .sdays button.on{background:var(--ink);color:#17171B}
@@ -2244,10 +2257,12 @@ body.nowl :is(.dayv,.pday) .tl .now::before{left:0;top:-4px;width:2px;height:10p
 /* pagina Impostazioni */
 #main.sbk{box-shadow:-14px 0 30px rgba(10,10,14,.35);will-change:transform}   /* mentre la trascini verso destra */
 /* 6 dicembre 2026: testata con le schede sotto il titolo (setHead) */
+.shd .cback{display:inline-flex;align-items:center;gap:4px;height:26px;margin:0 0 18px;font-size:15px;color:var(--muted)} .shd .cback:hover{color:var(--ink)}   /* «← Calendario»: la freccia parte dove parte il titolo */
 .top.shtop{display:block;min-height:0;padding-bottom:4px}
 .shd{display:flex;flex-direction:column;align-items:flex-start}
 .shd .tabs{margin-top:10px}
-@media (max-width:720px){ .shd .tabs{width:100%;margin-top:9px} .shd .tabs button{flex:1;justify-content:center} }
+@media (max-width:720px){ .top.shtop h1{white-space:normal;overflow:visible;text-wrap:balance;line-height:1.05}   /* «Impostazioni di Kairos Calendar» va su due righe (26 dicembre 2026) */
+  .shd .tabs{width:100%;margin-top:9px} .shd .tabs button{flex:1;justify-content:center} }
 /* tema con le anteprime */
 .srow.scol{flex-direction:column;align-items:stretch;gap:12px}
 .tcards{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:16px}
@@ -2265,7 +2280,9 @@ body.nowl :is(.dayv,.pday) .tl .now::before{left:0;top:-4px;width:2px;height:10p
 .sgrp{background:var(--col);border-radius:16px;overflow:hidden}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px}
 .sgrp .srow + .srow{box-shadow:0 -1px 0 var(--line)}
-.srow span{display:flex;flex-direction:column;gap:2px;min-width:0} .srow b{font-weight:600;font-size:14.5px} .srow small{color:var(--faint);font-size:12.5px}
+.srow span{display:flex;flex-direction:column;gap:2px;min-width:0} .srow b{font-weight:600;font-size:14.5px;line-height:18px} .srow small{color:var(--faint);font-size:12.5px;line-height:16px}   /* 26 dicembre 2026 (Francesco: «l'interlinea è leggermente troppo larga tra titoli e descrizioni»): prima 21 e 18 px */
+.sctl #pf-nome,.sctl #pf-fuso{width:172px;min-width:0;text-overflow:ellipsis}   /* 26 dicembre 2026 (Francesco): il nome era largo 206 px e il fuso 198; ora sono uguali e in colonna, coi selettori di lingua e ore */
+.sctl .pills:has(> [data-slang]),.sctl .pills:has(> [data-sore]){width:172px} .sctl .pills > [data-slang],.sctl .pills > [data-sore]{flex:1;padding-left:0;padding-right:0;text-align:center;justify-content:center}
 .srow em{font-style:normal;color:var(--muted);font-size:13.5px;text-align:right}
 /* 14 dicembre 2026 · Dimentica questo dispositivo (mockup/dimentica-dispositivo.html): un Elimina di testo, come dice la scheda Pulsante:
    rosso, sotto il mouse si sottolinea e basta, niente fondo. Il rosso pieno sta solo nella domanda di conferma */
@@ -2630,20 +2647,22 @@ body[data-ptr=scuro] :is(.act[draggable="true"],.ev.k[draggable="true"],.rsi){cu
 }
 /* ===== prova 5 dicembre 2026: barra in alto come Notion Calendar (body.nbar) ===== */
 body.nbar .lg{display:none}
-.capp.nb,.kapp.nb{grid-template-rows:48px minmax(0,1fr)}
+/* 26 dicembre 2026 (Francesco: «vedo soprattutto gli elementi sulla destra molto soffocati», B di mockup/bacheca-giro-5.html): alta 56 px (era 48), 14 tra i pezzi (8) e 20 dal bordo destro (13), nelle tre app.
+   Le barre che spuntano stanno 8 px più sotto, a 64; l'app per Mac legge l'altezza da --tb e ci centra i tre pallini */
+.capp.nb,.kapp.nb{grid-template-rows:56px minmax(0,1fr)}
 .capp.nb{grid-template-columns:232px minmax(0,1fr)} .capp.nb.rs{grid-template-columns:232px minmax(0,1fr) 268px}
 .capp.nb.min{grid-template-columns:minmax(0,1fr)} .capp.nb.min.rs{grid-template-columns:minmax(0,1fr) 268px}
-.ntb{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px;padding:0 13px 0 0;height:48px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:20}
-/* 8 dicembre 2026: dal bordo al primo pulsante 13 px (5 + gli 8 dello spazio tra i pulsanti), come dall'ultimo al bordo destro (era 12 a sinistra e 14 a destra).
+.ntb{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:14px;padding:0 20px 0 0;height:56px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:20}
+/* 8 dicembre 2026: dal bordo al primo pulsante 13 px (dal 26 dicembre 1 + i 14 dello spazio tra i pezzi, meno i 2 che il pulsante si riprende).
    Così la prima icona sta a 19 px, in colonna con le icone della barra di Kairos sotto e con «Dicembre» nella barra del Calendario.
    Nell'app per Mac si lasciano 84 px ai tre pallini; a tutto schermo i pallini spariscono (html.mfs, lo mette l'app) e si torna ai 13. */
-.ntb .ntl{width:5px;flex:none} html.wco:not(.mfs) .ntb .ntl{width:84px}
+.ntb .ntl{width:1px;flex:none} html.wco:not(.mfs) .ntb .ntl{width:84px}
 .ntb .sp{flex:1}
 .ntb .ntsb,.ntb .ntk{height:28px;width:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;color:var(--muted)}
 .ntb .ntsb:hover,.ntb .ntk:hover{background:var(--hover);color:var(--ink)}
-.ntb .ntrs{margin-left:2px} .ntb .ntrs.on{color:var(--ink);background:var(--hover)}
-.ntb .ntk{margin-left:2px} .ntb .ntk:hover{color:#FF8C78}
-html.wco body.nbar{--tb:48px}
+.ntb .ntsb,.ntb .ntk{margin:0 -2px} .ntb .ntrs{margin-left:0} .ntb .ntrs.on{color:var(--ink);background:var(--hover)}
+.ntb .ntk:hover{color:#FF8C78}
+html.wco body.nbar{--tb:56px}
 /* 5 dicembre 2026: barra da 48 e tutti i suoi pulsanti alti 28, allineati: 10 px sopra e sotto (prima 44, con pulsanti da 28 a 32) */
 .ntb .cvbtn{height:28px;padding:0 10px 0 12px}
 .ntb .nav3.pillola{padding:2px} .ntb .nav3.pillola .ibtn{height:24px}
@@ -2683,15 +2702,15 @@ body.light .ntb .ntf:hover{color:#E8B023}
 .capp.nb > .csb .csbh,.capp.nb > .csb .csbt{display:none}
 .kapp.nb > .rail{padding-top:16px}
 /* chiusa: la barra dei calendari compare sopra, passandoci col mouse (sul pulsante o sul bordo sinistro) */
-.capp.nb.min > .csb{position:fixed;left:8px;top:56px;bottom:8px;width:232px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+.capp.nb.min > .csb{position:fixed;left:8px;top:64px;bottom:8px;width:232px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-.capp.nb.min:has(.ntsb:hover) > .csb,.capp.nb.min > .csb:hover,.capp.nb.min:has(.nbedge:hover) > .csb{transform:none;opacity:1;transition-delay:0s}
-.nbedge{position:fixed;left:0;top:48px;bottom:0;width:10px;z-index:89} .nbedge.r{left:auto;right:0}
+.capp.nb.min:has(.ntsb:hover) > .csb,.capp.nb.min > .csb:hover,.capp.nb.min > .csb.resta,.capp.nb.min:has(.nbedge:hover) > .csb{transform:none;opacity:1;transition-delay:0s}
+.nbedge{position:fixed;left:0;top:56px;bottom:0;width:10px;z-index:89} .nbedge.r{left:auto;right:0}
 /* Da ripianificare chiusa: esce da destra come la barra dei calendari da sinistra */
 .capp.nb > .rsb .rsbh [data-rsb]{display:none}
-.capp.nb:not(.rs) > .rsb{position:fixed;right:8px;top:56px;bottom:8px;width:268px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+.capp.nb:not(.rs) > .rsb{position:fixed;right:8px;top:64px;bottom:8px;width:268px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-.capp.nb:not(.rs):has(.ntrs:hover) > .rsb,.capp.nb:not(.rs) > .rsb:hover,.capp.nb:not(.rs):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
+.capp.nb:not(.rs):has(.ntrs:hover) > .rsb,.capp.nb:not(.rs) > .rsb:hover,.capp.nb:not(.rs) > .rsb.resta,.capp.nb:not(.rs):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
 /* Kairos con la stessa barra (prova, ?kbarra=notion): la barra delle sezioni coi nomi, la giornata che esce da destra */
 .nl{display:none}
 .kapp.nb{grid-template-columns:minmax(0,1fr)} .kapp.nb.ko{grid-template-columns:152px minmax(0,1fr)}
@@ -2702,11 +2721,11 @@ body.light .ntb .ntf:hover{color:#E8B023}
 .kapp.nb > .rail .nav[data-tip]:hover::after{content:none}
 .kapp.nb > .rail .nav .b{position:relative;top:auto;right:auto;margin-left:auto}
 .kapp.nb > .rail .nav.av{height:40px;padding-left:6px}
-.kapp.nb:not(.ko) > .rail{position:fixed;left:8px;top:56px;bottom:8px;width:152px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+.kapp.nb:not(.ko) > .rail{position:fixed;left:8px;top:64px;bottom:8px;width:152px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 .kapp.nb:not(.ko):has(.ntsb:hover) > .rail,.kapp.nb:not(.ko) > .rail:hover,.kapp.nb:not(.ko):has(.nbedge:hover) > .rail{transform:none;opacity:1;transition-delay:0s}
 .kapp.nb > #day .dayx,.kapp.nb main .top .pills,.kapp.nb main #tr{display:none}
-.kapp.nb:not(.withday) > #day.day{position:fixed;right:8px;top:56px;bottom:8px;width:280px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+.kapp.nb:not(.withday) > #day.day{position:fixed;right:8px;top:64px;bottom:8px;width:280px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 .kapp.nb:not(.withday):has(.ntday:hover) > #day.day,.kapp.nb:not(.withday) > #day.day:hover,.kapp.nb:not(.withday):has(.nbedge.r:hover) > #day.day{transform:none;opacity:1;transition-delay:0s}
 .ntb .ntc:hover{color:var(--cal)} .ntb .ntf:hover{color:#F7C948}   /* 7 dicembre 2026: il pulsante di Kairos Finance, oro come Finance */
@@ -2718,7 +2737,7 @@ body.light .ntb .ntf:hover{color:#E8B023}
 .fsel:hover .cvbtn .fic,.fsel:focus-within .cvbtn .fic{transform:none}
 .fsel:hover .fic .f1,.fsel:focus-within .fic .f1{transform:translateY(10px)} .fsel:hover .fic .f3,.fsel:focus-within .fic .f3{transform:translateY(-10px)}
 .fsel [data-fsel]{cursor:pointer;font-size:12.5px;padding:7px 10px 7px 10px}
-.ntb .fsel{margin-right:4px}
+.ntb .fsel{margin-right:0}
 /* il mese in breve fisso in cima alla barra dei calendari, come in Notion Calendar */
 .mmin .mmpop{position:static;opacity:1;visibility:visible;transform:none;width:auto;padding:0 2px 4px;transition:none}
 .mmin .mmpop::before{display:none}
@@ -2734,6 +2753,15 @@ body.light .ntb .ntf:hover{color:#E8B023}
 .csb .mmin button.mmd.td b,.csb .mmin button.mmd.td:hover b{background:var(--acc);color:#141417;font-weight:600}
 .mmin .mmh{padding:0 0 4px 6px}
 .csb .mmin .mmh button{width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:7px}
+/* 26 dicembre 2026 (Francesco: «sotto il nome del mese voglio veder il calendario inbollato», B di mockup/bacheca-giro-5.html): le bolle della barra di Goals (.bol) anche
+   qui: il mese in una, Lavoro in un'altra, Personale in un'altra, coi titoli fuori, sopra. Le linee tra i gruppi non servono più; resta quella sopra Impostazioni.
+   4 px dentro, tolti alle righe: le icone restano in colonna con l'ingranaggio e la foto */
+.mmin .bolm{margin:0 -2px;padding:4px;border-radius:10px;background:var(--card)}
+.mmin .mmr.inw::before{border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent)} .csb .mmin button.mmd.sel:not(.td) b{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.csb:not(.min) .bolc{padding:4px;border-radius:10px;background:var(--card)}
+.csb:not(.min) .bolc .crow{padding:5px 2px 5px 0;border-radius:6px} .csb:not(.min) .bolc .crow:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.csb:not(.min) .bolc .crow.off .ci{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.csb:not(.min) .cgrp,.csb:not(.min) .cbrd{border-top:0;padding-top:0}
 /* ===== prova 5 dicembre 2026: linea dell'ora come Notion Calendar (body.nowl) ===== */
 body.nowl .wkb{position:relative}
 body.nowl .wkb .nowall{position:absolute;left:52px;right:0;height:1px;background:color-mix(in srgb,var(--acc) 38%,transparent);pointer-events:none;z-index:99}
@@ -3203,9 +3231,9 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .kapp.nb > .rail .nav.cosa .nl{min-width:0;margin-right:0;overflow:hidden;text-overflow:ellipsis}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
 :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
-/* le bolle: il titolo fuori, le righe in un riquadro dello stesso fondo delle caselle. 3 px dentro, tolti alle righe: icone e nomi restano in colonna. .bol non ha position, navInd misura da .rlist */
-.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:2px;padding:3px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:7px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .bol.bol .nav.cosa.cosa.cosa{padding:0 5px 0 8px;border-radius:7px} .rail .bol.bol .nav.cosa:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+/* le bolle: il titolo fuori, le righe in un riquadro dello stesso fondo delle caselle. 4 px dentro, come i selettori (26 dicembre 2026, Francesco, A di mockup/bacheca-giro-5.html; erano 3), tolti alle righe: icone e nomi restano in colonna. .bol non ha position, navInd misura da .rlist */
+.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:2px;padding:4px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:6px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .bol.bol .nav.cosa.cosa.cosa{padding:0 4px 0 7px;border-radius:6px} .rail .bol.bol .nav.cosa:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
   /* schede e pulsanti delle Impostazioni più grandi */
@@ -3233,7 +3261,7 @@ body.light .sset .pills button.on{color:var(--ink)}
   /* selettori, campi e interruttori più grandi, per il dito */
   .sset .pills{padding:3px} .sset .pills button{height:36px;padding:0 15px;font-size:14.5px}
   .sset .fi{font-size:15px;padding:0 12px;height:40px;border-radius:10px} .sset select.fi{padding-right:30px}
-  .sset .sctl select.fi{max-width:150px} .sset .sctl .fi.t{width:92px;min-width:0}
+  .sset .sctl select.fi{max-width:150px} .sset .sctl .fi.t{width:92px;min-width:0} .sset .sctl #pf-nome,.sset .sctl #pf-fuso,.sset .sctl .pills:has(> [data-slang]),.sset .sctl .pills:has(> [data-sore]){width:166px;max-width:none} .sset .sctl .pills > [data-slang],.sset .sctl .pills > [data-sore]{padding-left:0;padding-right:0}
   .stog{width:50px;height:30px} .stog::after{width:24px;height:24px} .stog:checked::after{transform:translateX(20px)}
   /* se i comandi non ci stanno accanto al nome, vanno sotto, a destra (prima il nome si stringeva in colonna: "Di / notte / niente") */
   .sset .srow:not(.scol){flex-wrap:wrap;row-gap:10px;column-gap:12px} .sset .srow:not(.scol) > span:first-child{flex:1 1 80px}
@@ -5116,7 +5144,7 @@ window.KF = (() => {
 &{--fin:#F7C948;--fin-g:linear-gradient(150deg,#FFEBA6 0%,#F7C948 45%,#D9951A 100%);--fin-gl:linear-gradient(180deg,#FCE3A1 0%,#F7C948 45%,#E8AF31 100%);--fin-on:#452A08;--fin-hi:.55;
   --acc:var(--fin);--line2:color-mix(in srgb,var(--line) 70%,transparent);--sel:var(--hover);
   --c-pan:#5FBF8C;--c-ent:#2C9C93;--c-spese:#D9718B;--c-tasse:#7462D6;--c-anni:#8E9AAB;
-  position:relative;height:100%;display:grid;grid-template-rows:48px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+  position:relative;height:100%;display:grid;grid-template-rows:56px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .fapx{--fin:#F7C948;--fin-g:linear-gradient(150deg,#FFEBA6 0%,#F7C948 45%,#D9951A 100%);--fin-gl:linear-gradient(180deg,#FCE3A1 0%,#F7C948 45%,#E8AF31 100%);--fin-on:#452A08;--fin-hi:.55;--line2:color-mix(in srgb,var(--line) 70%,transparent)}
 &.ko{grid-template-columns:188px minmax(0,1fr)} &.withday{grid-template-columns:minmax(0,1fr) 300px} &.ko.withday{grid-template-columns:188px minmax(0,1fr) 300px}
 & > .ntb{grid-column:1/-1}
@@ -5129,16 +5157,16 @@ window.KF = (() => {
 & > .rail .nav.av{height:40px} & > .rail .nav .nl{display:inline}
 .ntb .fsel .dot{width:10px;height:10px;border-radius:34%;background:var(--c)} .ntb .fsel .fall{background:linear-gradient(90deg,var(--pers) 50%,var(--lav) 50%)}
 & > .rsb{width:auto;padding:18px 16px 40px;overflow-y:auto;border-left:1px solid var(--line);background:var(--side);display:block}
-&:not(.ko) > .rail{position:fixed;left:8px;top:56px;bottom:8px;width:188px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+&:not(.ko) > .rail{position:fixed;left:8px;top:64px;bottom:8px;width:188px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 &:not(.ko):has(.ntsb:hover) > .rail,&:not(.ko) > .rail:hover,&:not(.ko):has(.nbedge:hover) > .rail{transform:none;opacity:1;transition-delay:0s}
-&:not(.withday) > .rsb{position:fixed;right:8px;top:56px;bottom:8px;width:300px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+&:not(.withday) > .rsb{position:fixed;right:8px;top:64px;bottom:8px;width:300px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 &:not(.withday):has(.ntrs:hover) > .rsb,&:not(.withday) > .rsb:hover,&:not(.withday):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
 & > main{grid-column:1/-1;display:block;overflow:hidden} &.ko > main{grid-column:2/-1} &.withday > main{grid-column-end:-2}
 .fscroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
 .ntb .ntf:hover{color:var(--fin)}
-.avt{width:24px;height:24px;border-radius:50%;background:#E8735F;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+.avt{background:var(--fin-g);color:var(--fin-on)}   /* senza foto, l'iniziale sull'oro, come sul corallo in Goals e sul viola nel Calendario (26 dicembre 2026) */
 [data-s=pan]{--c:var(--c-pan)} [data-s=ent]{--c:var(--c-ent)} [data-s=spese]{--c:var(--c-spese)} [data-s=tasse]{--c:var(--c-tasse)} [data-s=anni]{--c:var(--c-anni)}
 .num{font-variant-numeric:tabular-nums}
 
@@ -5319,6 +5347,7 @@ window.KF = (() => {
 .ytab .yr1 > b{font:600 18px var(--fd)} .ytab small{font:400 11.5px var(--fui);color:var(--muted);margin-left:4px}
 
 /* Impostazioni e Profilo */
+.prof{margin-top:18px}
 .shd{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:8px}
 .cback{display:inline-flex;align-items:center;gap:4px;height:26px;font-size:15px;color:var(--muted);margin:0 0 18px 0;padding:0 8px 0 2px;border-radius:7px}
 .cback:hover{color:var(--ink);background:var(--hover)}
@@ -5329,7 +5358,7 @@ window.KF = (() => {
 .fpills button.on,.ftabs button.on,.seg button.on{background:var(--hover);color:var(--ink)}
 .shd .ftabs{margin-top:12px;padding:4px}
 .shd .ftabs button{height:34px;padding:0 16px;font-size:14px}
-.sset{max-width:720px}
+.sset{max-width:676px;padding:0}   /* in riga col titolo (26 dicembre 2026: prima rientrava di 22 px) */
 .sgh{margin:26px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
 .sgrp{background:var(--col);border-radius:16px;overflow:hidden}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;width:100%;text-align:left}
@@ -5341,9 +5370,9 @@ window.KF = (() => {
 button.srow:hover{background:var(--hover)}
 .sctl{display:flex;align-items:center;gap:6px;flex:none}
 .sctl .fpills{padding:4px} .sctl .fpills button{height:32px;padding:0 14px;font-size:13.5px}
-.fi{background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;font-size:13px;padding:7px 10px;min-width:0;outline:none}
 .fi:focus{border-color:color-mix(in srgb,var(--fin) 60%,var(--line))}
-.sctl .fi{width:auto;min-width:150px} .sctl .fi.eur{min-width:0;width:96px;text-align:right}
+/* 26 dicembre 2026: i campi e i menu sono quelli di Goals e del Calendario (app/index.html), col colore della pagina e la freccina; qui solo le cifre */
+.sctl .fi.eur{min-width:0;width:96px;text-align:right}
 .stog{appearance:none;-webkit-appearance:none;width:42px;height:26px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,var(--card));position:relative;flex:none;cursor:pointer;transition:background 160ms;margin:0}
 .stog::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#F2F2F4;transition:transform 200ms cubic-bezier(.1,.75,.15,1)}
 .stog:checked{background:var(--fin-gl)} body.light .stog:checked{background:var(--fin)} .stog:checked::after{transform:translateX(16px)}
@@ -5364,9 +5393,6 @@ button.srow:hover{background:var(--hover)}
 .tpl.d{--b:#1E1E23;--s:#2A2A31;--e1:#6B5523;--e2:#34343B;--e3:#6B4535}
 .tpl.d.half{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%)}
 .srow.scol{flex-direction:column;align-items:stretch;gap:12px}
-.prof{display:flex;align-items:center;gap:18px;margin:6px 4px 4px}
-.prof .avt{width:76px;height:76px;font-size:33px}
-.prof .pt{display:flex;flex-direction:column;gap:3px} .prof .pt b{font-size:20px;font-weight:600} .prof .pt small{color:var(--faint);font-size:13px}
 .lock{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;color:var(--muted);font-size:13px}
 .lock svg{flex:none;color:var(--fin);margin-top:1px}
 .mseg,.pho,.ftab{display:none}
@@ -5452,7 +5478,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   & > main{grid-row:1;grid-column:1/-1 !important}
   .page{padding:18px 16px 130px}
   .top{margin-bottom:20px}
-  .top h1,.shd h1{font-size:25px}
+  .top h1{font-size:25px} .shd h1{text-wrap:balance}
   .top .hmeta{display:none}
   .pho{display:inline-flex}
   .mseg{display:flex;margin:0 0 22px} .mseg button{flex:1;justify-content:center}
@@ -5475,8 +5501,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   .top .nav3:has(.yseg){margin-left:0;width:100%} .yseg{width:100%} .yseg button{flex:1;justify-content:center}
   .ytab .yr0,.ytab .yr1{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:6px;padding:0 8px;font-size:12px} .ytab .yr1 > b{font-size:15px} .ytab .yr1 small{display:none}
   .ym{grid-template-columns:1fr}
-  .shd .ftabs{max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:var(--rl) var(--rr) var(--rr) var(--rl)} .shd .ftabs::-webkit-scrollbar{display:none} .shd .ftabs button{flex:none;padding:0 12px;font-size:13px}
-  .srow{flex-wrap:wrap} .sctl{flex-wrap:wrap}
+  .shd .ftabs{max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:var(--rl) var(--rr) var(--rr) var(--rl)} .shd .ftabs::-webkit-scrollbar{display:none} .shd .ftabs button{flex:none;height:38px;padding:0 18px;font-size:15px}
+  .stog{width:50px;height:30px} .stog::after{width:24px;height:24px} .stog:checked::after{transform:translateX(20px)}
+  .srow:not(.scol){flex-wrap:wrap} .sctl{flex-wrap:wrap;max-width:100%;justify-content:flex-end} .sctl .fpills{flex-wrap:wrap;width:auto;max-width:100%;border-radius:20px} .srow:has(.fpills) .sctl{width:100%}   /* se le voci non ci stanno in una riga vanno a capo, non escono dal bordo */
   .tcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .fapx.veil{place-items:end stretch}
   .sheet{width:100%;max-width:none;max-height:90vh;border-radius:18px 18px 0 0;padding:16px 16px 26px}
@@ -6213,15 +6240,14 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const tog = (k, on, dis) => `<input type="checkbox" class="stog" data-tog="${k}" ${on ? "checked" : ""} ${dis ? "disabled" : ""}>`;
   const pills = (k, opts, v) => `<div class="fpills">${opts.map(([x, l]) => `<button data-pl="${k}" data-v="${x}" class="${String(v) === String(x) ? "on" : ""}">${l}</button>`).join("")}</div>`;
   function vSet() {
-    const t = S.stab, tema = H.tema();
-    const temi = [["chiaro", "Chiaro"], ["scuro", "Scuro"], ["sistema", "Sistema"]];
-    const gen = `<div class="sgh">Aspetto</div><div class="sgrp"><div class="srow scol"><span><b>Tema</b><small>Lo stesso di Kairos Goals e Kairos Calendar: cambiarlo qui lo cambia anche lì</small></span>
-        <div class="tcards">${temi.map(([k, l]) => `<button data-ftema="${k}" class="tcard ${tema === k ? "on" : ""}"><span class="tprev">${k === "sistema" ? `<span class="tpl l"></span><span class="tpl d half"></span>` : `<span class="tpl ${k === "chiaro" ? "l" : "d"}"></span>`}</span><b>${l}</b></button>`).join("")}</div></div></div>
-      <div class="sgh">Cifre</div><div class="sgrp">
+    const t = S.stab;
+    // 26 dicembre 2026: tema e fuso sono nel Profilo, uguale nelle tre app; il cambio del dollaro sta qui con le altre cifre (era in Spese ricorrenti)
+    const gen = `<div class="sgh">Cifre</div><div class="sgrp">
         ${srow("Centesimi", S.cent ? "99,55 €" : "100 € (arrotondati, i conti restano esatti)", tog("cent", S.cent))}
         ${srow("Valuta", "", `<em>Euro</em>`)}
+        ${srow("Cambio del dollaro", "Per le spese pagate in dollari: più o meno quello di Revolut. In euro si arrotondano per eccesso", `<input class="fi eur num" data-cambio value="${String(CAMBIO).replace(".", ",")}"><em>€ per 1 $</em>`)}
       </div>
-      <div class="sgh">Apertura</div><div class="sgrp">${srow("Si apre su", "La pagina che vedi aprendo Finance", pills("home", SEZ, S.home))}</div>
+      <div class="sgh">Apertura</div><div class="sgrp">${srow("Si apre su", "", pills("home", SEZ, S.home))}</div>
       ${typeof KDISP !== "undefined" ? KDISP.sez() : "" /* 14 dicembre 2026: «Questo dispositivo», con Sblocco e Dimentica questo dispositivo: la stessa sezione di Goals e Calendar (app/index.html, KDISP) */}`;
     const cli = Object.entries(ENT.reduce((o, e) => (o[e.cl] = (o[e.cl] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1]);
     const ent = `<div class="sgh">La partita IVA</div><div class="sgrp">
@@ -6244,8 +6270,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
         return `<div class="srow"><span class="nm"><i class="dot" style="--c:${DOM[d].c};width:9px;height:9px"></i><b>${esc(DOM[d].n)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>
       ${["G", "B"].map(d => { const cs = [...new Set(attive().filter(r => r.dom === d).map(r => r.cat))]; if (!cs.length) return "";
         return `<div class="sgh">Categorie di ${esc(DOM[d].n)}</div><div class="sgrp">${cs.map(c => { const n = attive().filter(r => r.dom === d && r.cat === c).length;
-          return `<div class="srow"><span><b>${esc(c)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>`; }).join("")}
-      <div class="sgh">In dollari</div><div class="sgrp">${srow("Cambio del dollaro", "Per le spese pagate in dollari: più o meno quello di Revolut. In euro si arrotondano per eccesso", `<input class="fi eur num" data-cambio value="${String(CAMBIO).replace(".", ",")}"><em>€ per 1 $</em>`)}</div>`;
+          return `<div class="srow"><span><b>${esc(c)}</b></span><em>${nSp(n)}</em></div>`; }).join("")}</div>`; }).join("")}`;
     // 10 dicembre 2026: le notifiche di Finance arrivano dall'app Kairos Finance (mockup/notifiche-app.html): si attivano qui, su ogni dispositivo
     const N = H && H.notif ? H.notif() : {testo: "…"};
     const nctl = N.az === "on" ? `<button class="btn pr" data-fnot="on" ${N.busy ? "disabled" : ""}>${N.busy ? "Un attimo…" : "Attiva"}</button>` : N.az === "off" ? `<button class="btn" data-fnot="off">Spegni</button>`
@@ -6269,20 +6294,11 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
       </div>
       <div class="sgh">Esporta</div><div class="sgrp">${srow("Le spese", "Un file CSV, anche quelle non più attive", `<button class="btn" data-csv="spese">Scarica</button>`)}${srow("Le entrate", "Un file CSV, tutti gli anni, con cliente e attività", `<button class="btn" data-csv="entrate">Scarica</button>`)}</div>
       <div class="sgh">Chi la vede</div><div class="sgrp"><div class="lock">${IC.lock}<span>Solo tu. Chi collabora a Kairos non vede Finance, né le cifre né che esiste.</span></div></div>`;
-    return `<div class="page">${setHead("Impostazioni", `<div class="ftabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${t === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
+    return `<div class="page">${setHead("Impostazioni di\u00a0Kairos\u00a0Finance", `<div class="ftabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${t === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
       <div class="sset">${({gen, ent, spese, tasse, avv, dati})[t]}</div></div>`;
   }
-  /* 25 dicembre 2026: il nome è quello scelto nel Profilo di Goals o del Calendario */
-  const nome = () => window.KAIROS_NOME ? window.KAIROS_NOME() : "Francesco", iniz = () => esc(([...nome()][0] || "").toUpperCase());
-  function vProf() {
-    const info = (l, v, d) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><em>${v}</em></div>`;
-    return `<div class="page">${setHead("Profilo")}<div class="sset">
-      <div class="prof"><span class="avt">${iniz()}</span><div class="pt"><b>${esc(nome())}</b><small>Kairos Finance · solo per te</small></div></div>
-      <div class="sgh">Tu</div><div class="sgrp">${info("Nome", esc(nome()), "Si cambia nel Profilo di Goals o del Calendario")}${info("Lingua", "Italiano")}${info("Fuso orario", esc(window.KAIROS_FUSO ? window.KAIROS_FUSO() : "Roma"), "Si cambia nel Profilo di Goals o del Calendario")}</div>
-      <div class="sgh">Privacy</div><div class="sgrp"><div class="lock">${IC.lock}<span>Finance è solo tua. Chi ha accesso a Kairos per collaborare non la vede.</span></div></div>
-      <div class="sgh pho">Finance</div><div class="sgrp pho"><button class="srow" data-s="set"><span><b>Impostazioni</b><small>Tema, attività, cambio, notifiche, dati</small></span>${IC.chev}</button></div>
-    </div></div>`;
-  }
+  /* 26 dicembre 2026: il Profilo è lo stesso di Goals e del Calendario, e si cambia anche da qui (profiloHtml in app/index.html). Prima qui si leggeva e basta */
+  const vProf = () => `<div class="page">${setHead(H.profiloTit())}<div class="sset">${H.profilo()}</div></div>`;
 
   /* ---------- la faccia ---------- */
   let H = null;   // l'app: render, vai a un'altra faccia, il tema, le icone della barra
@@ -6296,18 +6312,19 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
     const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span></button>`;
     const tb = (k, ic, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${ic}${n}</button>`;
-    const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola;   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
+    const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola,
+      pl = sola ? (S.setBarra ??= {aperta: true}).aperta : (S.setBarra = null, S.pl);   // 26 dicembre 2026 (Francesco): lì la barra di sinistra è aperta, come nelle altre due app; uscendo torna com'era. 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
     const ps = prossimi(), fine = new Date(TODAY); fine.setDate(fine.getDate() + 29);
-    face.innerHTML = `<div class="fapp nb ${S.pl ? "ko" : ""} ${pr ? "withday" : ""}">
+    face.innerHTML = `<div class="fapp nb ${pl ? "ko" : ""} ${pr ? "withday" : ""}">
       <div class="ntb"><span class="ntl"></span>
-        <button class="ibtn ntsb" data-fpin="l" title="${S.pl ? "Chiudi la barra" : "Tienila aperta"}" aria-label="Barra delle pagine">${H.PANEL(true, S.pl, 18)}</button>
+        <button class="ibtn ntsb" data-fpin="l" title="${pl ? "Chiudi la barra" : "Tienila aperta"}" aria-label="Barra delle pagine">${H.PANEL(true, pl, 18)}</button>
         <button class="ibtn ntk" data-face="kai" title="Apri Kairos Goals" aria-label="Apri Kairos Goals">${H.KAI}</button>
         <button class="ibtn ntk ntc" data-face="cal" title="Apri Kairos Calendar" aria-label="Apri Kairos Calendar">${H.CAL31}</button>
         <span class="sp"></span>${sola ? "" : `${fsel}
         <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
       </div>
-      ${S.pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
-      <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", `<span class="avt">${iniz()}</span>`, "av")}</nav>
+      ${pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
+      <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", H.avatar(20), "av")}</nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, scad: vScad, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
       ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
@@ -6326,7 +6343,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     $$("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); S.da = S.sez; S.sez = b.dataset.go; top(); render(); });
     $$("[data-dom]").forEach(b => b.onclick = go(() => { S.dom = b.dataset.dom; b.blur(); }));
     $$("[data-face]").forEach(b => b.onclick = () => H.face(b.dataset.face));
-    $$("[data-fpin]").forEach(b => b.onclick = go(() => { const k = b.dataset.fpin === "l" ? "pl" : "pr"; S[k] = !S[k];
+    $$("[data-fpin]").forEach(b => b.onclick = go(() => { const k = b.dataset.fpin === "l" ? "pl" : "pr"; if (k === "pl" && S.setBarra) { S.setBarra.aperta = !S.setBarra.aperta; return; } S[k] = !S[k];
       try { localStorage.setItem(k === "pl" ? "fin-l" : "fin-r", S[k] ? "1" : "0"); } catch (e) {} }));
     $$("[data-mese]").forEach(b => b.onclick = e => { e.stopPropagation(); const i = +b.dataset.mese;
       const c = face.querySelector(`.ymc[data-ym="${i}"]`); if (c) { c.scrollIntoView({behavior: "smooth", block: "center"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
@@ -6351,7 +6368,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     $$("[data-pl]").forEach(b => b.onclick = go(() => { S[b.dataset.pl] = b.dataset.v; persist(); }));
     $$("[data-tog]").forEach(b => b.onchange = go(() => { S[b.dataset.tog] = b.checked; persist(); }));
     $$("[data-fnot]").forEach(b => b.onclick = () => { const k = b.dataset.fnot; if (!H) return; k === "on" ? H.notifOn() : k === "off" ? H.notifOff() : H.notifProva(); });
-    $$("[data-ftema]").forEach(b => b.onclick = () => H.setTema(b.dataset.ftema));
+    if (S.sez === "prof" && $(".prof")) H.profiloLega(face);
     $$("[data-fis]").forEach(b => b.onchange = go(() => { const v = parseFloat(b.value.replace(",", ".")); if (!(v > 0 && v < 100)) return;
       const [k, a] = b.dataset.fis.split("."); if (a) FISCO[k][a] = v / 100; else FISCO[k] = v / 100; persist(); }));
     $$("[data-ricavi]").forEach(b => b.onchange = go(() => { const v = num(b.value);   // vuoto toglie la cifra; qualcosa che non è una cifra lascia quella di prima
@@ -6650,6 +6667,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     // app/index.html). Entrate, Spese ricorrenti, Scadenze fiscali e Resoconti tornano alla Home, come le pagine di Goals; le scadenze fiscali aperte da Scadenze, lì
     passi() { const vai = k => () => { S.sez = k; top(); render(); }, sopra = ["set", "prof"].includes(S.sez), sotto = (sopra ? S.prev : S.sez) || "pan";
       return [...(["pan", "scad"].includes(sotto) ? [] : [vai(sotto === "tasse" && S.da === "scad" ? "scad" : "pan")]), ...(sotto === "arch" ? [vai("spese")] : []), ...(sopra ? [vai(sotto)] : [])]; },
+    casa() { if (E || EE) return; S.sez = SEZ.some(s => s[0] === S.home) ? S.home : "pan"; S.da = null; top(); },   // la pagina di «Si apre su»: ci portano le icone in alto di Goals e Calendar (26 dicembre 2026)
     close: chiudi,
     esci,
     apri,
@@ -6716,6 +6734,27 @@ const kFail = why => { if (KBOOT.ok || document.getElementById("kfail")) return;
 @keyframes kfs{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#kfail *{animation:none!important}}
 </style><div class="kf"><div class="ki"><img src="/icon-192.png" alt="" onerror="this.style.visibility='hidden'"></div><b>${tit}</b><p>${sub.join("<br>")}</p><button onclick="this.classList.add('go');try{sessionStorage.removeItem('kr-rl');sessionStorage.removeItem('kr-er')}catch(e){};location.reload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.6A9 9 0 1 1 18.7 5.9L21 8.2"/><path d="M21 3v5.2h-5.2"/></svg>${en ? "Reload" : "Ricarica"}</button></div>${det ? `<small>${det}</small>` : ""}</div>`); };
+/* 26 dicembre 2026 (Francesco: «quando cambio lingua si deve vedere il passaggio del selettore da una lingua all'altra. E poi ci deve essere una schermata»):
+   il selettore scorre, poi questa schermata copre l'app mentre salva e ricarica. La pagina nuova la ritrova (kr-lin) e la toglie quando l'app è pronta, così in
+   mezzo non si vede né il vuoto né la lingua di prima. È sempre la stessa, con le stesse parole: niente «Now in English» dopo la ricarica (Francesco, stessa sera:
+   «deve semplicemente esserci la ricarica, fine»). Sta sotto la schermata del codice (9999) e sotto quella dell'errore (9998): se servono, si vedono loro.
+   Il carattere è quello di sistema, come nell'attesa della prima volta: all'avvio PP Mori non c'è ancora */
+const KLIN = (() => { let el = null;
+  const crea = (en, subito) => { if (el) return; const tit = en ? "Passo all'inglese" : "Switching to Italian", sub = en ? "Salvo e ricarico." : "Saving and reloading.";   // nella lingua che stai lasciando
+    const lt = (() => { try { const t = localStorage.getItem("kairos-tema") || "scuro"; return t === "chiaro" || (t === "sistema" && matchMedia("(prefers-color-scheme: light)").matches); } catch (e) { return false; } })();
+    document.body.insertAdjacentHTML("beforeend", `<div id="klin" class="${lt ? "lt" : ""}" role="status"><style>
+#klin{position:fixed;inset:0;z-index:9985;display:grid;place-items:center;padding:32px 28px;background:#1C1C21;color:#ECECEF;text-align:center;font:400 16px/1.45 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:opacity .24s ease}
+#klin.lt{background:#FAFAFC;color:#1D1D22} #klin img{display:block;width:84px;height:84px;border-radius:20px;margin:0 auto 26px}
+#klin b{display:block;font-size:22px;line-height:1.25;font-weight:650;letter-spacing:-.01em} #klin p{margin:8px 0 0;min-height:23px;color:#A3A3AC} #klin.lt p{color:#4E4E57}
+@media (prefers-reduced-motion:reduce){#klin{transition:none}}
+</style><div><img src="/icon-192.png" alt="" onerror="this.style.visibility='hidden'"><b>${tit}</b><p>${sub}</p></div></div>`);
+    el = document.getElementById("klin"); if (!subito) { el.style.opacity = "0"; el.offsetWidth; el.style.opacity = "1"; } };
+  try { const t = +sessionStorage.getItem("kr-lin") || 0; sessionStorage.removeItem("kr-lin"); if (Date.now() - t < 20000) crea(KBOOT.en, true); } catch (e) {}
+  return {
+    apri: en => crea(en),
+    segna() { try { sessionStorage.setItem("kr-lin", Date.now()); } catch (e) {} },
+    via() { const x = el; if (!x) return; el = null; x.style.opacity = "0"; x.style.pointerEvents = "none"; setTimeout(() => x.remove(), 260); } };
+})();
 const kDog = setInterval(() => { if (KBOOT.ok) return clearInterval(kDog);
   if (["copia", "gcal"].includes(KBOOT.step) && Date.now() - KBOOT.at > 4000) { clearInterval(kDog); kFail("lento"); }
   else if (Date.now() - KBOOT.t0 > 30000 && KBOOT.step !== "codice") { clearInterval(kDog); kFail("lento"); } }, 500);
@@ -6755,7 +6794,7 @@ addEventListener("error", e => { if (KBOOT.ok) return; KBOOT.err = e.message || 
   kStep("personali"); await KP.personali();   // 8 dicembre 2026: i calendari, privati (risorse/personali.json)
   if (window.KAIROS_PENDING) { window.KAIROS_DATI = window.KAIROS_PENDING; window.KAIROS_PENDING = null; }
   kStep("app"); const m = document.createElement("script"); m.textContent = document.getElementById("kmain").textContent; document.body.appendChild(m);
-  if (document.getElementById("root").childElementCount) { KBOOT.ok = true; KR_ATTESA.via(); try { sessionStorage.removeItem("kr-rl"); } catch (e) {} }
+  if (document.getElementById("root").childElementCount) { KBOOT.ok = true; KR_ATTESA.via(); KLIN.via(); try { sessionStorage.removeItem("kr-rl"); } catch (e) {} }
   else kFail("errore");
   const u = new URL(location.href); if (u.searchParams.has("google")) { u.searchParams.delete("google"); history.replaceState(null, "", u); }
 })();
@@ -6766,13 +6805,21 @@ addEventListener("error", e => { if (KBOOT.ok) return; KBOOT.err = e.message || 
    google.js in window.KAIROS_GCAL. La settimana "di lavoro" dell'interfaccia è quella di oggi: blocks e gevents
    hanno il giorno d = 0..6 da lunedì; tutto il resto sta per data (FUT per i blocchi, GEV per gli impegni). */
 const KD = window.KAIROS_DATI, KGC = window.KAIROS_GCAL || {cals: [], eventi: []};
-/* 6 dicembre 2026: lingua (italiano o inglese) e ore (24 ore o AM/PM), in Impostazioni › Generale. La lingua cambia i nomi di giorni,
+/* 6 dicembre 2026: lingua (italiano o inglese) e ore (24 ore o AM/PM), dal 26 dicembre nel Profilo. La lingua cambia i nomi di giorni,
    mesi e viste; cambiarla ricarica la pagina */
 const LS0 = (k, d, ok) => { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : d; } catch (e) { return d; } };
-const LANG = LS0("kairos-lingua", "it", ["it", "en"]), EN = LANG === "en";
+/* 26 dicembre 2026 (Francesco: «le cose che ci sono in profilo devono valere per tutte le app. ad esempio, il tema»): tema, lingua e ore stanno nei dati
+   (KD.impostazioni.tema, .lingua, .ore), quindi sono gli stessi in tutte le app e su tutti i dispositivi. In localStorage resta una copia, per quello che si
+   vede prima che i dati ci siano (l'attesa, il codice, l'errore). Nei dati ci vanno solo quando si sceglie: finché nessuno ha scelto, ogni app tiene la sua */
+const PREF = {tema: ["chiaro", "scuro", "sistema"], lingua: ["it", "en"], ore: ["24", "12"]};
+const prefDi = k => { const v = (KD.impostazioni || {})[k]; return PREF[k].includes(v) ? v : null; };
+const prefCopia = () => Object.keys(PREF).forEach(k => { const v = prefDi(k); if (v) try { localStorage.setItem("kairos-" + k, v); } catch (e) {} });
+const prefMetti = (k, v) => { KD.impostazioni = {...(KD.impostazioni || {}), [k]: v}; prefCopia(); saveSoon(); };
+prefCopia();
+const LANG = prefDi("lingua") || LS0("kairos-lingua", "it", PREF.lingua), EN = LANG === "en";
 /* 6 dicembre 2026 · traduzione: T("italiano", "English") dà il testo nella lingua scelta */
 const T = (it, en) => EN ? en : it;
-const ORE = {v: LS0("kairos-ore", "24", ["24", "12"])};
+const ORE = {v: prefDi("ore") || LS0("kairos-ore", "24", PREF.ore)};
 const GIORNI = EN ? ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] : ["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
 const AREA = EN ? {P:"Personal", L:"Work"} : {P:"Personale", L:"Lavoro"};
 const STATI_AZ = EN ? {da_fare:"To do", pianificata:"Scheduled", in_corso:"In progress", in_attesa:"Waiting", bloccata:"Blocked", fatta:"Done", da_ripianificare:"To reschedule", scartata:"Dropped"} : {da_fare:"Da fare", pianificata:"Pianificata", in_corso:"In corso", in_attesa:"In attesa", bloccata:"Bloccata", fatta:"Fatta", da_ripianificare:"Da ripianificare", scartata:"Scartata"};
@@ -7160,9 +7207,9 @@ const phoneMQ = matchMedia("(max-width:720px)");
 // 7 dicembre 2026: come entra ed esce la scheda evento sul telefono. a foglio che sale dal basso · b sale e compare · c si apre dal
 // basso (resta piena: dietro non si vede il calendario) · d nasce dal blocco dell'evento. Si provano con ?eva= (mockup/scheda-evento-animazioni.html)
 const EVA = (v => ["a", "b", "c", "d"].includes(v) ? v : "a")(params.get("eva"));   // scelta: A, il foglio dal basso
-/* 6 dicembre 2026: il tema si sceglie in Impostazioni > Generale: Chiaro, Scuro o Sistema (segue il Mac o il telefono). Vale per questo
+/* 6 dicembre 2026: il tema si sceglie nel Profilo (fino al 26 dicembre in Impostazioni > Generale): Chiaro, Scuro o Sistema (segue il Mac o il telefono). Vale per questo
    dispositivo; ?light=1 resta per le prove */
-const TEMA = {v: (() => { try { return localStorage.getItem("kairos-tema") || "scuro"; } catch (e) { return "scuro"; } })()};
+const TEMA = {v: prefDi("tema") || LS0("kairos-tema", "scuro", PREF.tema)};
 const lightMQ = matchMedia("(prefers-color-scheme: light)");
 const temaLight = () => TEMA.v === "chiaro" || (TEMA.v === "sistema" && lightMQ.matches);
 const state = { view:"mac",   // 3 dicembre 2026: si apre sul Mac; "App telefono" passa al telefono, ricliccando il pulsante acceso si torna al Mac
@@ -7386,6 +7433,17 @@ function goFace(f){
   state.face = f; render(); renderBar();
   const fc = $("#face"); if (fc) { fc.classList.remove("in"); void fc.offsetWidth; fc.classList.add("in"); }
 }
+/* 26 dicembre 2026 (Francesco: «per icone app va bene la tua proposta»): le icone delle altre app nella barra in alto aprono sempre la pagina principale: il Piano,
+   il calendario su oggi (nella vista che usi), in Finance la pagina di «Si apre su». Prima ti riportavano dov'eri, anche dentro Impostazioni.
+   Solo quelle icone: ricaricare, le notifiche e «Calendario» in Azioni restano come sono. Se in Goals hai lasciato a metà un obiettivo nuovo, lo ritrovi lì */
+function casa(f){
+  if (f === "fin") { if (window.KF && KF.casa) KF.casa(); return; }
+  if (flipping) return;   // un secondo clic durante il giro non gira niente: nemmeno la pagina deve cambiare
+  if (f === "cal") { state.calScreen = null; state.anchor = homeAnchor(); state.schFor = null; state.yrJump = true; state.tlNow = true; syncDay(); return; }
+  if (formOpen() && formDirty()) return;
+  if (formOpen()) discardForm();
+  Object.assign(state, {screen: "piano", gopen: false, projOpen: null, addTo: null, dueArch: false, planScroll: null});
+}
 const FIN_KAI = KMARK("kairos", "K");   // 9 dicembre 2026: il sorriso è privato (risorse/personali.json)
 /* 8 dicembre 2026: il 31 senza cornice, solo le cifre come il sorriso (scelta "Media" in mockup/icona-31-spazi.html).
    Alto come il sorriso (circa 12,3 × 11,5 px in barra), tratto 1,6 px. Disegnato a tratto, non scritto col carattere di sistema
@@ -7394,8 +7452,8 @@ const FIN_KAI = KMARK("kairos", "K");   // 9 dicembre 2026: il sorriso è privat
    sinistra e l'asta dell'1 pesa a destra. Prima c'era un quadrato intorno (7 dicembre 2026) */
 const FIN_31 = KMARK("cal31", "31");   // 9 dicembre 2026: privato anche il 31 (risorse/personali.json)
 const FINBTN = () => `<button class="ibtn ntk ntf" data-fin title="${T("Apri Kairos Finance", "Open Kairos Finance")}" aria-label="${T("Apri Kairos Finance", "Open Kairos Finance")}">${KF.ICONA}</button>`;
-const FINHOST = {render: () => render(), face: f => goFace(f), passi: () => histSync(), tema: () => TEMA.v,
-  setTema: k => { if (TEMA.v === k) return; TEMA.v = k; try { localStorage.setItem("kairos-tema", k); } catch (e) {} K.suono.premi(); state.light = temaLight(); renderBar(); render(true); },
+const FINHOST = {render: () => render(), face: f => { casa(f); goFace(f); }, passi: () => histSync(),
+  profilo: () => profiloHtml(), profiloLega: r => profiloLega(r), profiloTit: () => T("Profilo", "Profile"), avatar: px => AVATAR(px),   // 26 dicembre 2026: il Profilo è la stessa pagina nelle tre app
   PANEL: (l, o, px) => PANEL(l, o, px), get FIC() { return FIC; }, KAI: FIN_KAI, CAL31: FIN_31, get PLUS() { return ICO("plus", 22, 2.4); },
   // 10 dicembre 2026: le notifiche di Finance su questo dispositivo (Impostazioni › Notifiche di Finance). az: "on", "off" o niente
   notif(){ const st = PUSH.st;
@@ -7408,7 +7466,7 @@ const FINHOST = {render: () => render(), face: f => goFace(f), passi: () => hist
   notifOn: () => pushOn(), notifOff: () => pushOff(), notifProva: () => pushTest(false)};
 function renderFinFace(){ document.body.classList.toggle("nbar", !phoneMQ.matches); KF.paint($("#face"), FINHOST); }
 window.KAIROS_FIN_READY = () => { if (state.face === "fin") render(); };
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-fin]"); if (b) { e.stopPropagation(); goFace("fin"); } });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-fin]"); if (b) { e.stopPropagation(); casa("fin"); goFace("fin"); } });
 
 /* ================= Guscio ================= */
 /* la riga accanto al titolo (3 dicembre 2026): niente chip, che sembrava un pulsante. B = due righe dietro una linea, C = il dato nel carattere del titolo */
@@ -7525,10 +7583,11 @@ const rotteVive = () => ["L","P"].filter(okArea).flatMap(rotteDi);
 /* il progetto o la Rotta Maggiore aperti, se stanno negli elenchi: allora è accesa la loro riga e non Obiettivi */
 const railOn = () => { if (state.screen !== "obiettivi" || !barraN()) return null;
   const id = state.projOpen; return id && inBarra().includes(id) ? id : null; };
-/* 25 dicembre 2026 (Francesco, barra 2 di mockup/rotte-maggiori.html): una Rotta contiene progetti e non finisce, un progetto ha una consegna. Prima le Rotte,
+/* 25 dicembre 2026 (Francesco, barra 2 di mockup/rotte-maggiori.html): una Rotta contiene progetti e non finisce, un progetto ha una consegna. Dal 26 dicembre 2026
+   prima i Progetti, che hanno una consegna, e sotto le Rotte (Francesco: «progetti in sidebar ha più senso averlo sopra rotte maggiori»; mockup/bacheca-giro-5.html); prima il contrario. Le Rotte
    con l'icona della loro area; sotto ognuna, rientrati, i suoi progetti; in «Progetti» restano quelli per conto loro. A destra il giorno di consegna */
 // 25 dicembre 2026, sera (Francesco: «non ci saranno elementi annidati»): un progetto sta sempre in Progetti, anche se è legato a una Rotta; prima stava rientrato sotto di lei
-const inBarra = () => [...rotteVive(), ...progVivi()].map(x => x.id);
+const inBarra = () => [...progVivi(), ...rotteVive()].map(x => x.id);   // nell'ordine della barra: dice da che parte scorre la pagina
 // una data dei prossimi mesi senza l'anno: nella barra e sulla rotta il posto è poco
 const dBreve = s => { const d = pD(s); return !d ? "" : Math.abs(d - TD) < 300 * 864e5 ? EN ? `${MS3[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MS3[d.getMonth()]}` : showD(s); };
 const haPagina = id => isProj(id) || !!J(id);
@@ -7542,7 +7601,7 @@ function railListe(){
   const el = (k, t, ce, righe) => ce ? `<button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}</button>${righe}` : "";
   const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 18, 1.8)}</span>`, "rot")).join("");
   const prg = milestones.some(m => !m.goal), bol = x => x && `<div class="bol">${x}</div>`;
-  return `<div class="rlist">${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, bol(righeR))}${el("progetti", T("Progetti", "Projects"), prg, bol(progVivi().map(prog).join("")))}</div><hr class="rdiv giu">`;
+  return `<div class="rlist">${el("progetti", T("Progetti", "Projects"), prg, bol(progVivi().map(prog).join("")))}${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, bol(righeR))}</div><hr class="rdiv giu">`;
 }
 function bindRail(){
   const l = $(".rlist"), tip = $("#ktip"); if (tip) tip.hidden = true;
@@ -7656,7 +7715,7 @@ function render(rebuild){
   renderDelAsk();
   renderFuso();
   if (state.toast) $("#face").insertAdjacentHTML("beforeend", `<div class="toast">${esc(state.toast)}</div>`);
-  if (state.gLogin && KG.on) { $("#face").insertAdjacentHTML("beforeend", `<button class="glogin" id="glogin">${ICO("calchk", 16, 1.8)}${T("Collega Google Calendar", "Connect Google Calendar")}</button>`); $("#glogin").onclick = () => KG.login(); }
+  if (state.gLogin && KG.on && !$("#pf-google")) { $("#face").insertAdjacentHTML("beforeend", `<button class="glogin" id="glogin">${ICO("calchk", 16, 1.8)}${T("Collega Google Calendar", "Connect Google Calendar")}</button>`); $("#glogin").onclick = () => KG.login(); }
   if (!$("#ksync")) document.body.insertAdjacentHTML("beforeend", `<i id="ksync" data-s="${window.KAIROS_SYNC || ""}" title="${T("Sincronizzazione", "Sync")}"></i>`);
   urtoScheda();
   drops();
@@ -8003,7 +8062,7 @@ function timeline(d, H, opts={}){
   // Solo quelli da fare (Francesco, 15 dicembre 2026): spuntati spariscono da qui e stanno nell'Archivio di Scadenze; prima restavano barrati
   const kp = (p, m, cls) => `<div class="kprom ${cls}" style="top:${(m - START*60)/60*H}px" title="${esc(p.t)} · ${hhmm(m)}"><span>${ICO("bell", 11, 2)}<b>${hhmm(m)}</b><i>${esc(p.t)}</i></span></div>`;
   const pr = gg.map(g => g.v.length > 1 ? kpAlbero(g) : kp(g.v[0].p, g.v[0].m, g.v[0].late ? "late" : "")).join("");
-  const hrs = opts.labels ? Array.from({length:END-START},(_,i) => `<div class="hr" style="top:${i*H}px"><span>${hhL((START+i)*60)}</span></div>`).join("") : "";
+  const hrs = opts.labels ? Array.from({length:END-START},(_,i) => !i && state.face === "cal" ? "" : `<div class="hr" style="top:${i*H}px"><span>${hhL((START+i)*60)}</span></div>`).join("") : "";
   const fut = gFut.map(f => { const a = A(f.a), c = calOfAction(a), sc = giu(f.s, f.dur);
     return `<div class="ev k cc pianificata" data-fam="${calFam(c)}" style="top:${(f.s-START*60)/60*H + 1}px;height:${alt(f.dur)}px;${sc.st}--c:${calCol(c)}">${evIn(emo(a) + esc(a.t), f.s, f.dur, sc.h)}</div>`; }).join("");
   const now = d === TODAY ? `<div class="now" style="top:${(NOW_MIN-START*60)/60*H}px"></div>${opts.labels && NOWL.v === "notion" ? `<span class="nowp nowpd" style="top:${(NOW_MIN-START*60)/60*H}px">${hhmm(NOW_MIN)}</span>` : ""}` : "";
@@ -8081,7 +8140,7 @@ function MINIM(m){
     const wsh = state.calView === "settimana" && sameD(w, monday(state.anchor));
     wk += `<div class="mmr ${wsh ? "inw" : ""}"><button class="mmwn" data-mmw="${key(w)}" data-tip="${T("Apri la settimana", "Open week")} ${isoWeek(w)}" aria-label="${T("Apri la settimana", "Open week")} ${isoWeek(w)}">${isoWeek(w)}</button>${Array.from({length: 7}, (_, i) => { const d = addD(w, i);
       return `<button class="mmd ${d.getMonth() !== mo ? "out" : ""} ${sameD(d, TD) ? "td" : ""} ${state.calView === "giorno" && sameD(d, state.anchor) ? "sel" : ""}" data-mmd="${key(d)}"><b>${d.getDate()}</b></button>`; }).join("")}</div>`; }
-  return `<div class="mmh"><b>${capM(first)} ${y}</b></div>${rows}<div class="mmv"><div class="mmg">${wk}</div></div>`;   // 8 dicembre 2026: senza frecce, il mese si cambia scorrendo di lato (bindMini1)
+  return `<div class="mmh"><b>${capM(first)} ${y}</b></div><div class="bolm">${rows}<div class="mmv"><div class="mmg">${wk}</div></div></div>`;   // 8 dicembre 2026: senza frecce, il mese si cambia scorrendo di lato (bindMini1)
 }
 const SRCH = (px = 20) => sv('<circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5l4.5 4.5"/>', px);
 const TODAYIC = () => `<span class="todayic2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M3.5 9h17M8 2.8v3.4M16 2.8v3.4"/></svg><b>${TD.getDate()}</b></span>`;
@@ -8202,7 +8261,7 @@ const adRow = (days, cols, lab = true, v0 = 0, v1 = days.length - 1) => {
   return `<div class="wkad sp" style="grid-template-columns:${cols};grid-template-rows:repeat(${N},minmax(var(--ah),auto))">${lab ? ico(`style="grid-row:1/${N + 1}"`) : ""}${days.map((d, k) => `<i class="adsep ${sameD(d, TD) ? "on" : ""} ${isWE(d) ? "we" : ""}" style="grid-row:1/${N + 1};grid-column:${k + o}"></i>`).join("")}${bars.filter(x => x.L < N).map(x => `<div class="adc mul" style="grid-row:${x.L + 1}/${x.L + 2};grid-column:${x.a + o}/${x.b + o + 1}">${adChip(x.e, null, x.a < v0 && x.b >= v0 ? {...x, via: Math.round((v0 - x.a) / (x.b - x.a + 1) * 1000) / 10} : x)}</div>`).join("")}${sing.map((l, k) => l.map((e, i) => posti[k][i] < N ? `<div class="adc" style="grid-row:${posti[k][i] + 1}/${posti[k][i] + 2};grid-column:${k + o}">${adChip(e)}</div>` : "").join("")).join("")}</div>`; };
 /* linea dell'ora come Notion Calendar (prova ?ora=notion): tenue su tutta la settimana, piena sul giorno di oggi, l'ora in una pillola a sinistra */
 const nowWk = (days, H, k) => NOWL.v !== "notion" || !days.some(d => sameD(d, TD)) || NOW_MIN < TL0 * 60 || NOW_MIN > TL1 * 60 ? ""
-  : k === "p" ? `<span class="nowp" style="top:${(NOW_MIN - TL0 * 60) / 60 * H}px">${hhmm(NOW_MIN)}</span>` : `<div class="nowall" style="top:${8 + (NOW_MIN - TL0 * 60) / 60 * H}px"></div>`;
+  : k === "p" ? `<span class="nowp" style="top:${(NOW_MIN - TL0 * 60) / 60 * H}px">${hhmm(NOW_MIN)}</span>` : `<div class="nowall" style="top:${(NOW_MIN - TL0 * 60) / 60 * H}px"></div>`;
 function calWeekBody(){
   const m = wkStart(state.anchor), days = Array.from({length:7}, (_,i) => addD(m, i)), H = Math.max(52, Math.floor((innerHeight - 186 - (days.some(d => adFor(d).length) ? 34 : 0)) / 15)), cols = `52px repeat(7,1fr)`;
   return `<div class="wk" style="--H:${H}px">
@@ -8377,6 +8436,20 @@ function bindMini1(w){ const pop = w.querySelector(".mmpop");
   w.onmouseleave = () => setTimeout(() => { if (w.matches(":hover") || !w.isConnected) return; const a = state.anchor;
     if (m.getFullYear() !== a.getFullYear() || m.getMonth() !== a.getMonth()) { m = new Date(a.getFullYear(), a.getMonth(), 1); pop.innerHTML = MINIM(m); bind(); } }, 220);
 }
+/* 26 dicembre 2026 (Francesco: «quando clicco un occhio sulla sidebar di calendario non si chiude la sidebar»): le barre a scomparsa stanno aperte
+   finché ci sei sopra col mouse, ma ogni clic ridisegna la pagina e il browser si accorge del mouse solo al movimento dopo: la barra spariva da sotto
+   il dito. Quella che era aperta prima del ridisegno resta aperta; dal primo movimento decide di nuovo il mouse */
+function barreAperte(){
+  const sopra = s => !!$("#face")?.querySelector(s);
+  return [[".capp.nb.min > .csb", ".ntsb:hover,.nbedge:not(.r):hover"], [".capp.nb:not(.rs) > .rsb", ".ntrs:hover,.nbedge.r:hover"]]
+    .filter(([b, da]) => { const el = $(b); return el && (el.matches(":hover,.resta") || sopra(da)); }).map(([b]) => b);
+}
+function barreRestano(quali){
+  const els = quali.map(b => $(b)).filter(Boolean); if (!els.length) return;
+  const via = () => { els.forEach(el => el.classList.remove("resta")); removeEventListener("pointermove", via, true); document.documentElement.removeEventListener("mouseleave", via); };
+  els.forEach(el => el.classList.add("resta"));
+  addEventListener("pointermove", via, true); document.documentElement.addEventListener("mouseleave", via);
+}
 function renderCalFace(){
   { const tip = $("#ktip"); if (tip) tip.hidden = true; }   // la riga sotto il mouse viene ridisegnata: l'etichetta non resta appesa (26 dicembre 2026)
   if (baseIdx(state.anchor) >= 0) state.anchor = addD(WEEK0, state.day);
@@ -8386,7 +8459,10 @@ function renderCalFace(){
   const body = v === "programma" ? calSchedule() : v === "mese" ? calMonth() : v === "anno" ? calYear() : ph ? (v === "settimana" ? calPhone3() : calPhoneDay()) : v === "settimana" ? calWeekBody() : calDayBody();
   const tick = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.2 2.2 4.8-5"/></svg>';
   const nCal = id => gevents.filter(e => calOfEvent(e) === id).length + blocks.filter(b => calOfAction(A(b.a)) === id).length;
-  const csbMin = state.csbMin ?? CSB0;
+  /* 26 dicembre 2026 (Francesco, dalla Bacheca): in Impostazioni e nel Profilo la barra di sinistra è aperta, anche se altrove la tieni chiusa, nelle tre app.
+     Se lì la chiudi resta chiusa finché non esci (state.setBarra); uscendo torna com'era: state.csbMin e quello che è salvato non si toccano */
+  if (!state.calScreen) state.setBarra = null; else state.setBarra ??= {aperta: true};
+  const csbMin = state.setBarra && !ph ? !state.setBarra.aperta : state.csbMin ?? CSB0;
   const NB = TBAR.v === "notion" && !ph, sideMin = csbMin && !NB;   // barra alla Notion: la barra laterale chiusa non resta a icone, si apre passandoci sopra
   document.body.classList.toggle("nbar", TBAR.v === "notion" && !ph); document.body.classList.toggle("nowl", NOWL.v === "notion");
   const rip = actions.filter(a => a.stato === "da_ripianificare" && okArea(areaOf(a)));
@@ -8399,13 +8475,14 @@ function renderCalFace(){
       return `<div class="rsi" draggable="true" data-a="${a.id}" data-fam="${calFam(c)}" style="--c:${calCol(c)}"><div class="rt"><b>${emo(a)}${esc(a.t)}</b></div>
         <div class="rm">${dur(a.dur)} · ${esc(lbl)}${a.rip && a.rip.unit ? ICO("rep", 11, 2) : ""}</div>
         <div class="rgo">${sl.map(x => `<button data-rsgo="${a.id}|${x.d}|${x.s}">${whenTxt(x.d, x.s)}</button>`).join("") || `<span class="none">${T("Nessuno spazio libero questa settimana", "No free slot this week")}</span>`}<button data-rsalt="${a.id}">${T("altro momento", "another time")}</button></div></div>`; }).join("") || `<div class="rse">${T("Niente da ripianificare. Tutto ha il suo posto.", "Nothing to reschedule. Everything has its place.")}</div>`}</div></aside>` : "";
-  const side = `<aside class="csb ${sideMin ? "min" : ""}">${sideMin ? "" : `<div class="csbt">Kairos</div>`}<div class="csbh"><button class="ibtn" data-csb title="${sideMin ? T("Mostra i calendari", "Show calendars") : T("Riduci alle icone", "Collapse to icons")}">${PANEL(true, !sideMin, 18)}</button><div class="mmw"><button class="ibtn" data-mmb aria-label="${T("Il mese in breve", "Month at a glance")}">${TODAYIC()}</button><div class="pmenu mmpop">${MINIM(state.anchor)}</div></div></div>${NB ? `<div class="mmw mmin"><div class="mmpop">${MINIM(state.anchor)}</div></div>` : ""}<div class="csbs">${[["L",T("Lavoro", "Work")],["P",T("Personale", "Personal")]].map(([f,l]) => `<div class="cgrp"><h4>${l}</h4>${GCALS.filter(c => c.fam === f).map(c => { const off = state.calHide && state.calHide[c.id], n = nCal(c.id);
-    return `<button class="crow ${off ? "off" : ""}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" data-tip="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div>`).join("")}${csbMin ? "" : `<div class="cbrd"><h4>${T("Calendari condivisi", "Shared calendars")}</h4><div class="pills"><button data-brd="miei" class="${state.board !== "tutto" ? "on" : ""}" data-tip="${T("Solo gli eventi dove ci sei tu", "Only events you're in")}">${T("Solo i miei", "Only mine")}</button><button data-brd="tutto" class="${state.board === "tutto" ? "on" : ""}" data-tip="${T("Anche quelli senza di te, in trasparenza", "Also those without you, faded")}">${T("Tutto", "All")}</button></div></div>`}</div><div class="csbf"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(20)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
+  const side = `<aside class="csb ${sideMin ? "min" : ""}">${sideMin ? "" : `<div class="csbt">Kairos</div>`}<div class="csbh"><button class="ibtn" data-csb title="${sideMin ? T("Mostra i calendari", "Show calendars") : T("Riduci alle icone", "Collapse to icons")}">${PANEL(true, !sideMin, 18)}</button><div class="mmw"><button class="ibtn" data-mmb aria-label="${T("Il mese in breve", "Month at a glance")}">${TODAYIC()}</button><div class="pmenu mmpop">${MINIM(state.anchor)}</div></div></div>${NB ? `<div class="mmw mmin"><div class="mmpop">${MINIM(state.anchor)}</div></div>` : ""}<div class="csbs">${[["L",T("Lavoro", "Work")],["P",T("Personale", "Personal")]].map(([f,l]) => `<div class="cgrp"><h4>${l}</h4><div class="bolc">${GCALS.filter(c => c.fam === f).map(c => { const off = state.calHide && state.calHide[c.id], n = nCal(c.id);
+    return `<button class="crow ${off ? "off" : ""}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" data-tip="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div></div>`).join("")}${csbMin ? "" : `<div class="cbrd"><h4>${T("Calendari condivisi", "Shared calendars")}</h4><div class="pills"><button data-brd="miei" class="${state.board !== "tutto" ? "on" : ""}" data-tip="${T("Solo gli eventi dove ci sei tu", "Only events you're in")}">${T("Solo i miei", "Only mine")}</button><button data-brd="tutto" class="${state.board === "tutto" ? "on" : ""}" data-tip="${T("Anche quelli senza di te, in trasparenza", "Also those without you, faded")}">${T("Tutto", "All")}</button></div></div>`}</div><div class="csbf"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(20)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
   const rsbBtn = !ph && !rsbOpen ? `<button class="ibtn rsbo" data-rsb title="${T("Da ripianificare", "To reschedule")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>` : "";
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
   const ntk = `<button class="ibtn ntk" data-flip title="${T("Apri Kairos Goals", "Open Kairos Goals")}" aria-label="${T("Apri Kairos Goals", "Open Kairos Goals")}">${FIN_KAI}</button>${FINBTN()}`;
   const ntb = NB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-csb title="${csbMin ? T("Tienila aperta", "Keep it open") : T("Chiudi la barra", "Close the sidebar")}" aria-label="${T("Barra dei calendari", "Calendars sidebar")}">${PANEL(true, !csbMin, 18)}</button>${ntk}<span class="sp"></span>${state.calScreen ? "" : `${NTSQ()}${CVSEL(v)}<span class="nav3 ${NAVST.v}"><button class="ibtn oggi" data-nav="0" title="${T("Torna a oggi", "Back to today")}">${T("Oggi", "Today")}</button></span>${ntrs}`}</div>` : "";   // 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo neanche il pulsante e il bordo di «Da ripianificare»; state.rsbOpen non si tocca
+  const aperte = ph ? [] : barreAperte();
   $("#face").innerHTML = `<div class="capp ${state.tint?"tinted":""} ${csbMin ? "min" : ""} ${rsbOpen ? "rs" : ""} ${NB ? "nb" : ""}">${ntb}${side}${NB && csbMin ? `<span class="nbedge"></span>` : ""}${NB && !rsbOpen && !state.calScreen ? `<span class="nbedge r"></span>` : ""}<div class="cmain">
     <header class="top"><h1>${calTitle()}</h1>${chip}<span class="sp"></span>
       ${NB ? "" : ph ? `${state.cbar === "c" ? `<button class="ibtn todayic" data-nav="0" title="${T("Oggi", "Today")}" aria-label="${T("Torna a oggi", "Back to today")}">${TODAYIC()}</button>` : ""}<button class="ibtn csb2 csrch" data-csearch title="${T("Cerca", "Search")}" aria-label="${T("Cerca", "Search")}">${SRCH(25)}</button><button class="ibtn csb2" data-cset title="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 20, 1.7)}</button>`
@@ -8422,18 +8499,24 @@ function renderCalFace(){
           ${rip.map(a => { const [, lbl] = linkOf(a), sl = slotsFor(a).slice(0, 3), c = calOfAction(a);
             return `<div class="rsi" data-a="${a.id}" data-fam="${calFam(c)}" style="--c:${calCol(c)}"><b>${emo(a)}${esc(a.t)}</b><small>${dur(a.dur)} · ${esc(lbl)}</small><div class="rgo">${sl.map(x => `<button data-rsgo="${a.id}|${x.d}|${x.s}">${whenTxt(x.d, x.s)}</button>`).join("") || `<span class="none">${T("Nessuno spazio libero questa settimana", "No free slot this week")}</span>`}<button data-rsalt="${a.id}">${T("altro momento", "another time")}</button></div></div>`; }).join("") || `<p class="riph">${T("Niente da ripianificare. Tutto ha il suo posto.", "Nothing to reschedule. Everything has its place.")}</p>`}</div>` : ""}` : ""}
     ${ph && state.csearch ? `<div class="cspg"><div class="cshd"><button class="ibtn" data-csx aria-label="${T("Chiudi la ricerca", "Close search")}">${ICO("al", 18, 1.9)}</button><input id="csq" class="csq" placeholder="${T("Cerca negli appuntamenti", "Search events")}" autocomplete="off"></div><div class="csr" id="csr"></div></div>` : ""}</div>${rsb}</div>`;
+  barreRestano(aperte);
   bindMini();
   $$("[data-calset]").forEach(b => b.onclick = () => { const k = b.dataset.calset; state.calScreen = state.calScreen === k ? null : k; clearPops(); render(); });
   if (state.calScreen) {   // impostazioni e profilo (anche sul telefono, dall'avatar in alto a destra) prendono il posto del calendario; la barra dei calendari resta
     const cm = $(".capp > .cmain"); cm.innerHTML = `<main id="main"></main>`; $(".capp").classList.remove("rs"); $(".capp > .rsb")?.remove();
     (state.calScreen === "profilo" ? renderProfile : renderSettings)();
-    const cb = $("[data-csb]"); if (cb) cb.onclick = () => { state.csbMin = !csbMin; try { localStorage.setItem("kairos-csb2", state.csbMin ? "closed" : "open"); } catch (e) {} render(); };
+    $$("[data-calback]").forEach(b => b.onclick = () => { state.calScreen = null; render(); });
+    const cb = $("[data-csb]"); if (cb) cb.onclick = () => { state.setBarra.aperta = csbMin; render(); };
     $$("[data-calh]").forEach(b => b.onclick = () => { state.calHide = state.calHide || {}; const k = b.dataset.calh; state.calHide[k] = !state.calHide[k]; saveSets(); render(); });
+    /* 26 dicembre 2026 (Francesco: «dalle pagine profilo e impostazioni in calendario non funziona il click sulla shortcut di kairos goals»): qui si esce
+       prima delle righe che collegano la barra in alto e quella dei calendari, quindi Goals e «Solo i miei · Tutto» si collegano anche qui */
+    $$("[data-flip]").forEach(b => b.onclick = () => { casa(state.face === "cal" ? "kai" : "cal"); flip(); });
+    $$(".csb [data-brd]").forEach(b => b.onclick = () => { state.board = b.dataset.brd; try { localStorage.setItem("kairos-brd", state.board); } catch (e) {} render(); });
     bindCommon(); return; }
   const keep = (sel, k) => { const el = $(sel); if (el) { el.scrollTop = state[k] || 0; el.onscroll = () => { state[k] = el.scrollTop; }; } };
   keep(".csbs", "csbScroll"); keep(".rsb", "rsbScroll");
   $$("[data-brd]").forEach(b => b.onclick = () => { state.board = b.dataset.brd; try { localStorage.setItem("kairos-brd", state.board); } catch (e) {} render(); });
-  $$("[data-flip]").forEach(b => b.onclick = () => flip());
+  $$("[data-flip]").forEach(b => b.onclick = () => { casa(state.face === "cal" ? "kai" : "cal"); flip(); });
   $$("[data-rsb]").forEach(b => b.onclick = () => { state.rsbOpen = !rsbOpen; try { localStorage.setItem("kairos-rsb", state.rsbOpen ? "open" : "closed"); } catch (e) {} render(); });
   $$("[data-rsalt]").forEach(b => b.onclick = e => { e.stopPropagation(); whenPicker(A(b.dataset.rsalt), b.closest(".rsi")); });
   $$("[data-rsgo]").forEach(b => b.onclick = e => { e.stopPropagation(); const [id, d, s] = b.dataset.rsgo.split("|"), a = A(id), row = b.closest(".rsi");
@@ -9313,8 +9396,16 @@ function renderKaiFace(){
   /* 25 dicembre 2026 (Francesco: «non ha senso che esista il calendario a lato destro o il filtro tutto»): lo stesso dentro un progetto o una
      Rotta Maggiore. Le azioni di un progetto si mettono in calendario da Azioni */
   const sola = ["impostazioni", "profilo"].includes(state.screen) || !!projPage;
-  const withDay = !withDet && !sola && (KNB || state.screen === "piano") && !!state.right;
-  const ksbOpen = state.ksbOpen ?? LS("kairos-ksb", "open") === "open";
+  /* 26 dicembre 2026 (Francesco: «in pagina promemoria la pagina potrebbe essere direttamente con le sidebar attive»): entrando in Promemoria le due
+     barre sono aperte, anche se altrove le tieni chiuse. Se lì ne chiudi una resta chiusa finché non esci; uscendo tornano com'erano (state.ksbOpen e
+     state.right non si toccano). Sotto i 1.100 px non c'è posto per tutte e due: resta come altrove.
+     Lo stesso per la barra di sinistra in Impostazioni e nel Profilo (stesso giorno, dalla Bacheca), a ogni larghezza; lì la giornata non c'è */
+  const prDove = state.screen === "promemoria" ? "pr" : ["impostazioni", "profilo"].includes(state.screen) ? "set" : null;
+  if (state.prBarre?.dove !== prDove) state.prBarre = null;
+  if (!state.prBarre && KNB && prDove && (prDove === "set" || innerWidth >= 1100)) state.prBarre = {dove: prDove, sin: true, des: true};
+  const prB = state.prBarre;
+  const withDay = !withDet && !sola && (KNB || state.screen === "piano") && !!(prB ? prB.des : state.right);
+  const ksbOpen = prB ? prB.sin : state.ksbOpen ?? LS("kairos-ksb", "open") === "open";
   const nl = l => KNB ? `<span class="nl">${l}</span>` : "";
   /* 5 dicembre 2026: l'icona del Calendario ridotta all'essenziale, la cornice del foglio senza fascia col 31 centrato a occhio;
      stessa larghezza, tratto e angoli dell'icona della barra laterale, così hanno lo stesso peso */
@@ -9337,9 +9428,9 @@ function renderKaiFace(){
   bindCommon();
   if (KNB) {
     bindRail();
-    $$("[data-flip]").forEach(b => b.onclick = () => flip());
-    const ks = $("[data-ksb]"); if (ks) ks.onclick = () => { state.ksbOpen = !ksbOpen; try { localStorage.setItem("kairos-ksb", state.ksbOpen ? "open" : "closed"); } catch (e) {} render(); };
-    const kd = $("[data-kday]"); if (kd) kd.onclick = () => { state.right = !withDay; render(); };
+    $$("[data-flip]").forEach(b => b.onclick = () => { casa(state.face === "cal" ? "kai" : "cal"); flip(); });
+    const ks = $("[data-ksb]"); if (ks) ks.onclick = () => { if (prB) { prB.sin = !ksbOpen; return render(); } state.ksbOpen = !ksbOpen; try { localStorage.setItem("kairos-ksb", state.ksbOpen ? "open" : "closed"); } catch (e) {} render(); };
+    const kd = $("[data-kday]"); if (kd) kd.onclick = () => { if (prB) prB.des = !withDay; else state.right = !withDay; render(); };
   }
 }
 /* Il pannello si apre accanto al riquadro scelto, dal lato dove c'è più spazio, a 12 px dal suo
@@ -10387,10 +10478,12 @@ const MEINI = n => ([...n][0] || "").toUpperCase();   // la lettera al posto del
 const fotoMia = () => { const f = (KD.impostazioni || {}).foto; return typeof f === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f) ? f : ""; };
 const AVATAR = px => { const src = fotoMia() || ME.foto; return `<span class="avt" style="width:${px}px;height:${px}px;font-size:${Math.round(px * .44)}px"><b>${esc(MEINI(ME.nome))}</b>${src ? `<img src="${src}" alt="">` : ""}</span>`; };
 const TSEL = {v: params.get("tsel") === "pill" ? "pill" : "card"};   // scelta il 6 dicembre: A con le anteprime
-/* 6 dicembre 2026: la testata di Impostazioni e Profilo, il titolo e sotto le schede. 25 dicembre 2026 (Francesco: «i ritorni indietro li toglierei tutti»,
-   poi «la togli, perché tanto il tornare indietro è sempre un'azione fattibile»): niente «← Calendario», né sul Mac né sul telefono. Si torna col gesto o il
-   tasto Indietro, trascinando la pagina verso destra (swipeBack); sul Mac con Esc, l'ingranaggio della barra o un giorno del mese piccolo */
-const setHead = (t, tabs = "") => `<header class="top shtop"><div class="shd"><h1>${t}</h1>${tabs}</div></header>`;
+/* 6 dicembre 2026: la testata di Impostazioni e Profilo, il titolo e sotto le schede. Il 25 dicembre i ritorni indietro sono stati tolti tutti; il 26 «← Calendario»
+   è tornato sul Mac, com'era (Francesco: «il torna indietro in tasto un po' manca perché non esistono altri tasti da cliccare in sidebar», poi «calendario in cima
+   lo devi fare com'era una volta»; mockup/bacheca-giro-5.html). In Goals no: la sua barra ha le altre pagine. Sul telefono no: si torna col gesto o il tasto
+   Indietro, o trascinando la pagina verso destra (swipeBack) */
+const calBack = () => state.face === "cal" && !phoneMQ.matches ? `<button class="cback" data-calback>${ICO("al", 18, 2)}${T("Calendario", "Calendar")}</button>` : "";
+const setHead = (t, tabs = "") => `<header class="top shtop"><div class="shd">${calBack()}<h1>${t}</h1>${tabs}</div></header>`;
 /* 6 dicembre 2026: ogni cosa aperta "sopra" è un passo nella cronologia, così il gesto Indietro di Android (dal bordo destro o sinistro
    verso il centro) e il tasto Indietro chiudono quella in cima invece di uscire dall'app.
    Calendario: Impostazioni e Profilo (anche sul Mac); sul telefono anche la scheda dell'evento, la ricerca, i fogli Vista e Da ripianificare.
@@ -10486,31 +10579,62 @@ function fotoTrascina(e){
   clearTimeout(FOTOD.t); FOTOD.t = setTimeout(fine, 400);   // dragover arriva di continuo: se smette, il file è uscito dalla finestra
 }
 ["dragover", "drop"].forEach(k => document.addEventListener(k, fotoTrascina));
-/* Profilo: foto, nome, account (3 dicembre 2026). 25 dicembre 2026 (Francesco: «google account collegato: personale e lavoro non ha senso metti solo che è
+/* 26 dicembre 2026 (Francesco: «profilo rimane profilo», «le cose che ci sono in profilo devono valere per tutte le app»; C di mockup/profilo-comune.html): nel
+   Profilo quello che vale ovunque, cioè foto, nome, tema, lingua, ore, fuso, il silenzio della notte e Google. È la stessa pagina nelle tre app: la compone
+   profiloHtml e la collega profiloLega, che riceve la pagina dove cercare (Finance la chiede da FINHOST, vedi vProf in finanza.js).
+   La foto si toglie passandoci sopra; dove si tocca col dito c'è una crocetta sul bordo. «Annulla» la rimette, per 12 secondi.
+   Profilo: foto, nome, account (3 dicembre 2026). 25 dicembre 2026 (Francesco: «google account collegato: personale e lavoro non ha senso metti solo che è
    collegato google»): una riga sola, che dice lo stato vero; prima erano due e dicevano sempre «collegato» */
-function renderProfile(){
-  const info = (l, v, d) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><em>${v}</em></div>`;
-  $("#main").innerHTML = `${setHead(T("Profilo", "Profile"))}<div class="scroll"><div class="sset">
-    <div class="prof">${AVATAR(76)}<input type="file" accept="image/*" id="pf-file" hidden>
-      <div class="pt"><b>${esc(ME.nome)}</b><small>Kairos · ${T("solo per te", "just for you")}</small><div class="pfb"><button class="pdrop" id="pf-scegli">${ICO("cam", 16, 1.8)}<span>${fotoInvito()}</span></button>${fotoMia() ? `<button class="btn ann" id="pf-via">${T("Togli", "Remove")}</button>` : ""}</div></div></div>
+const fotoDito = () => phoneMQ.matches || !matchMedia("(hover:hover)").matches;
+let fotoPrima = null;   // la foto appena tolta, finché si può rimettere
+function fotoTogli(){ fotoPrima = {foto: fotoMia()}; clearTimeout(fotoTogli.t); fotoTogli.t = setTimeout(() => { fotoPrima = null; $$(".prof .pvia").forEach(x => x.remove()); }, 12000); salvaFoto(""); }
+const temaRiga = () => {
+  const TEMI = [["chiaro", T("Chiaro", "Light")], ["scuro", T("Scuro", "Dark")], ["sistema", T("Sistema", "System")]], sub = TEMA.v === "sistema" ? T("Segue il Mac o il telefono: chiaro o scuro come lui", "Follows your Mac or phone: light or dark to match") : "";
+  return `<div class="srow scol"><span><b>${T("Tema", "Theme")}</b>${sub ? `<small>${sub}</small>` : ""}</span><div class="tcards">${TEMI.map(([k, l]) => `<button data-tema="${k}" class="tcard ${TEMA.v === k ? "on" : ""}" aria-pressed="${TEMA.v === k}"><span class="tprev">${k === "sistema" ? `<span class="tpl l"></span><span class="tpl d half"></span>` : `<span class="tpl ${k === "chiaro" ? "l" : "d"}"></span>`}</span><b>${l}</b></button>`).join("")}</div></div>`; };
+/* il titolo e la riga che porta alle Impostazioni dicono di quale app sono (Francesco, 26 dicembre 2026) */
+const impoTit = f => (n => EN ? `${n} settings` : `Impostazioni di\u00a0${n}`)(APPNOME[f].replace(" ", "\u00a0"));   // se va su due righe, si spezza dopo «Impostazioni»
+function profiloHtml(){
+  const f = state.face, riga = (l, d, ctl) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><div class="sctl">${ctl}</div></div>`;
+  const apri = f === "cal" ? ["data-goset", T("Settimana, calendari, notifiche e suoni", "Week, calendars, notifications and sounds")] : f === "fin" ? ['data-s="set"', T("Cifre, attività, notifiche e dati", "Figures, business, notifications and data")] : null;
+  return `<div class="prof ${fotoDito() ? "dito" : ""}"><div class="pav">${AVATAR(76)}${fotoMia() ? `<button class="pto" id="pf-via" aria-label="${T("Togli la foto", "Remove the photo")}"><span>${fotoDito() ? `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>` : T("Togli", "Remove")}</span></button>` : ""}</div><input type="file" accept="image/*" id="pf-file" hidden>
+      <div class="pt"><div class="pno"><b>${esc(ME.nome)}</b>${fotoPrima && !fotoMia() ? `<span class="pvia" role="status">${T("Foto tolta", "Photo removed")}<button id="pf-rimetti">${T("Annulla", "Undo")}</button></span>` : ""}</div><button class="pdrop" id="pf-scegli">${ICO("cam", 16, 1.8)}<span>${fotoInvito()}</span></button></div></div>
     <div class="sgh">${T("Tu", "You")}</div><div class="sgrp">
-      <div class="srow"><span><b>${T("Nome", "Name")}</b></span><span class="sctl"><input class="fi" id="pf-nome" value="${esc(ME.nome)}" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${T("Nome", "Name")}"></span></div>
-      <div class="srow"><span><b>${T("Lingua", "Language")}</b><small>${T("Di questa app, su questo dispositivo", "For this app, on this device")}</small></span><span class="sctl">${linguaScelta()}</span></div>
+      ${riga(T("Nome", "Name"), "", `<input class="fi" id="pf-nome" value="${esc(ME.nome)}" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="${T("Nome", "Name")}">`)}
+    </div>
+    <div class="sgh">${T("Aspetto", "Appearance")}</div><div class="sgrp">${temaRiga()}</div>
+    <div class="sgh">${T("Lingua e ore", "Language and time")}</div><div class="sgrp">
+      ${riga(T("Lingua", "Language"), T("Finance per ora resta in italiano", "Finance stays in Italian for now"), linguaScelta())}
+      ${riga(T("Ore", "Time format"), ORE.v === "12" ? "9:30 PM" : "21:30", `<div class="pills">${[["24", T("24 ore", "24-hour")], ["12", "AM/PM"]].map(([x, l]) => `<button data-sore="${x}" class="${ORE.v === x ? "on" : ""}">${l}</button>`).join("")}</div>`)}
       ${fusoRiga()}
+      ${riga(T("Di notte niente", "Nothing at night"), T("Nessuna notifica, da tutte le app", "No notifications, from any app"), `<input type="checkbox" class="stog" id="nt-si" ${NOT.silenzio.on ? "checked" : ""} aria-label="${T("Di notte niente", "Nothing at night")}">${OREF("nt-sda", NOT.silenzio.da, "fi t")}<span class="sto">–</span>${OREF("nt-sa", NOT.silenzio.a, "fi t")}`)}
     </div>
     <div class="sgh">Account</div><div class="sgrp">
-      ${info("Google", state.gLogin ? T("da ricollegare", "reconnect needed") : KG.on ? T("collegato", "connected") : T("non collegato", "not connected"))}
-    </div>${state.face === "cal" && phoneMQ.matches ? `<div class="sgh">Kairos</div><div class="sgrp"><button class="srow sgo" data-goset><span><b>${T("Impostazioni", "Settings")}</b><small>${T("Calendari, giorni e orari", "Calendars, days and hours")}</small></span>${ICO("chev", 16, 2)}</button></div>` : ""}</div></div>`;
-  const f = $("#pf-file"), sc = $("#pf-scegli"); if (sc) sc.onclick = () => f.click();
-  if (f) f.onchange = async () => { const x = f.files && f.files[0]; if (x && !await prendiFoto(x)) f.value = ""; };
-  fusoLega(); linguaLega();
+      ${riga("Google", T("Per gli eventi del Calendario e i blocchi di Goals", "For Calendar events and Goals blocks"), `<em>${state.gLogin ? T("da ricollegare", "reconnect needed") : KG.on ? T("collegato", "connected") : T("non collegato", "not connected")}</em>${state.gLogin && KG.on ? `<button class="btn" id="pf-google">${T("Ricollega", "Reconnect")}</button>` : ""}`)}
+    </div>${apri && phoneMQ.matches ? `<div class="sgh">${APPNOME[f]}</div><div class="sgrp"><button class="srow sgo" ${apri[0]}><span><b>${impoTit(f)}</b><small>${apri[1]}</small></span>${ICO("chev", 16, 2)}</button></div>` : ""}`;
+}
+function profiloLega(r){
+  const q = s => r.querySelector(s), qq = s => r.querySelectorAll(s);
+  const f = q("#pf-file"); q("#pf-scegli").onclick = () => f.click();
+  f.onchange = async () => { const x = f.files && f.files[0]; if (x && !await prendiFoto(x)) f.value = ""; };
   /* il nome: Invio o un clic fuori lo salva, Esc rimette quello di prima; vuoto non vale. Niente render: chi clicca su altro mentre scrive non perde il clic */
-  const fn = $("#pf-nome"), nomeVedi = n => { const t = $("#main .prof .pt > b"); if (t) t.textContent = n; $$(".avt > b").forEach(b => b.textContent = MEINI(n)); };
-  if (fn) { fn.oninput = () => nomeVedi(fn.value.trim() || ME.nome);
-    fn.onchange = () => { const n = fn.value.trim().slice(0, 40).trim(); if (n && n !== ME.nome) { KD.impostazioni = {...(KD.impostazioni || {}), nome: n}; saveSoon(); K.suono.scelta(1, 1.3); } fn.value = ME.nome; nomeVedi(ME.nome); };
-    fn.onkeydown = e => { if (e.isComposing) return; if (e.key === "Enter") { e.preventDefault(); fn.blur(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fn.value = ME.nome; nomeVedi(ME.nome); fn.blur(); } }; }
-  const fv = $("#pf-via"); if (fv) fv.onclick = () => { K.suono.premi(); salvaFoto(""); };
-  bindSetNav();
+  const fn = q("#pf-nome"), nomeVedi = n => { const t = q(".prof .pno > b"); if (t) t.textContent = n; $$(".avt > b").forEach(b => b.textContent = MEINI(n)); };
+  fn.oninput = () => nomeVedi(fn.value.trim() || ME.nome);
+  fn.onchange = () => { const n = fn.value.trim().slice(0, 40).trim(); if (n && n !== ME.nome) { KD.impostazioni = {...(KD.impostazioni || {}), nome: n}; saveSoon(); K.suono.scelta(1, 1.3); } fn.value = ME.nome; nomeVedi(ME.nome); };
+  fn.onkeydown = e => { if (e.isComposing) return; if (e.key === "Enter") { e.preventDefault(); fn.blur(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fn.value = ME.nome; nomeVedi(ME.nome); fn.blur(); } };
+  const fv = q("#pf-via"); if (fv) fv.onclick = () => { K.suono.premi(); fotoTogli(); };
+  const fr = q("#pf-rimetti"); if (fr) fr.onclick = () => { const p = fotoPrima; fotoPrima = null; K.suono.premi(); if (p) salvaFoto(p.foto); };
+  // quella già accesa, se nei dati non c'è ancora, si segna: così la prendono anche le altre app
+  qq("[data-tema]").forEach(b => b.onclick = () => { const k = b.dataset.tema, era = TEMA.v; if (prefDi("tema") !== k) prefMetti("tema", k); if (era === k) return;
+    TEMA.v = k; K.suono.premi(); state.light = temaLight(); renderBar(); render(true); });
+  qq("[data-sore]").forEach(b => b.onclick = () => { const k = b.dataset.sore, era = ORE.v; if (prefDi("ore") !== k) prefMetti("ore", k); if (era === k) return; ORE.v = k; K.suono.scelta(1, 2); render(); });
+  linguaLega(r); fusoLega();
+  const si = q("#nt-si"); si.onchange = () => { NOT.silenzio = {...NOT.silenzio, on: si.checked}; pushPrefs(); saveSoon(); };
+  [["nt-sda", "da"], ["nt-sa", "a"]].forEach(([id, k]) => { const el = q("#" + id); if (el) el.onchange = () => { if (el.value) { NOT.silenzio = {...NOT.silenzio, [k]: el.value}; pushPrefs(); saveSoon(); } }; });
+  const gg = q("#pf-google"); if (gg) gg.onclick = () => KG.login();
+}
+function renderProfile(){
+  $("#main").innerHTML = `${setHead(T("Profilo", "Profile"))}<div class="scroll"><div class="sset">${profiloHtml()}</div></div>`;
+  profiloLega($("#main")); bindSetNav();
 }
 /* Impostazioni divise in due (3 dicembre 2026): Obiettivi e Calendario, come le due facce. Si apre sulla faccia da cui arrivi.
    Tolti Riduci movimento e Tipografia (cose interne) e il rimando al Profilo (c'è l'avatar). */
@@ -10630,13 +10754,16 @@ const fusoGmt = z => { const m = fusoMin(z), a = Math.abs(m); return `GMT${m < 0
 /* Parigi e Roma segnano la stessa ora tutto l'anno: non c'è niente da chiedere */
 const fusoUguale = (a, b) => a === b || [0, 91, 182, 273].every(g => fusoMin(a, Date.now() + g * 864e5) === fusoMin(b, Date.now() + g * 864e5));
 function fusoMetti(z){ if (!fusoVale(z)) return; KD.impostazioni = {...(KD.impostazioni || {}), fuso: z}; try { localStorage.removeItem("kairos-fuso-resta"); } catch (e) {} saveSoon(); pushPrefs(true); render(); }
-/* la lingua: la stessa scelta in Impostazioni › Generale e, dal 25 dicembre 2026, nel Profilo. Vale su questo dispositivo, in questa app: la pagina riparte con ricarica(), che prima
+/* la lingua, nel Profilo. Dal 26 dicembre 2026 vale per tutte le app e tutti i dispositivi (prefMetti), prima solo per quell'app lì: la pagina riparte con ricarica(), che prima
    salva: con location.reload() una cosa cambiata un attimo prima (il nome, per esempio) andava persa */
-const linguaScelta = () => `<div class="pills">${[["it", "Italiano"], ["en", "English"]].map(([x, l]) => `<button data-slang="${x}" class="${LANG === x ? "on" : ""}">${l}</button>`).join("")}</div>`;
-const linguaLega = () => $$("#main [data-slang]").forEach(b => b.onclick = () => { if (ricaricando || b.dataset.slang === LANG) return; try { localStorage.setItem("kairos-lingua", b.dataset.slang); } catch (e) {}
-  $$("#main [data-slang]").forEach(x => x.classList.toggle("on", x === b)); ricarica(); });
-/* la riga del Profilo; sul telefono sta anche in Impostazioni › Generale (Francesco, 25 dicembre 2026: «manca il fuso orario da mobile»): nel Calendario del telefono al Profilo non si arriva */
-const fusoRiga = () => `<div class="srow"><span><b>${T("Fuso orario", "Time zone")}</b><small>${T("Per promemoria, silenzio della notte e riepiloghi, su tutti i dispositivi", "For reminders, quiet hours and summaries, on all your devices")}${fusoUguale(fusoQui(), fusoMio()) ? "" : T(`. Questo dispositivo segna l'ora di ${esc(fusoNome(fusoQui()))}`, `. This device is on ${esc(fusoNome(fusoQui()))} time`)}</small></span><span class="sctl"><select class="fi" id="pf-fuso" aria-label="${T("Fuso orario", "Time zone")}">${[...new Set([...FUSI.map(x => x[0]), fusoMio(), fusoQui()])].filter(fusoVale).map(z => [z, fusoMin(z)]).sort((x, y) => x[1] - y[1]).map(([z]) => `<option value="${esc(z)}" ${z === fusoMio() ? "selected" : ""}>${esc(fusoNome(z))} · ${fusoGmt(z)}</option>`).join("")}</select></span></div>`;
+let linguaNuova = null;   // 26 dicembre 2026: scelta, mentre il selettore scorre e prima che la pagina riparta (KLIN, in cima)
+const linguaScelta = () => `<div class="pills">${[["it", "Italiano"], ["en", "English"]].map(([x, l]) => `<button data-slang="${x}" class="${(linguaNuova || LANG) === x ? "on" : ""}">${l}</button>`).join("")}</div>`;
+const linguaLega = r => r.querySelectorAll("[data-slang]").forEach(b => b.onclick = () => { const l = b.dataset.slang; if (ricaricando || linguaNuova) return;
+  if (prefDi("lingua") !== l) prefMetti("lingua", l); if (l === LANG) return; linguaNuova = l;
+  render();   // il selettore scorre da una lingua all'altra (drops)
+  setTimeout(() => KLIN.apri(linguaNuova === "en"), 380); setTimeout(() => { KLIN.segna(); ricarica(); }, 1500); });
+/* la riga del fuso, nel Profilo (26 dicembre 2026: prima anche in Impostazioni › Generale, che non c'è più) */
+const fusoRiga = () => `<div class="srow"><span><b>${T("Fuso orario", "Time zone")}</b><small>${T("Per promemoria, notte e riepiloghi", "For reminders, nights and summaries")}${fusoUguale(fusoQui(), fusoMio()) ? "" : T(`. Questo dispositivo segna l'ora di ${esc(fusoNome(fusoQui()))}`, `. This device is on ${esc(fusoNome(fusoQui()))} time`)}</small></span><span class="sctl"><select class="fi" id="pf-fuso" aria-label="${T("Fuso orario", "Time zone")}">${[...new Set([...FUSI.map(x => x[0]), fusoMio(), fusoQui()])].filter(fusoVale).map(z => [z, fusoMin(z)]).sort((x, y) => x[1] - y[1]).map(([z]) => `<option value="${esc(z)}" ${z === fusoMio() ? "selected" : ""}>${esc(z === "America/Mexico_City" && !EN ? "Messico" : fusoNome(z))} · ${fusoGmt(z)}</option>`).join("")}</select></span></div>`;   // «Città del Messico» non ci sta nel campo
 const fusoLega = () => { const fz = $("#pf-fuso"); if (fz) fz.onchange = () => { K.suono.scelta(1, 1.3); fusoMetti(fz.value); }; };
 function fusoChiedi(){
   const qui = fusoQui(), mio = fusoMio(); if (EMBED || document.hidden || state.fusoAsk || fusoUguale(qui, mio)) return;
@@ -10656,8 +10783,6 @@ function renderFuso(){
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(fusoChiedi, 1200); }); setTimeout(fusoChiedi, 3000);
 document.addEventListener("keydown", e => { if (e.key !== "Escape" || !state.fusoAsk) return; e.preventDefault(); e.stopImmediatePropagation(); fusoChiudi(true); }, true);
-window.KAIROS_NOME = () => ME.nome;   // per la barra e il Profilo di Finance
-window.KAIROS_FUSO = () => `${fusoNome(fusoMio())} · ${fusoGmt(fusoMio())}`;   // per il Profilo di Finance
 /* il momento di un "Ricordamelo": con l'ora, tot minuti prima; senza, alle 9:00 del giorno stesso o di qualche giorno prima */
 function remAt(a){
   if (!a.rem || !a.due) return null; const d = dueDate(a.due); if (!d) return null;
@@ -10707,7 +10832,9 @@ const GSET = ["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","
 /* 14 dicembre 2026: la Revisione nomina il giorno scelto in Impostazioni (0 = lunedì … 6 = domenica), non sempre «domenica»: la scheda
    («Il venerdì»), l'intestazione («Venerdì 18 dicembre») e la Casa del telefono («la sera e il venerdì»), come già la notifica */
 const revDay = () => { const i = GSET.indexOf(SETS.revisione); return i < 0 ? 6 : i; };
-const STABS = [["gen", T("Generale", "General")], ["obi", T("Obiettivi", "Goals")], ["cal", T("Calendario", "Calendar")], ["not", T("Notifiche", "Notifications")], ["snd", T("Suoni", "Sounds")]];
+/* 26 dicembre 2026 (Francesco: «dentro impostazioni ci sono solo le impostazioni relative a quell'app», e la prima scheda «generale»): in Goals la stagione e l'orario
+   di lavoro, nel Calendario la settimana e i calendari, e sotto, in tutte e due, Questo dispositivo. Prima le schede erano cinque, uguali nelle due app */
+const STABS = [["gen", T("Generale", "General")], ["not", T("Notifiche", "Notifications")], ["snd", T("Suoni", "Sounds")]];
 /* 8 dicembre 2026: i suoni hanno una scheda loro (prima un interruttore solo, in Generale): acceso o spento, il volume come parte
    di quello del dispositivo, i quattro gruppi da spegnere uno per uno con l'anteprima, e la vibrazione sul telefono */
 const SGRUPPI = () => [
@@ -10770,20 +10897,11 @@ const KDISP = (() => {
 })();
 window.KDISP = KDISP;   // anche per le Impostazioni di Finance (finanza.js)
 function renderSettings(){
-  const tab = state.setTab || "gen";
+  const inCal = state.face === "cal", tab = STABS.some(x => x[0] === state.setTab) ? state.setTab : "gen";   // chi ricarica da una scheda che non c'è più torna alla prima
   const tog = (id, on, l, d) => `<label class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><input type="checkbox" class="stog" id="${id}" ${on ? "checked" : ""}></label>`;
   const row = (l, d, ctl) => `<div class="srow"><span><b>${l}</b>${d ? `<small>${d}</small>` : ""}</span><div class="sctl">${ctl}</div></div>`;
   const sel = (id, opts, v) => `<select class="fi" id="${id}">${opts.map(o => { const [k, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${k}" ${String(k) === String(v) ? "selected" : ""}>${l}</option>`; }).join("")}</select>`;
   const fine = addD(new Date(SETS.inizio + "T12:00"), SETS.durata * 7 - 1);
-  /* 6 dicembre 2026: una scheda Generale col tema e i suoni (prima erano in cima a Obiettivi e a Calendario) */
-  const TEMI = [["chiaro", T("Chiaro", "Light")], ["scuro", T("Scuro", "Dark")], ["sistema", T("Sistema", "System")]], tsub = TEMA.v === "sistema" ? T("Segue il Mac o il telefono: chiaro o scuro come lui", "Follows your Mac or phone: light or dark to match") : "";
-  const temaRow = TSEL.v === "card"
-    ? `<div class="srow scol"><span><b>${T("Tema", "Theme")}</b>${tsub ? `<small>${tsub}</small>` : ""}</span><div class="tcards">${TEMI.map(([k, l]) => `<button data-tema="${k}" class="tcard ${TEMA.v === k ? "on" : ""}" aria-pressed="${TEMA.v === k}"><span class="tprev">${k === "sistema" ? `<span class="tpl l"></span><span class="tpl d half"></span>` : `<span class="tpl ${k === "chiaro" ? "l" : "d"}"></span>`}</span><b>${l}</b></button>`).join("")}</div></div>`
-    : row(T("Tema", "Theme"), tsub, `<div class="pills stema">${TEMI.map(([k, l]) => `<button data-tema="${k}" class="${TEMA.v === k ? "on" : ""}">${l}</button>`).join("")}</div>`);
-  const pills = (k, opts, v) => `<div class="pills">${opts.map(([x, l]) => `<button data-${k}="${x}" class="${v === x ? "on" : ""}">${l}</button>`).join("")}</div>`;
-  const gen = `<div class="sgh">${T("Aspetto", "Appearance")}</div><div class="sgrp">${temaRow}</div>
-    <div class="sgh">${T("Lingua e ore", "Language and time")}</div><div class="sgrp">${row(T("Lingua", "Language"), T("Giorni, mesi e viste del calendario", "Days, months and calendar views"), linguaScelta())}${row(T("Ore", "Time format"), ORE.v === "12" ? "9:30 PM" : "21:30", pills("sore", [["24", T("24 ore", "24-hour")], ["12", "AM/PM"]], ORE.v))}${phoneMQ.matches ? fusoRiga() : ""}</div>
-    ${KDISP.sez()}`;
   const dev = window.KAIROS_MAC ? T("del Mac", "of your Mac") : phoneMQ.matches ? T("del telefono", "of your phone") : T("del computer", "of your computer"),
     pct = Math.round(SND.vol * 100), dis = SND.on ? "" : "disabled", PLAY = `<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3.2 1.8v8.4l7-4.2z" fill="currentColor"/></svg>`,
     vibOk = !!navigator.vibrate && matchMedia("(pointer: coarse)").matches;
@@ -10796,7 +10914,7 @@ function renderSettings(){
       ${SGRUPPI().map(([k, l, d]) => `<div class="srow"><span><b>${l}</b><small>${d}</small></span><div class="sctl"><button class="sprova" data-sprova="${k}" title="${T("Ascolta", "Listen")}" aria-label="${T("Ascolta", "Listen")}: ${l}" ${dis}>${PLAY}</button><input type="checkbox" class="stog" data-sgr="${k}" aria-label="${l}" ${SND.zitti.includes(k) ? "" : "checked"} ${dis}></div></div>`).join("")}
     </div>
     ${vibOk ? `<div class="sgh">${T("Vibrazione", "Vibration")}</div><div class="sgrp">${tog("st-vib", SND.vibra, T("Vibrazione", "Vibration"), T("Un colpetto quando fai qualcosa, anche con i suoni spenti", "A light tap when you do something, even with sounds off"))}</div>` : ""}`;
-  const obi = `
+  const goalsGen = `
     <div class="sgh">${T("Stagione", "Season")}</div><div class="sgrp">
       ${row(T("Nome", "Name"), "", `<input class="fi" id="st-sn" value="${esc(SEASON.nome)}" autocomplete="off">`)}
       ${row(T("Inizia il", "Starts on"), "", `<input class="fi" type="date" id="st-si" value="${esc(SETS.inizio)}">`)}
@@ -10825,31 +10943,26 @@ function renderSettings(){
       ${st && st.iscritto ? row(T("Prova", "Test"), T("Arriva anche con l'app chiusa", "Arrives even with the app closed"), `<button class="btn" id="nt-t1">${T("Notifica", "Notification")}</button>${KAIROS_APP === "cal" ? `<button class="btn" id="nt-t2">Call</button>` : ""}`) : ""}
       ${window.KAIROS_MAC ? "" : `<div class="srow"><span><small>${T("Da qui arrivano", "From here")}: ${PUSHCOSA()[KAIROS_APP] || PUSHCOSA().kai}. ${PUSHALTRE()[KAIROS_APP] || PUSHALTRE().kai}</small></span></div>`}
     </div>
-    <div class="sgh">${T("Eventi", "Events")}</div><div class="sgrp">
+    ${inCal ? `<div class="sgh">${T("Eventi", "Events")}</div><div class="sgrp">
       ${row(T("Avviso prima", "Alert before"), "", sel("nt-lead", [5, 10, 15, 30].map(n => [n, n + T(" minuti", " minutes")]), NOT.lead))}
       ${tog("nt-ora", NOT.ora, T("Un minuto prima, con Partecipa", "One minute before, with Join"), T("Per le call con Meet, Zoom o Teams: un tocco e sei dentro", "For calls on Meet, Zoom or Teams: one tap and you're in"))}
+      ${tog("nt-sp", NOT.silenzio.persone, T("Le call con persone suonano anche di notte", "Calls with people ring at night too"), T("Anche con «Di notte niente», che sta nel Profilo", "Even with “Nothing at night”, which is in your Profile"))}
       ${GCALS.map(c => row(`<span class="scal"><span class="ci" style="--c:${calCol(c.id)}">${CALIC(c.id, 18)}</span><span class="scn">${esc(calName(c.id))}</span></span>`, "", sel("nt-cal-" + GCALS.indexOf(c), RUL, NOT.cals[c.id] || "mai"))).join("")}
-    </div>
-    <div class="sgh">${T("Riepiloghi", "Summaries")}</div><div class="sgrp">
+    </div>` : `<div class="sgh">${T("Riepiloghi", "Summaries")}</div><div class="sgrp">
       ${row(T("Buongiorno", "Good morning"), T("Cosa c'è oggi, e gli eventi da sapere al mattino", "What's on today, and the events to know about in the morning"), chk("nt-bg", NOT.buongiorno.on, T("Buongiorno", "Good morning")) + tm("nt-bgt", NOT.buongiorno.t))}
       ${row(T("Da ripianificare", "To reschedule"), T("Solo se ci sono azioni saltate", "Only if actions were missed"), chk("nt-rp", NOT.ripianifica.on, T("Da ripianificare", "To reschedule")) + tm("nt-rpt", NOT.ripianifica.t))}
-      ${row(T("Revisione", "Review"), T(`${SETS.revisione === "domenica" ? "La" : "Il"} ${esc(SETS.revisione)} (il giorno si cambia in Obiettivi)`, `${GIORNI[GSET.indexOf(SETS.revisione)] || esc(SETS.revisione)} (change the day in Goals)`), chk("nt-rv", NOT.revisione.on, T("Revisione", "Review")) + tm("nt-rvt", NOT.revisione.t))}
-    </div>
-    <div class="sgh">${T("Silenzio", "Quiet hours")}</div><div class="sgrp">
-      ${row(T("Di notte niente", "Nothing at night"), "", chk("nt-si", NOT.silenzio.on, T("Silenzio", "Quiet hours")) + tm("nt-sda", NOT.silenzio.da) + `<span class="sto">–</span>` + tm("nt-sa", NOT.silenzio.a))}
-      ${tog("nt-sp", NOT.silenzio.persone, T("Le call con persone suonano lo stesso", "Calls with people still ring"), "")}
-    </div>`;
-  const cal = `
+      ${row(T("Revisione", "Review"), T(`${SETS.revisione === "domenica" ? "La" : "Il"} ${esc(SETS.revisione)} (il giorno si cambia in Generale)`, `${GIORNI[GSET.indexOf(SETS.revisione)] || esc(SETS.revisione)} (change the day in General)`), chk("nt-rv", NOT.revisione.on, T("Revisione", "Review")) + tm("nt-rvt", NOT.revisione.t))}
+    </div>`}`;
+  const calGen = `
     <div class="sgh">${T("Settimana", "Week")}</div><div class="sgrp">${row(T("La settimana inizia", "Week starts on"), "", sel("st-ws", [["lunedì", T("lunedì", "Monday")], ["domenica", T("domenica", "Sunday")]], SETS.inizioSett))}</div>
     ${[["L", T("Calendari di lavoro", "Work calendars")], ["P", T("Calendari personali", "Personal calendars")]].map(([f, l]) => `<div class="sgh">${l}</div><div class="sgrp">${GCALS.filter(c => c.fam === f).map(c =>
       row(`<span class="scal ${state.calHide && state.calHide[c.id] ? "off" : ""}"><span class="ci" style="--c:${calCol(c.id)}">${CALIC(c.id, 18)}</span><span class="scn">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr">${PPL}</span>` : ""}</span>`, "",
         `<button class="seye" data-calh="${esc(c.id)}" title="${state.calHide && state.calHide[c.id] ? T("Nascosto: mostralo", "Hidden: show it") : T("Visibile: nascondilo", "Visible: hide it")}" aria-label="${state.calHide && state.calHide[c.id] ? T("Mostra", "Show") : T("Nascondi", "Hide")} ${esc(calName(c.id))}">${ICO(state.calHide && state.calHide[c.id] ? "eyeoff" : "eye", 17, 1.7)}</button>` + sel("st-fam-" + GCALS.indexOf(c), [["L", AREA.L], ["P", AREA.P]], c.fam))).join("")}</div>`).join("")}
     <div class="sgh">${T("Calendari condivisi", "Shared calendars")}</div><div class="sgrp">${row(T("Nei calendari condivisi", "In shared calendars"), T("Solo gli eventi dove ci sei tu, o anche gli altri in trasparenza", "Only the events you are in, or the others too, faded"), `<div class="pills sbrd"><button data-brd="miei" class="${state.board !== "tutto" ? "on" : ""}">${T("Solo i miei", "Only mine")}</button><button data-brd="tutto" class="${state.board === "tutto" ? "on" : ""}">${T("Tutto", "All")}</button></div>`)}</div>`;
-  $("#main").innerHTML = `${setHead(T("Impostazioni", "Settings"), `<div class="tabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
-    <div class="scroll"><div class="sset">${tab === "gen" ? gen : tab === "cal" ? cal : tab === "not" ? notif : tab === "snd" ? snd : obi}</div></div>`;
+  $("#main").innerHTML = `${setHead(esc(impoTit(state.face)), `<div class="tabs">${STABS.map(([k, l]) => `<button data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`)}
+    <div class="scroll"><div class="sset">${tab === "not" ? notif : tab === "snd" ? snd : (inCal ? calGen : goalsGen) + KDISP.sez()}</div></div>`;
   bindSetNav(); KDISP.bind();
   barraSchede($(".shd .tabs"), SCHEDE, tab);   // sul telefono le schede scorrono di lato
-  fusoLega();
   $$("[data-stab]").forEach(b => b.onclick = () => { if (state.setTab === b.dataset.stab) return; const ord = STABS.map(x => x[0]);
     K.suono.scelta(Math.sign(ord.indexOf(b.dataset.stab) - ord.indexOf(tab)) || 1, 2); state.setTab = b.dataset.stab; render(); });
   if (tab === "not") {
@@ -10864,14 +10977,10 @@ function renderSettings(){
     nv("nt-lead", v => { NOT.lead = +v; });
     ck("nt-ora", v => { NOT.ora = v; pushPrefs(); saveSoon(); });
     GCALS.forEach((c, i) => nv("nt-cal-" + i, v => { NOT.cals = {...NOT.cals, [c.id]: v}; }));
-    [["nt-bg", "buongiorno"], ["nt-rp", "ripianifica"], ["nt-rv", "revisione"], ["nt-si", "silenzio"]].forEach(([id, k]) => ck(id, v => { NOT[k] = {...NOT[k], on: v}; pushPrefs(); saveSoon(); }));
-    [["nt-bgt", "buongiorno", "t"], ["nt-rpt", "ripianifica", "t"], ["nt-rvt", "revisione", "t"], ["nt-sda", "silenzio", "da"], ["nt-sa", "silenzio", "a"]].forEach(([id, k, f]) => nv(id, v => { if (v) NOT[k] = {...NOT[k], [f]: v}; }));
+    [["nt-bg", "buongiorno"], ["nt-rp", "ripianifica"], ["nt-rv", "revisione"]].forEach(([id, k]) => ck(id, v => { NOT[k] = {...NOT[k], on: v}; pushPrefs(); saveSoon(); }));
+    [["nt-bgt", "buongiorno", "t"], ["nt-rpt", "ripianifica", "t"], ["nt-rvt", "revisione", "t"]].forEach(([id, k, f]) => nv(id, v => { if (v) NOT[k] = {...NOT[k], [f]: v}; }));
     ck("nt-sp", v => { NOT.silenzio = {...NOT.silenzio, persone: v}; pushPrefs(); saveSoon(); });
   }
-  linguaLega();
-  $$("#main [data-sore]").forEach(b => b.onclick = () => { if (b.dataset.sore === ORE.v) return; ORE.v = b.dataset.sore; try { localStorage.setItem("kairos-ore", ORE.v); } catch (e) {} K.suono.scelta(1, 2); render(); });
-  $$("#main [data-tema]").forEach(b => b.onclick = () => { if (TEMA.v === b.dataset.tema) return; TEMA.v = b.dataset.tema; try { localStorage.setItem("kairos-tema", TEMA.v); } catch (e) {}
-    K.suono.premi(); state.light = temaLight(); renderBar(); render(true); });
   if (tab === "snd") {
     const sn = $("#st-snd"); if (sn) sn.onchange = () => { SND.on = sn.checked; sndSave(); if (SND.on) K.suono.premi(); render(); };
     const vr = $("#st-vol"), vv = $("#st-vol-v");
@@ -10901,7 +11010,7 @@ function renderSettings(){
 const consegnaTra = v => { const n = daysTo(v); return n == null ? T("senza consegna", "no due date") : n > 1 ? T(`mancano ${n} giorni`, `${n} days left`) : n === 1 ? T("consegna domani", "due tomorrow") : n === 0 ? T("consegna oggi", "due today")
   : n === -1 ? T("consegna scaduta ieri", "due yesterday") : T(`consegna scaduta da ${-n} giorni`, `${-n} days overdue`); };
 /* 25 dicembre 2026 (Francesco: «voglio lo stesso ordine nella home del telefono»): come nella barra del Mac. Prima Piano e Revisione, poi Obiettivi e Azioni;
-   sotto le Rotte Maggiori e poi tutti i Progetti, senza righe annidate */
+   sotto i Progetti e poi le Rotte Maggiori (dal 26 dicembre 2026, come nella barra; prima il contrario), senza righe annidate */
 function renderHome(){
   const rip = ripCount(), dp = daPian().length, wk = actions.filter(a => OPEN.includes(a.stato) || a.stato === "pianificata").length;
   const cosa = (id, area, cls, ic, l, meta, riga = "") => `<button class="hrow cosa ${riga}" data-hgo="${esc(id)}" style="--a:${areaColor(area)}"><span class="hic ${cls}">${ic}</span><span class="hl"><b>${esc(l)}</b><small>${meta}</small></span>${ICO("chev", 16, 2)}</button>`;
@@ -10918,8 +11027,8 @@ function renderHome(){
       ${row("obiettivi", I.target, T("Obiettivi", "Goals"), `${goals.filter(g => vivoG(g) && !daSetup(g) && okArea(g.area)).length} ${T("in corso", "in progress")}${(n => n ? ` · ${n} ${T("da setuppare", "to set up")}` : "")(goals.filter(g => daSetup(g) && okArea(g.area)).length)}`)}
       ${row("azioni", I.list, T("Azioni", "Actions"), `${actions.filter(a => OPEN.includes(a.stato) && okArea(areaOf(a))).length} ${T("da mettere in calendario", "to schedule")}`)}
     </div></div>
-    ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().map(j => cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j))))}
     ${elenco(T("Progetti", "Projects"), progVivi().map(m => prog(m)))}
+    ${elenco(T("Rotte Maggiori", "Journeys"), rotteVive().map(j => cosa(j.id, areaJ(j), "", ICO(rottaIco(j), 18, 1.8), j.nome, rottaN(j))))}
     <div class="hgrp">${row("impostazioni", ICO("gear", 15, 2.1), T("Impostazioni", "Settings"), T("tema, stagione, notifiche e suoni", "theme, season, notifications and sounds"))}${row("profilo", AVATAR(34), T("Profilo", "Profile"), T("la tua foto e l'account Google", "your photo and Google account"), "hft")}</div></div>`;
   $$("#main [data-hgo]").forEach(b => b.onclick = () => { const id = b.dataset.hgo; clearPops(); state.dueArch = false; state.addTo = null; state.msSel = null; state.planScroll = null;
     vt(1, "x", () => { state.daHome = true; openItem(id); }); });
@@ -10969,7 +11078,7 @@ function renderDue(){
    (dal 9 dicembre) stavano in una colonna dentro Azioni. Sul telefono restano in Scadenze */
 function renderProm(){
   const gruppi = dueGruppi(true);
-  $("#main").innerHTML = `<header class="top"><h1>${T("Promemoria", "Reminders")}</h1>${archConto("promemoria", promList().length + promDaPian().length, T("da fare", "to do"))}<span class="sp"></span>${pills()}</header><div class="scroll"><div class="dl prpag">${gruppi}
+  $("#main").innerHTML = `<header class="top prtop"><h1>${T("Promemoria", "Reminders")}</h1>${archConto("promemoria", promList().length + promDaPian().length, T("da fare", "to do"))}<span class="sp"></span>${pills()}</header><div class="scroll"><div class="dl prpag">${gruppi}
     ${invito("promemoria", T("Nuovo promemoria", "New reminder"), gruppi ? "" : T("Nessun promemoria.", "No reminders."))}</div></div>`;
   bindProm();
 }
@@ -12504,7 +12613,7 @@ window.KAIROS_REMOTE = D => {
   TIT.clear(); (D.eventi || []).forEach(x => { if (x && x.id) TIT.set(x.id, x); }); gevents = gevents.map(withTit); setTimeout(pushStato, 500);   // i titoli solo tuoi cambiati altrove
   put(goals, D.obiettivi); put(milestones, D.traguardi); put(journeys, D.journey); put(clients, D.clienti); actions = D.azioni; put(reminders, D.promemoria || []);
   Object.assign(KD, {impostazioni: D.impostazioni, revisioni: D.revisioni, stagione: D.stagione});
-  applySets(D.impostazioni);
+  applySets(D.impostazioni); const temaNuovo = prefArriva();
   if (D.impostazioni && D.impostazioni.notifiche) Object.assign(NOT, D.impostazioni.notifiche);
   blocks = []; FUT.length = 0;
   D.blocchi.forEach(b => { const d = fromIso(b.date), i = baseIdx(d), {date, ...r} = b; if (i >= 0) blocks.push({...r, d: i}); else FUT.push({...r, date: key(d)}); });
@@ -12513,8 +12622,21 @@ window.KAIROS_REMOTE = D => {
   /* la stagione è cambiata su un altro dispositivo: si riparte. 13 dicembre 2026: solo dopo aver preso anche i blocchi. Prima la pagina si
      ricaricava coi blocchi vecchi ancora in mano e, chiudendosi, li salvava: quelli arrivati da fuori risultavano tolti */
   if (D.stagione && (D.stagione.da !== STG.da || (D.stagione.durata || 12) !== SN)) { location.reload(); return; }
-  render();
+  render(temaNuovo);
 };
+/* 26 dicembre 2026: tema, lingua e ore cambiati in un'altra app o su un altro dispositivo. Tema e ore si vedono subito; per la lingua la pagina riparte, con la
+   stessa schermata di quando la cambi qui, appena non stai scrivendo niente. Non può girare a vuoto: alla ripartenza LANG si legge dagli stessi dati */
+function prefArriva(){
+  prefCopia(); ORE.v = prefDi("ore") || ORE.v;
+  const t = prefDi("tema"), cambia = !!t && t !== TEMA.v; if (cambia) { TEMA.v = t; state.light = temaLight(); renderBar(); }
+  linguaAltrove(); return cambia;
+}
+function linguaAltrove(){
+  clearTimeout(linguaAltrove.t); const l = prefDi("lingua"); if (!l || l === LANG || linguaNuova || ricaricando) return;
+  const scrive = document.activeElement && document.activeElement.matches("input:not([type=checkbox]), textarea, select");
+  if (scrive || state.evDraft || state.qadd || state.addTo || state.delAsk || state.confirm || formOpen() || aMeta() || window.KF && KF.open) { linguaAltrove.t = setTimeout(linguaAltrove, 4000); return; }
+  linguaNuova = l; KLIN.apri(l === "en"); setTimeout(() => { KLIN.segna(); ricarica(); }, 700);
+}
 /* 13 dicembre 2026: store.js chiede lo stato di adesso un attimo prima di unirlo con quello che arriva da un altro dispositivo (onFlush).
    Senza, la modifica fatta negli ultimi 350 ms (saveSoon non era ancora partito) non entrava nell'unione e KAIROS_REMOTE la cancellava */
 window.KAIROS_FLUSH = () => { try { KS.save(collect()); } catch (e) { console.error(e); } };
