@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "74abb979a3e3";</script>
+<script>window.KAIROS_VER = "d2eacde3c80b";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2918,7 +2918,7 @@ body.light .ibtn.rsbo em{color:#F9F9FD}
 body.light .csb.min .crow:not(.sf) .ci{color:#97979B}
 body.light .csb.min .crow.off:not(.sf) .ci{color:#DCDCE0}
 body.light .csb.min .crow.off:not(.sf):hover .ci{color:color-mix(in srgb,var(--c) 60%,#DCDCE0)}
-body.light[data-sfo=centro] :is(.rail,.csb,.day,.rsb){--col:#EEEEF2;--hover:#E8E8EC}
+body.light[data-sfo=centro] :is(.rail,.csb,.day,.rsb){--col:#F4F4F7;--card:var(--foglio);--hover:#EBEBF0}
 body.light[data-sfo=centro] .rail .nav:not(.on){color:#97979B}
 body.light .adev{background:color-mix(in srgb,var(--c) 34%,#F6F6FA)}
 body.light .adev:hover{background:color-mix(in srgb,var(--c) 40%,#F6F6FA)}
@@ -2986,7 +2986,8 @@ body.light .capp.tinted{--acc:#7655E3}
    Le carte non sfumano più nel bianco: fondo pieno col colore dell'area, gradiente più deciso, bordino.
    Testi secondari, bordi e caselle più scuri; rosso di "Da ripianificare" più deciso.
    Due scelte da confrontare nella barra del mockup: Azioni (grigio / colore) ed Eventi (tenui / pieni). */
-body.light,body.light[data-sfo]{--faint:#6F6F79; --muted:#4E4E57; --line:#DCDCE2; --col:#F1F1F4; --card:#E8E8EC; --hover:#E0E0E5; --side:#F7F7F9; --warn:#D03B30}
+body.light,body.light[data-sfo]{--faint:#6F6F79; --muted:#4E4E57; --line:#E4E4EA; --col:#F4F4F7; --card:#F4F4F7; --hover:#EBEBF0; --side:#F7F7F9; --warn:#D03B30;
+  --foglio:#FDFDFE; --festivo:#F7F7FA}   /* 26 dicembre 2026: fili al posto dei fondi grigi (erano --line #DCDCE2, --col #F1F1F4, --card #E8E8EC, --hover #E0E0E5) */
 body.light :is(.gc,.arow,.pc,.cons2 .rr)[data-ar=L]{--ac:var(--lav)}
 body.light :is(.gc,.arow,.pc,.cons2 .rr)[data-ar=P]{--ac:var(--pers)}
 /* obiettivi e progetti */
@@ -3465,6 +3466,48 @@ body :is(#qask,#fusask.fkai) .exconfa .btn.main{background:var(--ink);color:var(
   body .mgrid .mrow .mc .mi.k.fatta{opacity:.45}
   body .mgrid .mrow .mc .mi.k.da_ripianificare{background:var(--warn)}
   body .mgrid .mrow .mc.out .mi:is(.k,.g){background:var(--faint)}
+}
+/* ===== chiaro, terzo giro (26 dicembre 2026): fili, non fondi. Scelto da Francesco in mockup/tema-chiaro-prova.html ===== */
+/* il grigio era «troppo protagonista»: i riquadri sono fogli quasi bianchi (--foglio) con un filo intorno, il grigio resta solo sui comandi e sotto il mouse */
+body.light :is(.sgrp,.hgrp,.dcard,.pcard:not([data-go]),.prow,.fcol,.kpis div,.stats div,.hsel,.rtw),
+body.light :is(.rail,.csb) :is(.bol,.bolm,.bolc),
+body.light .rail .ncas.ncas.ncas .nav.nav.nav:not(.on):not(:hover),
+body.light[data-azl] .az .card:not(.rip){background:var(--foglio)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+body.light .fapp :is(.pcard,.box,.list,.empty,.ymc,.scgr,.ytab,.sctot > div,.fc,.dom,.hero.e > .kpi.tot){--col:var(--foglio);box-shadow:inset 0 0 0 1px var(--line)!important}
+body.light .capp :is(.wk,.wkb,.wkad,.wkh,.dayv){background-color:var(--foglio)!important}
+body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.on,.mc.we),body.light .capp .wkh button.we{background-color:var(--festivo)!important}
+body.light .wkad .adico{background:none!important}
+body.light .srow + .srow{border-color:var(--line)!important}
+body.light[data-azl] .az .card:not(.rip) :is(.rw + .rw,.sum + .sum,.sum + .rw){box-shadow:0 -1px 0 var(--line)!important}
+body.light[data-azl] .az .card:not(.rip) :is(.rw,.sum):hover,body.light[data-azl] .az .card:not(.rip) .du,body.light .az .card .rw :is([data-when],.qd){background:var(--col)!important}
+body.light .sset .pills{background:var(--hover)!important} body.light .sset .fi{background-color:var(--foglio)!important;border-color:var(--line)!important}
+body.light :is(.pills,.tabs,.ftabs,.fpills,.hchip,.srch,.hbtn,.nav3.pillola){box-shadow:none!important}
+/* le card di Finance e gli obiettivi (caselle, colonne del Piano, testate delle aree): colore scuro, testo chiaro e «tinta», il colore che scivola in quello vicino.
+   La luce è la stessa per ogni colore (oklch), così nessuna card pesa più delle altre. --tc è il colore di partenza. Dentro, i token del testo cambiano: chi sta qui sopra usa quelli.
+   Un browser che non sa fare questi colori tiene le card chiare di prima */
+@supports (color:oklch(from red l c h)){
+body.light .fapp .pcard{--tc:var(--c)}
+body.light :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head),body.light .fapp .hero :is(.fc,.kpi).tin{--tc:var(--ac)}
+body.light .fapp :is(.pcard,.hero .fc.tin,.hero.e > .kpi.tot.tin),
+body.light :is(.gc.gc.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head){
+  --ink:#F7F7FA;--muted:#ECECF1;--faint:#E6E6EC;--line:color-mix(in srgb,#F7F7FA 24%,transparent);--warn:#FFD3CD;--acc:#FFD3CD;--wait:#F6DE9E;--ok:#A6E0B7;--cal:#D6CBFF;color:var(--ink);
+  background:linear-gradient(150deg,oklch(from var(--tc) .49 calc(c * .8) h) 0%,oklch(from var(--tc) .43 calc(c * .8) calc(h - 12)) 50%,oklch(from var(--tc) .36 calc(c * .8) calc(h - 28)) 100%)!important;
+  border-color:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)!important}
+body.light .gc.gc.gc[data-ar]:not(.ab):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent)!important}
+body.light .gc.gc.gc[data-ar].on:not(.ab){box-shadow:inset 0 0 0 2px var(--ink)!important}
+body.light :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head) :is(.gt,h3,h3 span){color:var(--ink)!important}
+body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .t small{color:var(--wait)!important}
+body.light :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar]) :is(.plus,.pchip,.pchip button){color:var(--warn)!important}
+body.light :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar]) .ring:not(.wait,.done,.rip,.bloc,.km){border-color:color-mix(in srgb,var(--ink) 62%,transparent)!important}
+body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .act.pprop{background:color-mix(in srgb,#111114 22%,transparent)!important}
+body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) :is(.act:hover,.act.azq,.add:hover){background:color-mix(in srgb,#111114 30%,transparent)!important}
+/* i campi per scrivere un'azione restano fogli chiari: testo scuro */
+body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .aadd :is(.aain,.fi){--ink:#1D1D22;--muted:#4E4E57;--faint:#6F6F79;--line:#E4E4EA;color:var(--ink)}
+/* il titolo che resta in cima mentre scorri il Piano sul telefono: lo stesso colore della casella, pieno */
+body.light .plist .goal[data-ar].su .pch{background:oklch(from var(--tc) .46 calc(c * .8) calc(h - 6));box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+body.light .gc[data-ar]:not(.ab) .ric{color:var(--ink)!important}
+body.light .fapp .pcard .nci,body.light .fapp .pcard .nci *{color:var(--ink)!important} body.light .fapp .pcard .nci{background:color-mix(in srgb,#F7F7FA 18%,transparent)!important}
+body.light .fapp .pcard .pn{border-top-color:color-mix(in srgb,var(--ink) 20%,transparent)!important}
 }
 </style>
 </head>
