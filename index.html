@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "30a5fbf92b9d";</script>
+<script>window.KAIROS_VER = "aeabfbf2e152";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1889,8 +1889,9 @@ body.light .wkad:not(.one) .adico{font-weight:600}
 @media (max-width:720px){
   .top{flex-wrap:nowrap}
   .top h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-bottom:.22em;margin-bottom:-.22em}   /* 27 dicembre 2026: la coda di g e p («Progetti», «Rotte Maggiori», «Da pianificare») era tagliata; il titolo non si sposta */
+  .hbtn{height:44px;min-width:44px} .hbtn svg{width:20px;height:20px} .hbtn .dot{width:11px;height:11px}   /* 30 dicembre 2026 (Francesco: «i pulsanti mobile tipo clienti vanno ingranditi»): erano 36 px, con l'icona da 15 – 17 */
   .top .hbtn + .hbtn{margin-left:-2px}
-  .top .sp:has(+ [data-darch]){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
+  .top .sp:has(+ :is([data-darch],[data-cli])){margin-left:-10px}   /* un solo spazio tra titolo e pulsanti: a 360 px «Progetti e Rotte» ci sta intero */
   .arow.rdc .head{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;min-height:0;gap:10px}
   .arow.rdc .head .hl{order:1} .arow.rdc .head .obj{order:2;margin:-12px -4px -12px 0}
   .arow.rdc .head .obj .aimg{width:72px;height:72px}
@@ -1905,6 +1906,7 @@ body.light .wkad:not(.one) .adico{font-weight:600}
   .capp > .cmain{flex:1;min-height:0}
   .wk.p3 .wkb{padding-bottom:90px}
 }
+@media (max-width:380px){ .top .hbtn + .hbtn{margin-left:-6px} .top .sp:has(+ :is([data-darch],[data-cli])){margin-left:-13px} }   /* schermi stretti: «Rotte Maggiori» intero accanto ai pulsanti da 44 */
 /* Progetti: lo stato in alto a sinistra; la Rotta Maggiore come il cliente */
 .gc .gtop.pj{height:18px;min-height:0;align-items:center;line-height:18px}
 .gc .gtop.pj .pst{font-style:normal;font-size:12px;font-weight:600;color:var(--sc)}
