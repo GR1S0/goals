@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "ad263922db7a";</script>
+<script>window.KAIROS_VER = "f156a9f718e3";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3254,6 +3254,14 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 .torna{display:block;margin:0 0 12px -2px;padding:4px 2px;font-size:13px;color:var(--muted)} .torna:hover{color:var(--ink)}
 .clp .rpg .sect:first-child{margin-top:0} .clp .clg{margin-top:4px} .clp .rpn{grid-template-columns:1fr;margin-top:8px} .clp .prow > .ico,.clp .prow > svg{flex:none;color:var(--faint)}
 .clp .clw{margin:6px 0 0;color:var(--muted)} .clp .clv{margin:0;font-size:13px;line-height:1.5;color:var(--faint)}
+/* 30 dicembre 2026: le scadenze di un cliente, una casella ognuna con le cose da fare prima */
+.scadc{background:var(--col);border-radius:14px;padding:6px;margin-bottom:8px} body.light .scadc{background:var(--foglio);box-shadow:inset 0 0 0 1px var(--line)}
+.scadt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;padding:8px;border-radius:8px;text-align:left} .scadt b{display:block;font-weight:600} .scadt span small{display:block;margin-top:2px;font-size:12px;color:var(--faint)}
+.scadc p{margin:4px 8px 6px;font-size:12px;line-height:1.45;color:var(--faint)} .clp .prow .scadq,.scadt .scadq{flex:none;margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap} .clp .prow .scadq.late,.scadt .scadq.late{color:var(--warn)}
+.scadr{width:100%;text-align:left;background:none} .act.scadr .t{white-space:normal} .act.scadr .d{display:block;flex:none;color:var(--muted);white-space:nowrap} .act.scadr .d.late{color:var(--warn)} .act.scadr.poi :is(.t,.d){color:var(--faint)} .act.scadr.fatta .t{color:var(--faint);text-decoration:line-through}
+@media (hover:hover){ .scadt:hover,.scadr:hover{background:var(--hover)} }
+.fi.scadk{flex:none;width:156px} body.light #scd{color-scheme:light} .msr.gh:has(> #scadd):has(+ .gvia)::after{display:none} .scadg{flex:none;min-width:46px;font-size:12px;color:var(--faint);white-space:nowrap}
+@media (max-width:720px){ .scadr{min-height:44px} .scadm{flex-wrap:wrap} .scadm [data-scf]{flex:1 1 calc(100% - 44px)} .scadm .scadk{order:3} .scadm .scadg{order:4;width:auto;flex:1} }
 .act.clr .t small{display:block;margin:1px 0 0;font-size:12px;color:var(--faint)} .act.act.clr .d{display:block;flex:none;color:var(--muted);white-space:nowrap} .act.act.clr .d.late{color:var(--warn)} .act.act.clr .d.cal{color:var(--cal)}
 :root body .ripbar.cli{background:var(--col);box-shadow:none} .ripbar.cli .clt{flex:none;margin-right:4px;font-size:12.5px;font-weight:600;color:var(--muted)} .ripbar.cli .clt:hover{color:var(--ink)}
 :root body .ripbar.cli .act{background:var(--card);box-shadow:none} :root body .ripbar.cli .act .t{color:var(--ink);white-space:nowrap}
@@ -6850,7 +6858,8 @@ addEventListener("error", e => { if (KBOOT.ok) return; KBOOT.err = e.message || 
   if (!cfg) { document.body.insertAdjacentHTML("beforeend", '<p style="padding:40px;color:#ECECEF">' + (KBOOT.en ? "Kairos is not set up: accesso.json is missing." : "Kairos non è configurato: manca accesso.json.") + '</p>'); return; }
   // nell'app per Mac (macapp/): l'app chiede da sé al Worker le notifiche, con l'indirizzo e la chiave che arrivano da qui
   if (window.KAIROS_MAC) try { webkit.messageHandlers.kairos.postMessage({worker: cfg.worker || "", appKey: cfg.appKey || ""}); } catch (e) {}
-  const say = s => { window.KAIROS_SYNC = s; const el = document.querySelector("#ksync"); if (el) el.dataset.s = s; };
+  const say = s => { window.KAIROS_SYNC = s; const el = document.querySelector("#ksync"); if (el) el.dataset.s = s;
+    if (s === "ok" && window.KAIROS_OK) try { window.KAIROS_OK(); } catch (e) { console.error(e); } };   // 30 dicembre 2026: le scadenze dei clienti (scadGira)
   // 9 dicembre 2026: i dati nuovi da GitHub possono arrivare (0,3 s dopo l'apertura) prima che l'app sia pronta, mentre aspetta
   // immagini e calendari: prima andavano persi, l'app mostrava la copia vecchia e al primo salvataggio cancellava le cose nuove
   // e rimetteva quelle tolte altrove. Ora restano da parte e l'app parte da quelli
@@ -7246,7 +7255,7 @@ const FERME = {in_attesa: [T("in attesa", "waiting"), "var(--wait)", T("Cosa asp
 const fermaS = a => FERME[a.stato] ? `<small ${a.stato === "bloccata" ? 'class="bl"' : ""}>${FERME[a.stato][0]}</small>` : "";
 const blockOf = a => blocks.find(b => b.a === a.id);
 const whenOf = b => b.d === TODAY ? `${T("oggi", "today")} ${hhmm(b.s)}` : `${EN ? DAYS[b.d][0] : DAYS[b.d][0].toLowerCase()} ${hhmm(b.s)}`;
-const linkOf = a => { const g = goalOf(a); if (g) return [g.area, g.breve]; if (a.ms) return [M(a.ms).area, M(a.ms).breve]; if (a.cliente && C(a.cliente)) return ["L", C(a.cliente).nome]; return [areaOf(a), DP_LBL]; };
+const linkOf = a => { const g = goalOf(a); if (g) return [g.area, g.breve]; if (a.ms) return [M(a.ms).area, M(a.ms).breve]; if (a.cliente && C(a.cliente)) return ["L", [C(a.cliente).nome, scadNome(a)].filter(Boolean).join(" · ")]; return [areaOf(a), DP_LBL]; };
 /* 22 dicembre 2026 (Francesco: «un'azione non può non avere un obiettivo»): senza obiettivo né progetto un'azione sta in «Da pianificare», in giallo,
    finché non scegli dove va. Prima erano «Lavoro · il resto» e «Personale · il resto». Lavoro o Personale resta scritto nell'azione (a.area),
    perché decide il suo calendario di Google. Quelle in calendario ci restano e stanno anche qui; le saltate stanno già in «Da ripianificare» */
@@ -7879,7 +7888,7 @@ function tornaAzione(a){
   let d = a.due ? dueDate(a.due) : bl ? fromKey(bl) : TD;   // senza scadenza conta dal suo giorno nel calendario, se no da oggi: se no non tornerebbe mai
   do d = promNext(a, d); while (d && d <= TD); if (!d) return null;
   const serie = a.serie || a.id, id = `${serie}-${iso(d)}`; a.poi = id; if (A(id)) return null;
-  const {fattaIl, scartataIl, poi, _m, ...x} = a, n = {...x, id, serie, stato: "da_fare", due: promKey(d)}; actions.push(n); return n;
+  const {fattaIl, scartataIl, poi, scad, _m, ...x} = a, n = {...x, id, serie, stato: "da_fare", due: promKey(d)}; actions.push(n); return n;
 }
 /* rimessa da fare: la prossima, se non l'hai ancora toccata, se ne va (se no ce ne sarebbero due) */
 function riapriAzione(a){
@@ -7893,10 +7902,11 @@ function fattaAzione(a){
   a.stato = "fatta"; a.fattaIl = Date.now();   // 10 dicembre 2026: per l'Archivio di Scadenze, che le mette nel giorno in cui le hai fatte
   if (a.ms) { const m = M(a.ms), [d, tot] = msProgress(m);
     if (!m.misura && tot && d >= tot && m.stato !== "raggiunto") { statoA(m, "raggiunto"); if (K.raro("ms-" + m.id)) FX.festa = m; } }
+  const sc = a.scad && scadTrova(a.scad); if (sc) scadAvanti(sc.s);   // l'ultima cosa di una scadenza già passata: va alla volta dopo
   return tornaAzione(a);
 }
 /* 25 dicembre 2026: un'azione che non serve più esce dal calendario e va nell'Archivio, nel giorno in cui l'hai scartata; da lì si può rimettere */
-function scartaAzione(a){ unschedule(a); a.stato = "scartata"; a.scartataIl = Date.now(); }
+function scartaAzione(a){ unschedule(a); a.stato = "scartata"; a.scartataIl = Date.now(); const sc = a.scad && scadTrova(a.scad); if (sc) scadAvanti(sc.s); }
 const PX = { mode: "sposta" };   // deciso il 1 dicembre 2026: il pannello si sposta (chiude e riapre solo se cambia lato)
 function snapBars(){ FX.bars = {}; $$("#face .bar[data-k] > span").forEach(x => FX.bars[x.parentElement.dataset.k] = parseFloat(x.style.width) || 0);
   FX.segs = {}; $$("#face .seg[data-k]").forEach(x => FX.segs[x.dataset.k] = x.querySelectorAll("i.f").length); }
@@ -10180,13 +10190,14 @@ function renderGoals(){
 }
 let uid = Date.now() % 1e10;   // id unici anche tra un'apertura e l'altra e tra Mac e telefono
 const DURS = [[15,"15 min"],[30,"30 min"],[45,"45 min"],[60,"1 h"],[90,"1 h 30"],[120,"2 h"],[180,"3 h"]];
-const formOpen = () => state.gopen && (state.gsel === "__new" || state.gsel === "__newp");
+const formOpen = () => state.gopen && ["__new", "__newp", "__scad"].includes(state.gsel);
 const formDirty = () => {
   if (state.gsel === "__new" && state.newGoal) { const n = state.newGoal; return !!(n.titolo.trim() || n.perche.trim() || n.num || n.unita.trim() || n.ms.some(m => m.t.trim() || m.a)); }
   if (state.gsel === "__newp" && state.newProj) { const n = state.newProj; return !!(n.titolo.trim() || n.cliente || n.cons || n.az.some(a => a.t.trim())); }
+  if (state.gsel === "__scad" && state.newScad) return scadCambiata(state.newScad);
   return false;
 };
-const discardForm = () => { if (formOpen()) { state.gopen = false; state.gsel = null; } state.newGoal = null; state.newProj = null; state.confirm = null; };
+const discardForm = () => { if (formOpen()) { state.gopen = false; state.gsel = null; } state.newGoal = null; state.newProj = null; state.newScad = null; state.confirm = null; };
 function guardForm(fn){ if (formOpen() && formDirty()) { state.confirm = fn; render(); } else { if (formOpen()) discardForm(); fn(); } }
 const closePanel = () => panelOut(() => { state.gopen = false; state.addTo = null; if (state.daHome && !state.projOpen) state.screen = "home"; render(); });
 const CALS = {L: [BASE.L], P: [BASE.P], ...(PERS.perArea || {})};   // i calendari che un obiettivo può scegliere, per area
@@ -10321,6 +10332,7 @@ function renderGoalSide(){
   const id = state.gsel;
   if (id === "__new") renderNewGoal();
   else if (id === "__newp") renderNewProj();
+  else if (id === "__scad") renderNewScad();
   else {
     $("#day").innerHTML = `<div class="shd"><button class="ibtn" id="gx" title="${T("Chiudi", "Close")}">${I.x}</button></div>
       <div class="gdet">${G(id) ? goalDetail(G(id)) : M(id) ? msDetail(M(id)) : ""}</div>`;
@@ -10360,7 +10372,7 @@ function renderGoalSide(){
   const gd = $("#day .gdet");
   if (gd) { if (state.gdetFor === id) gd.scrollTop = state.gdetScroll; else state.gdetScroll = 0; state.gdetFor = id; gd.onscroll = () => { state.gdetScroll = gd.scrollTop; }; }
   if (state.confirm) {
-    const what = id === "__newp" ? T("il nuovo progetto", "the new project") : T("il nuovo obiettivo", "the new goal");
+    const what = id === "__scad" ? state.newScad.id ? T("le modifiche alla scadenza", "the changes to the deadline") : T("la nuova scadenza", "the new deadline") : id === "__newp" ? T("il nuovo progetto", "the new project") : T("il nuovo obiettivo", "the new goal");
     $("#day").insertAdjacentHTML("beforeend", `<div class="cshade"><div class="cdlg" role="alertdialog"><b>${T("Annullare", "Discard")} ${what}?</b><p>${T("Quello che hai scritto andrà perso.", "What you've written will be lost.")}</p><div><button class="btn" id="cno">${T("No, aspetta", "No, wait")}</button><button class="btn danger" id="cyes">${T("Sì, annulla", "Yes, discard")}</button></div></div></div>`);
     $("#cno").onclick = () => { state.confirm = null; render(); };
     $("#cyes").onclick = () => { const fn = state.confirm; discardForm(); fn(); };
@@ -10618,13 +10630,153 @@ const progCli = c => { const ps = milestones.filter(m => m.cliente === c.id);
 const cliAz = c => actions.filter(a => a.cliente && (!c || a.cliente === c.id) && !["fatta", "scartata"].includes(a.stato));
 /* quando tocca: il blocco nel calendario, se c'è, se no la scadenza; senza né l'uno né l'altra va in fondo */
 const cliGiorno = a => { const b = blocksAhead(a.id)[0]; return b ? fromKey(b.date) : a.due ? dueDate(a.due) : null; };
-const cliOrd = l => l.map(a => ({a, d: cliGiorno(a)})).sort((x, y) => (x.d ? +x.d : 9e15) - (y.d ? +y.d : 9e15) || x.a.t.localeCompare(y.a.t, "it"));
+const cliOrd = l => l.map(a => ({a, d: cliGiorno(a)})).sort((x, y) => (x.d ? +x.d : 9e15) - (y.d ? +y.d : 9e15) || (x.a.scad && x.a.scad === y.a.scad ? scadPos(x.a) - scadPos(y.a) : 0) || x.a.t.localeCompare(y.a.t, "it"));
 const cliOra = ({a, d}) => a.stato === "da_ripianificare" || !!d && d <= addD(WEEK0, 6);
 function cliRiga({a, d}, nome, trascina){
   const b = blocksAhead(a.id)[0], n = d ? Math.round((d - TD) / 864e5) : 0, giorno = d && (n === 0 ? T("oggi", "today") : n === 1 ? T("domani", "tomorrow") : n > 0 && n < 7 ? `${GD3[d.getDay()]} ${d.getDate()}` : `${dBreve(iso(d))}`);
   const rip = a.stato === "da_ripianificare", testo = rip ? T("da ripianificare", "to reschedule") : b ? `${giorno} · ${hhmm(b.s)}` : d ? n < 0 ? `${T("scaduta", "overdue")} · ${giorno}` : giorno : dur(a.dur);
-  const info = [nome && C(a.cliente) ? esc(C(a.cliente).nome) : "", a.rip && a.rip.unit ? repShort(a.rip) : "", FERME[a.stato] ? FERME[a.stato][0] : ""].filter(Boolean).join(" · ");
+  const info = [nome && C(a.cliente) ? esc(C(a.cliente).nome) : "", a.rip && a.rip.unit ? repShort(a.rip) : "", esc(scadNome(a)), FERME[a.stato] ? FERME[a.stato][0] : ""].filter(Boolean).join(" · ");
   return `<div class="act clr" ${trascina && !b ? 'draggable="true"' : ""} data-a="${esc(a.id)}" title="${esc(mdRiga(a.nota))}"><span class="ring ${ringCls(a)}" data-done="${esc(a.id)}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatta", "Mark as done")}"></span><span class="t">${esc(a.t)}${info ? `<small>${info}</small>` : ""}</span><span class="d ${rip || !b && d && n < 0 ? "late" : b ? "cal" : ""}">${testo}</span></div>`;
+}
+/* ---------- Le scadenze dei clienti (30 dicembre 2026, Francesco: «B, ognuna il suo giorno», mockup/scadenze-clienti.html) ----------
+   «Ho bisogno di sapere che c'è la scadenza di rinnovo questo giorno qua e quindi devo fare determinate cose»: un giorno, di solito ogni anno, con le cose da
+   fare prima, ognuna col suo anticipo. Una settimana prima del suo giorno ogni cosa entra nelle Azioni, e da lì è un'azione del cliente come le altre.
+   Nei dati stanno dentro il cliente: c.scadenze = [{id, t, data, rip, gg, giro, fatta, fare: [{id, t, k, nata}]}]. Non in una parte nuova del file: un'app non ancora
+   aggiornata la prenderebbe per una pagina vecchia e si ricaricherebbe (KNOWN in store.js). L'unione le tratta una per una, come le fasi di un progetto.
+   giro: la volta (0, 1, 2…). L'azione di una cosa ha un id fatto da scadenza, cosa e giro, quindi su due dispositivi ne nasce una sola; nata: il giro in cui è entrata.
+   Se è nata e l'azione non c'è più, l'hai eliminata: per quella volta conta come fatta e non torna. Lo stesso se l'hai scartata */
+const SCOGNI = [["anno:1", T("Ogni anno", "Every year")], ["mese:6", T("Ogni 6 mesi", "Every 6 months")], ["mese:3", T("Ogni 3 mesi", "Every 3 months")], ["mese:1", T("Ogni mese", "Every month")], ["", T("Una volta sola", "Just once")]];
+const SCPRIMA = [[60, T("2 mesi prima", "2 months before")], [30, T("30 giorni prima", "30 days before")], [21, T("3 settimane prima", "3 weeks before")], [14, T("2 settimane prima", "2 weeks before")],
+  [7, T("1 settimana prima", "1 week before")], [3, T("3 giorni prima", "3 days before")], [1, T("il giorno prima", "the day before")], [0, T("il giorno stesso", "on the day")]];
+const SCENTRA = 7;   // quanti giorni prima del suo giorno una cosa entra nelle Azioni
+const scadDi = c => Array.isArray(c.scadenze) ? c.scadenze : [], scadTutte = () => clients.flatMap(c => scadDi(c).map(s => ({c, s}))), scadTrova = id => scadTutte().find(x => x.s.id === id);
+const giorniA = d => Math.round((d - TD) / 864e5), scadN = s => giorniA(fromIso(s.data)), scadGiro = s => s.giro || 0, scadRip = s => s.rip && s.rip.unit ? `${s.rip.unit}:${s.rip.n || 1}` : "";
+const scadAz = (s, x) => A(`${s.id}-${x.id}-${scadGiro(s)}`), scadOk = (s, x) => { const a = scadAz(s, x); return a ? ["fatta", "scartata"].includes(a.stato) : x.nata === scadGiro(s); };
+const scadPrima = (s, x) => addD(fromIso(s.data), -x.k), scadDentro = (s, x) => giorniA(scadPrima(s, x)) <= SCENTRA, scadTutto = s => s.fare.every(x => scadOk(s, x));
+const scadGiorno = (s, x) => { const a = scadAz(s, x); return a && cliGiorno(a) || scadPrima(s, x); };   // entrata nelle Azioni vale il giorno che ha lì
+const scadNome = a => { const x = a.scad && scadTrova(a.scad); return x ? x.s.t : ""; };
+const scadMia = (a, c) => { const x = a.scad && scadTrova(a.scad); return !!x && x.c === c && x.s.fare.some(f => scadAz(x.s, f) === a); };   // si vede già nella casella della sua scadenza
+const scadPos = a => { const x = a.scad && scadTrova(a.scad); return x ? x.s.fare.findIndex(f => scadAz(x.s, f) === a) : -1; };
+const scadSola = a => a.stato === "da_fare" && !allBlocks().some(b => b.a === a.id);   // entrata e non ancora toccata
+function scadNasce(c, s, x){
+  const d = scadPrima(s, x), n = {id: `${s.id}-${x.id}-${scadGiro(s)}`, t: x.t, dur: 30, cliente: c.id, area: "L", stato: "da_fare", due: promKey(d < TD ? TD : d), scad: s.id};   // mai in ritardo appena entrata
+  x.nata = scadGiro(s); actions.push(n); return n; }
+/* le cose di cui è arrivato il momento entrano nelle Azioni */
+function scadMetti(c, s){ let n = 0; s.fare.forEach(x => { if (x.t && x.nata !== scadGiro(s) && !scadAz(s, x) && scadDentro(s, x)) { scadNasce(c, s, x); n++; } }); return n; }
+/* passato il giorno e con tutto fatto, va alla volta dopo (saltando quelle già passate). Il risultato è lo stesso su ogni dispositivo */
+function scadAvanti(s){
+  if (scadN(s) >= 0 || !s.rip || !s.rip.unit || !scadTutto(s)) return 0;
+  const at = Math.max(0, ...s.fare.map(x => scadAz(s, x)).filter(Boolean).map(a => a.fattaIl || a.scartataIl || 0));
+  let d = fromIso(s.data); s.fatta = at ? iso(new Date(at)) : s.data;
+  const ultimo = x => new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(), gg = d.getDate() === ultimo(d) ? Math.max(s.gg || 0, d.getDate()) : d.getDate();   // il 31 resta il 31 anche dopo febbraio
+  do { d = promNext(s, d); d.setDate(Math.min(gg, ultimo(d))); } while (d < TD);
+  s.data = iso(d); s.giro = scadGiro(s) + 1; return 1; }
+/* Solo dopo che GitHub ha risposto (KAIROS_OK, da say): un telefono fermo da due giorni non sa che sul Mac la cosa è già entrata, e magari già fatta. Se la facesse
+   nascere prima di leggere, la sua copia, più recente, nell'unione cancellerebbe la spunta. Senza rete le cose aspettano; nella casella del cliente si vedono e si spuntano lo stesso */
+function scadGira(){
+  if (EMBED || formOpen() || state.qadd || state.delAsk || state.evDraft) return;   // al prossimo giro, tra 20 secondi
+  let n = 0; scadTutte().forEach(({c, s}) => { n += scadAvanti(s) + scadMetti(c, s); }); if (n) render(); }
+/* la spunta nella casella: vale anche per una cosa non ancora entrata nelle Azioni */
+function scadSpunta(id, i){
+  const {c, s} = scadTrova(id) || {}, x = s && s.fare[i]; if (!x) return; let a = scadAz(s, x);
+  if (scadOk(s, x)) { if (a) { statoAz(a, blocksAhead(a.id).length ? "pianificata" : "da_fare"); delete a.scartataIl; if (!scadDentro(s, x) && scadSola(a)) scadTogli(s, x); }
+    else { delete x.nata; scadMetti(c, s); }
+    K.suono.premi(); return render(); }
+  const r = $(`[data-scsp="${id}:${i}"] .ring`), fai = () => { fattaAzione(scadAz(s, x) || scadNasce(c, s, x)); s.data !== era ? toast(T(`Fatta · «${s.t}» torna il ${dBreve(s.data)}`, `Done · “${s.t}” is back on ${dBreve(s.data)}`)) : render(); }, era = s.data;
+  if (!r || r._km) return; r.classList.add("km"); K.attendi(spuntaFatta(r, r.parentElement.querySelector(".t")) + 120).then(fai);
+}
+/* toglie l'azione di una cosa, coi suoi blocchi (gsync vede che mancano e toglie gli eventi) */
+function scadTogli(s, x){ const a = scadAz(s, x); delete x.nata; if (!a) return;
+  actions = actions.filter(y => y !== a); blocks = blocks.filter(b => b.a !== a.id); for (let i = FUT.length - 1; i >= 0; i--) if (FUT[i].a === a.id) FUT.splice(i, 1); }
+
+const scadFra = n => n === 0 ? T("oggi", "today") : n === 1 ? T("domani", "tomorrow") : n === -1 ? T("passata ieri", "passed yesterday") : n < 0 ? T(`passata ${-n} giorni fa`, `passed ${-n} days ago`) : n > 330 ? T("l'anno prossimo", "next year") : T(`tra ${n} giorni`, `in ${n} days`);
+const scadConto = s => T(`${s.fare.filter(x => scadOk(s, x)).length} di ${s.fare.length} fatte`, `${s.fare.filter(x => scadOk(s, x)).length} of ${s.fare.length} done`);
+const scadFinita = s => scadN(s) < 0 && !scadRip(s) && scadTutto(s);   // una volta sola, passata e senza niente da fare
+/* nella pagina Clienti: i prossimi tre mesi, e quelle passate con qualcosa ancora da fare */
+function scadSez(){
+  const l = scadTutte().filter(({s}) => scadN(s) <= 92 && !scadFinita(s)).sort((x, y) => scadN(x.s) - scadN(y.s)); if (!l.length) return "";
+  return `<div class="sect">${T("Scadenze", "Deadlines")}</div>${l.map(({c, s}) => { const n = scadN(s);
+    return `<button class="prow" data-cli="${esc(c.id)}"><span><b>${esc(s.t)}</b><small>${esc(c.nome)}${s.fare.some(x => scadOk(s, x) || scadDentro(s, x)) ? " · " + scadConto(s) : ""}</small></span><small class="scadq ${n < 0 ? "late" : ""}">${n < 0 ? T("passata", "passed") + " · " : ""}${esc(dBreve(s.data))}</small></button>`; }).join("")}`; }
+/* nella pagina di un cliente: una casella per scadenza, con quello che va fatto prima */
+function scadCliente(c){
+  const l = [...scadDi(c)].sort((x, y) => scadFinita(x) - scadFinita(y) || scadN(x) - scadN(y));
+  const riga = (s, x, i) => { const ok = scadOk(s, x), d = scadGiorno(s, x), n = giorniA(d);
+    return `<button class="act scadr ${ok ? "fatta" : scadDentro(s, x) ? "" : "poi"}" data-scsp="${esc(s.id)}:${i}" role="checkbox" aria-checked="${ok}"><span class="ring ${ok ? "done" : ""}"></span><span class="t">${esc((scadAz(s, x) || x).t)}</span><span class="d ${!ok && n < 0 ? "late" : ""}">${Math.abs(n) < 7 ? `${GD3[d.getDay()]} ${d.getDate()}` : dBreve(iso(d))}</span></button>`; };
+  const piede = s => { const n = scadN(s), sue = s.fare.some(x => scadOk(s, x) || scadDentro(s, x));
+    if (scadFinita(s)) return s.fare.length ? T("Tutto fatto", "All done") : "";
+    if (s.fare.length && scadTutto(s)) return scadRip(s) ? T(`Tutto fatto · passato il ${esc(dBreve(s.data))} ricomincia per la prossima volta`, `All done · after ${esc(dBreve(s.data))} it starts again for the next time`) : T("Tutto fatto", "All done");
+    if (n < 0) return s.fare.length ? T("Resta qui finché non è tutto fatto", "Stays here until everything is done") : "";
+    if (sue) return "";
+    if (s.fatta) return scadRip(s) === "anno:1" ? T(`Quest'anno è fatto dal ${dBreve(s.fatta)}`, `Done for this year since ${dBreve(s.fatta)}`) : T(`L'ultima volta è fatta dal ${dBreve(s.fatta)}`, `The last one was done on ${dBreve(s.fatta)}`);
+    const d = s.fare.map(x => addD(scadPrima(s, x), -SCENTRA)).sort((x, y) => x - y)[0]; return d ? T(`La prima entra nelle Azioni il ${dBreve(iso(d))}`, `The first one enters Actions on ${dBreve(iso(d))}`) : ""; };
+  return `<div class="sect">${T("Scadenze", "Deadlines")}</div>${l.map(s => { const p = piede(s), n = scadN(s);
+    return `<div class="scadc"><button class="scadt" data-scmod="${esc(s.id)}"><span><b>${esc(s.t)}</b><small>${esc(dBreve(s.data))} · ${((SCOGNI.find(o => o[0] === scadRip(s)) || [0, ""])[1]).toLowerCase()}</small></span><small class="scadq ${n < 0 && !scadFinita(s) ? "late" : ""}">${scadFra(n)}</small></button>
+      ${s.fare.length ? `<div>${s.fare.map((x, i) => riga(s, x, i)).join("")}</div>` : ""}${p ? `<p>${p}</p>` : ""}</div>`; }).join("")}<div class="rpn"><button class="rvu" data-scnew="${esc(c.id)}">${T("Nuova scadenza", "New deadline")}</button></div>`;
+}
+
+/* il modulo, nel pannello accanto (sul telefono a tutta pagina), per una scadenza nuova o per una che c'è già */
+function scadApri(cid, id){
+  const x = id && scadTrova(id), n = x ? {id, c: x.c.id, t: x.s.t, data: x.s.data, rip: scadRip(x.s), fare: x.s.fare.map(({id, t, k}) => ({id, t, k}))} : {c: cid, t: "", data: "", rip: "anno:1", fare: [{t: "", k: 14}]};
+  n.era = JSON.stringify(n); state.newScad = n; state.gsel = "__scad"; state.gopen = true; state.peekSide = "right"; state.peekIn = true; render(); if (!id) $("#sct")?.focus(); }
+const scadCambiata = n => { const {era, ...x} = n; return JSON.stringify(x) !== era; };
+function renderNewScad(){
+  const n = state.newScad, sel = (att, l, v, cls = "") => `<select class="fi ${cls}" ${att}>${l.map(([k, t]) => `<option value="${esc(k)}" ${String(k) === String(v) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  const perche = () => !n.t.trim() ? T("Scrivi cosa scade", "Write what's due") : !n.data ? T("Scegli il giorno", "Choose the day") : "";
+  const quando = k => { if (!n.data) return ""; const d = addD(fromIso(n.data), -k); return d < TD ? T("subito", "right away") : dBreve(iso(d)); };
+  const ogni = SCOGNI.some(o => o[0] === n.rip) ? SCOGNI : [...SCOGNI, [n.rip, repShort({unit: n.rip.split(":")[0], n: +n.rip.split(":")[1], days: []})]], prima = k => SCPRIMA.some(p => p[0] === k) ? SCPRIMA : [...SCPRIMA, [k, T(`${k} giorni prima`, `${k} days before`)]];
+  const anello = '<span class="ring" style="position:absolute;left:0;top:50%;margin-top:-6.5px"></span>';
+  $("#day").innerHTML = `<div class="shd"><button class="ibtn" id="gx" title="${T("Chiudi", "Close")}">${I.x}</button></div>
+  <div class="gdet nf">
+    <button class="back" id="bk">‹ ${T("Annulla", "Cancel")}</button>
+    <div class="gk">${n.id ? T("Scadenza", "Deadline") : T("Nuova scadenza", "New deadline")}</div>
+    <input class="tin" id="sct" placeholder="${T("Cosa scade?", "What's due?")}" value="${esc(n.t)}" autocomplete="off">
+    <p class="hint2">${T("Un giorno da non mancare: «Rinnovo del dominio», «Fine del contratto».", "A day you can't miss: “Domain renewal”, “End of contract”.")}</p>
+    <div class="row"><span class="lab">${T("Cliente", "Client")}</span>${sel('id="scc"', clients.map(c => [c.id, c.nome]), n.c)}</div>
+    <div class="row"><span class="lab">${T("Scade il", "Due on")}</span><input class="fi dt" type="date" id="scd" value="${esc(n.data)}"></div>
+    <div class="row"><span class="lab">${T("Si ripete", "Repeats")}</span>${sel('id="sco"', ogni, n.rip)}</div>
+    <div class="sect" style="margin-top:24px">${T("Da fare prima", "To do before")}</div>
+    <p class="hint2" style="margin-top:-4px">${T("Ognuna ha il suo giorno, ed entra nelle Azioni una settimana prima.", "Each one has its own day, and enters Actions a week before it.")}</p>
+    <div>${n.fare.map((x, i) => `<div class="msr scadm">${anello}<input class="fi" data-scf="${i}" placeholder="${T("Cosa va fatto", "What needs doing")}" value="${esc(x.t)}">${sel(`data-sck="${i}" aria-label="${T("Quanto prima", "How long before")}"`, prima(x.k), x.k, "scadk")}<span class="scadg">${quando(x.k)}</span><button class="ibtn" data-scx="${i}" title="${T("Togli", "Remove")}">${I.x}</button></div>`).join("")}</div>
+    <div class="msr gh">${anello}<button class="gbtn" id="scadd">${n.fare.length ? T("Un'altra cosa", "Another thing") : T("Una cosa da fare", "A thing to do")}</button></div>
+    ${n.id ? viaBtn("scadenza", n.id) : ""}
+  </div>
+  <div class="nfoot"><span id="scm">${perche()}</span><button class="btn ann" id="scann">${T("Annulla", "Cancel")}</button><button class="btn main" id="scok" ${perche() ? "disabled" : ""}>${n.id ? T("Salva", "Save") : T("Crea scadenza", "Create deadline")}</button></div>`;
+  const upd = () => { $("#scok").disabled = !!perche(); $("#scm").textContent = perche(); }, altra = () => { n.fare.push({t: "", k: 7}); render(); const l = $$("[data-scf]"); l[l.length - 1].focus(); };
+  $("#sct").oninput = e => { n.t = e.target.value; upd(); };
+  $("#scc").onchange = e => { n.c = e.target.value; }; $("#sco").onchange = e => { n.rip = e.target.value; };
+  $("#scd").onchange = e => { n.data = e.target.value; upd(); $$(".scadg").forEach((g, i) => { g.textContent = quando(n.fare[i].k); }); };   // senza ridisegnare: il campo della data tiene il cursore mentre scrivi l'anno
+  $$("[data-scf]").forEach(el => { el.oninput = () => { n.fare[+el.dataset.scf].t = el.value; }; el.onkeydown = e => { if (e.key === "Enter" && el.value.trim()) altra(); }; });
+  $$("[data-sck]").forEach(el => el.onchange = () => { const i = +el.dataset.sck; n.fare[i].k = +el.value; $$(".scadg")[i].textContent = quando(+el.value); });
+  $$("[data-scx]").forEach(b => b.onclick = () => { n.fare.splice(+b.dataset.scx, 1); render(); });
+  $("#scadd").onclick = altra;
+  const cancel = () => guardForm(closePanel); $("#gx").onclick = cancel; $("#bk").onclick = cancel; $("#scann").onclick = cancel;
+  $("#scok").onclick = () => { if (perche()) return; const id = scadSalva(n); state.newScad = null; state.gsel = null; state.gopen = false; if (state.projOpen !== n.c && C(state.projOpen)) posaPagina(n.c);
+    toast(n.id ? T("Salvata", "Saved") : T("Scadenza creata", "Deadline created")); return id; };
+}
+/* salva il modulo. In una scadenza che c'è già cambia solo quello che hai toccato (il resto può essere arrivato da un altro dispositivo), e la segue anche
+   quello che è già nelle Azioni: il nome, il giorno, il cliente. Le azioni fatte restano com'erano */
+function scadSalva(n){
+  const rip = v => v ? {unit: v.split(":")[0], n: +v.split(":")[1]} : null, fare = n.fare.filter(x => x.t.trim()).map(x => ({...x, t: x.t.trim(), id: x.id || newId("f")})), c = C(n.c), t = n.t.trim();
+  const x = n.id && scadTrova(n.id); let s = x && x.s;
+  if (!s) { s = {id: newId("s"), t, data: n.data, rip: rip(n.rip), gg: fromIso(n.data).getDate(), giro: 0, fare}; c.scadenze = [...scadDi(c), s]; scadMetti(c, s); return s.id; }
+  const era = JSON.parse(n.era), prima = new Map(era.fare.map(y => [y.id, y])), tutto = s.fare.length > 0 && scadTutto(s), viva = a => a && !["fatta", "scartata"].includes(a.stato);
+  s.t = t !== era.t ? t : s.t; if (n.rip !== era.rip) s.rip = rip(n.rip);
+  if (n.data !== era.data) { const salto = giorniA(fromIso(n.data)) - giorniA(fromIso(era.data)); s.data = n.data; s.gg = fromIso(n.data).getDate(); delete s.fatta;
+    if (tutto && salto > 45) s.giro = scadGiro(s) + 1; }   // tutto fatto e l'hai portata tu alla volta dopo: le cose ricominciano
+  if (x.c !== c) { x.c.scadenze = scadDi(x.c).filter(y => y !== s); c.scadenze = [...scadDi(c), s]; actions.forEach(a => { if (a.scad === s.id && viva(a)) a.cliente = c.id; }); }
+  s.fare.filter(y => prima.has(y.id) && !fare.some(z => z.id === y.id)).forEach(y => { if (viva(scadAz(s, y))) scadTogli(s, y); });
+  const qui = new Map(s.fare.map(y => [y.id, y]));
+  s.fare = [...fare.map(y => { const v = qui.get(y.id), p = prima.get(y.id); return !v ? y : {...v, t: p && p.t === y.t ? v.t : y.t, k: p && p.k === y.k ? v.k : y.k}; }), ...s.fare.filter(y => !prima.has(y.id))];
+  s.fare.forEach(y => { const a = scadAz(s, y), p = prima.get(y.id); if (!viva(a) || !p) return; if (y.t !== p.t) a.t = y.t;
+    if (y.k === p.k && n.data === era.data) return;
+    if (!scadDentro(s, y) && scadSola(a)) return scadTogli(s, y);   // il suo giorno è tornato lontano: rientra una settimana prima
+    const d = scadPrima(s, y); a.due = promKey(d < TD ? TD : d); });
+  scadAvanti(s); scadMetti(c, s); return s.id;
+}
+function bindScad(){
+  $$("#main [data-scsp]").forEach(b => b.onclick = e => { e.stopPropagation(); const i = b.dataset.scsp.lastIndexOf(":"); scadSpunta(b.dataset.scsp.slice(0, i), +b.dataset.scsp.slice(i + 1)); });
+  $$("#main [data-scmod]").forEach(b => b.onclick = e => { e.stopPropagation(); guardForm(() => scadApri(null, b.dataset.scmod)); });
+  $$("#main [data-scnew]").forEach(b => b.onclick = e => { e.stopPropagation(); guardForm(() => scadApri(b.dataset.scnew)); });
 }
 function clientiPag(){
   const tutti = clients.map(c => ({c, ...progCli(c)})), perNome = (x, y) => x.c.nome.localeCompare(y.c.nome, "it");
@@ -10638,20 +10790,21 @@ function clientiPag(){
     <div class="scroll" id="pscroll"><div class="pwrap clp">${tornaBtn()}<div class="rpg clg"><div>${sez(T("Con un progetto in corso", "With a project in progress"), ora)}${sez(T("Senza un progetto in corso", "No project in progress"), senza)}</div>
       <div><div class="sect">${T("Questa settimana", "This week")}</div>${sett.length ? `<div class="acts">${sett.map(x => cliRiga(x, true)).join("")}</div>`
         : `<p class="clv">${az.length ? T("Niente per i clienti questa settimana.", "Nothing for clients this week.") : T("Qui ci sono le azioni dei clienti che non fanno parte di un progetto. Si aggiungono dalla pagina di ogni cliente.", "Client actions that aren't part of a project show up here. Add them from each client's page.")}</p>`}
-        ${poi.length ? `<div class="sect">${T("Più avanti", "Later")}</div><div class="acts">${poi.map(x => cliRiga(x, true)).join("")}</div>` : ""}</div></div></div></div>`;
+        ${scadSez()}${poi.length ? `<div class="sect">${T("Più avanti", "Later")}</div><div class="acts">${poi.map(x => cliRiga(x, true)).join("")}</div>` : ""}</div></div></div></div>`;
 }
 function clientePag(c){
-  const {vivi, fin} = progCli(c), az = cliOrd(cliAz(c)), week = minsOf(a => a.cliente === c.id || !!a.ms && !!M(a.ms) && M(a.ms).cliente === c.id) / 60, mese = clientMonth(c);
+  const {vivi, fin} = progCli(c), az = cliOrd(cliAz(c).filter(a => !scadMia(a, c))), week = minsOf(a => a.cliente === c.id || !!a.ms && !!M(a.ms) && M(a.ms).cliente === c.id) / 60, mese = clientMonth(c);
   const info = [c.referente && c.referente !== "—" ? `${T("Referente", "Contact")}: ${esc(c.referente)}` : "", week ? `${ore(week)} ${T("h nel calendario questa settimana", "h on the calendar this week")}` : "", mese ? `${ore(mese)} ${T("h fatte a", "h done in")} ${MESI[TD.getMonth()]}` : ""].filter(Boolean).join(" · ");
   const prog = m => { const [d, t, u] = msProgress(m); return `<button class="prow" data-cli="${m.id}"><span><b>${esc(m.titolo)}</b><small>${[pD(m.a) ? `${T("consegna", "due")} ${showD(m.a)}` : "", t ? `${d} ${T("di", "of")} ${t} ${esc(u)}` : T("ancora nessuna azione", "no actions yet")].filter(Boolean).join(" · ")} ${stWord(m.stato)}</small></span>${ICO("chev", 15, 2)}</button>`; };
   return `<div class="scroll" id="pscroll"><div class="pwrap"><div class="pd rp clp">${tornaBtn()}<div class="rph"><h1>${esc(c.nome)}</h1></div>${info ? `<p class="clw">${info}</p>` : ""}
     <div class="rpg"><div>
       <div class="sect">${T("Da fare, fuori dai progetti", "To do, outside projects")}</div>${az.length ? `<div class="acts">${az.map(x => cliRiga(x)).join("")}</div>` : ""}<div class="rpn"><button class="rvu" data-cliaz="${esc(c.id)}">${T("Nuova azione", "New action")}</button></div>
       <div class="sect">${T("Progetti in corso", "Projects in progress")}</div>${vivi.map(prog).join("")}<div class="rpn"><button class="rvu" data-clipr="${esc(c.id)}">${T("Nuovo progetto", "New project")}</button></div>
-    </div><div>${fin.length ? `<div class="sect">${T("Finiti", "Finished")}</div>${fin.map(({m, at}) => `<button class="prow" data-cli="${m.id}"><span><b>${esc(m.titolo)}</b>${at ? `<small>${archGiorno(at)}</small>` : ""}</span>${ICO("chev", 15, 2)}</button>`).join("")}` : ""}</div></div>
+    </div><div>${scadCliente(c)}${fin.length ? `<div class="sect">${T("Finiti", "Finished")}</div>${fin.map(({m, at}) => `<button class="prow" data-cli="${m.id}"><span><b>${esc(m.titolo)}</b>${at ? `<small>${archGiorno(at)}</small>` : ""}</span>${ICO("chev", 15, 2)}</button>`).join("")}` : ""}</div></div>
     <div class="rpz">${viaBtn("cliente", c.id)}</div></div></div></div>`;
 }
 function bindCliente(){
+  bindScad();
   $$("#main [data-cliaz]").forEach(b => b.onclick = e => { e.stopPropagation(); guardForm(() => openQuick("azione", {link: "c:" + b.dataset.cliaz})); });
   $$("#main [data-clipr]").forEach(b => b.onclick = e => { e.stopPropagation(); guardForm(() => { state.newProj = newProjDefaults(b.dataset.clipr); state.gsel = "__newp"; state.gopen = true; state.peekSide = "right"; state.peekIn = true; render(); $("#pt")?.focus(); }); });
   $("#main").onclick = e => { if (state.gopen && !e.target.closest("button, .act")) guardForm(closePanel); };
@@ -11492,7 +11645,7 @@ function qAggiorna(){
    L'unione (store.js) tiene la modifica più recente e lo dice qui, con il valore che non è rimasto: niente sparisce in silenzio. L'avviso
    resta finché non lo chiudi, anche se l'app si ricarica (copia sul dispositivo). Solo i campi che cambi tu: firme di Google, segni e
    valori calcolati no. In una scheda ancora aperta dice che il tuo valore resta solo se salvi */
-const URTI_L = {t: T("Il titolo", "The title"), titolo: T("Il titolo", "The title"), nome: T("Il nome", "The name"), due: T("Il giorno", "The day"), time: T("L'ora", "The time"), rep: T("La ripetizione", "The repeat"), rip: T("La ripetizione", "The repeat"),
+const URTI_L = {scadenze: T("Le scadenze", "The deadlines"), t: T("Il titolo", "The title"), titolo: T("Il titolo", "The title"), nome: T("Il nome", "The name"), due: T("Il giorno", "The day"), time: T("L'ora", "The time"), rep: T("La ripetizione", "The repeat"), rip: T("La ripetizione", "The repeat"),
   rem: T("Il promemoria", "The reminder"), link: T("Di cosa fa parte", "What it's part of"), ms: T("Di cosa fa parte", "What it's part of"), dur: T("La durata", "The duration"), stato: T("Lo stato", "The status"), nota: T("La nota", "The note"), desc: T("La descrizione", "The description"),
   area: T("L'area", "The area"), perche: T("Il perché", "The why"), misura: T("La misura", "The measure"), cal: T("Il calendario", "The calendar"), da: T("L'inizio", "The start"), a: T("La fine", "The end"), date: T("Il momento in calendario", "The time in the calendar"),
   quando: T("Il giorno e l'ora", "The day and time"), loc: T("Il luogo", "The location"), busy: T("Occupato o libero", "Busy or free"), vis: T("La visibilità", "The visibility"), ans: T("La tua risposta", "Your answer"),
@@ -11815,17 +11968,19 @@ const DELK = {
   obiettivo: [G, T("Eliminare l'obiettivo?", "Delete this goal?"), T("Obiettivo eliminato", "Goal deleted"), T("Elimina l'obiettivo", "Delete goal")],
   progetto: [M, T("Eliminare il progetto?", "Delete this project?"), T("Progetto eliminato", "Project deleted"), T("Elimina il progetto", "Delete project")],
   journey: [J, T("Eliminare la Rotta Maggiore?", "Delete this journey?"), T("Rotta Maggiore eliminata", "Journey deleted"), T("Elimina la Rotta Maggiore", "Delete journey")],
-  cliente: [C, T("Eliminare il cliente?", "Delete this client?"), T("Cliente eliminato", "Client deleted"), T("Elimina il cliente", "Delete client")]};
+  cliente: [C, T("Eliminare il cliente?", "Delete this client?"), T("Cliente eliminato", "Client deleted"), T("Elimina il cliente", "Delete client")],
+  scadenza: [id => (scadTrova(id) || {}).s, T("Eliminare la scadenza?", "Delete this deadline?"), T("Scadenza eliminata", "Deadline deleted"), T("Elimina la scadenza", "Delete deadline")]};
 const viaBtn = (k, id) => `<div class="qfdel gvia"><button class="btn ghost danger" data-via="${k}:${esc(id)}">${DELK[k][3]}</button></div>`;
 /* le azioni che spariscono: lei, o tutte quelle della cosa eliminata (anche fatte e scartate) */
-const delAz = (k, id) => k === "azione" ? actions.filter(a => a.id === id) : k === "traguardo" || k === "progetto" ? actions.filter(a => a.ms === id) : k === "obiettivo" ? actions.filter(a => goalOf(a) === G(id)) : k === "cliente" ? actions.filter(a => a.cliente === id) : [];
+const delAz = (k, id) => k === "azione" ? actions.filter(a => a.id === id) : k === "traguardo" || k === "progetto" ? actions.filter(a => a.ms === id) : k === "obiettivo" ? actions.filter(a => goalOf(a) === G(id)) : k === "cliente" ? actions.filter(a => a.cliente === id) : k === "scadenza" ? actions.filter(a => a.scad === id && !["fatta", "scartata"].includes(a.stato)) : [];   // di una scadenza quelle fatte restano nell'Archivio
 /* cosa sparisce (dopo il nome, sulla stessa riga) e la riga sotto: i blocchi che escono dal calendario, o i progetti che restano */
 function delDice(k, id){
   const via = new Set(delAz(k, id).map(a => a.id)), n = via.size, b = allBlocks().filter(x => via.has(x.a)).length, pr = milestones.filter(m => m[k] === id).length;
   if (k === "azione") return [b ? T(` sparisce, con ${b === 1 ? "il suo blocco" : `i suoi ${b} blocchi`} nel calendario.`, ` will be deleted, with its ${b === 1 ? "block" : `${b} blocks`} on the calendar.`) : T(" sparisce.", " will be deleted."), ""];
   const ob = k === "progetto" || k === "journey" ? goals.filter(g => g[k] === id).length : 0;   // gli obiettivi dentro un progetto o una Rotta Maggiore restano
   if (k === "journey" || k === "cliente") { const c = [ob && T(ob === 1 ? "il suo obiettivo" : `i suoi ${ob} obiettivi`, ob === 1 ? "its goal" : `its ${ob} goals`), pr && T(pr === 1 ? "il suo progetto" : `i suoi ${pr} progetti`, pr === 1 ? "its project" : `its ${pr} projects`)].filter(Boolean).join(T(" e ", " and "));
-    const sue = n ? T(` sparisce, con ${n === 1 ? "la sua azione" : `le sue ${n} azioni`} fuori dai progetti.`, ` will be deleted, with its ${n === 1 ? "action" : `${n} actions`} outside projects.`) : T(" sparisce.", " will be deleted.");
+    const ns = k === "cliente" ? scadDi(C(id)).length : 0, q = [n && T(`${n === 1 ? "la sua azione" : `le sue ${n} azioni`} fuori dai progetti`, `its ${n === 1 ? "action" : `${n} actions`} outside projects`), ns && T(ns === 1 ? "la sua scadenza" : `le sue ${ns} scadenze`, ns === 1 ? "its deadline" : `its ${ns} deadlines`)].filter(Boolean).join(T(" e ", " and "));
+    const sue = q ? T(` sparisce, con ${q}.`, ` will be deleted, with ${q}.`) : T(" sparisce.", " will be deleted.");
     return [sue, (b ? T(b === 1 ? "Dal calendario esce 1 blocco. " : `Dal calendario escono ${b} blocchi. `, b === 1 ? "1 block leaves the calendar. " : `${b} blocks leave the calendar. `) : "") + (c ? c[0].toUpperCase() + c.slice(1) + T(ob + pr === 1 ? " resta." : " restano.", ob + pr === 1 ? " stays." : " stay.") : "")]; }
   const ms = k === "obiettivo" ? milestones.filter(m => m.goal === id).length : 0;
   const con = [ms && T(ms === 1 ? "il suo traguardo" : `i suoi ${ms} traguardi`, ms === 1 ? "its milestone" : `its ${ms} milestones`), n && T(n === 1 ? "la sua azione" : `le sue ${n} azioni`, n === 1 ? "its action" : `its ${n} actions`)].filter(Boolean).join(T(" e ", " and "));
@@ -11839,6 +11994,7 @@ function delFai(k, id){
   blocks = blocks.filter(b => !via.has(b.a)); for (let i = FUT.length - 1; i >= 0; i--) if (via.has(FUT[i].a)) FUT.splice(i, 1);
   const arr = {traguardo: milestones, progetto: milestones, obiettivo: goals, journey: journeys, cliente: clients}[k];
   if (arr) arr.splice(arr.findIndex(x => x.id === id), 1);
+  const sc = k === "scadenza" && scadTrova(id); if (sc) sc.c.scadenze = scadDi(sc.c).filter(s => s !== sc.s);
   legami();   // i traguardi di un obiettivo, e i progetti di una Rotta Maggiore o di un cliente
 }
 function delChiudi(){ state.delAsk = null; render(); }
@@ -11850,6 +12006,7 @@ function delPulisci(){
   if (state.projOpen && !haPagina(state.projOpen)) paginaPrima();
   if (state.gsel && !String(state.gsel).startsWith("__") && !G(state.gsel) && !M(state.gsel)) { state.gsel = null; state.gopen = false; state.addTo = null; }
   if (state.newFase && !M(state.newFase)) state.newFase = null;
+  if (state.newScad && (!C(state.newScad.c) || state.newScad.id && !scadTrova(state.newScad.id))) { state.newScad = null; if (state.gsel === "__scad") { state.gsel = null; state.gopen = false; } }
   if (state.stWait && !A(state.stWait)) state.stWait = null;
 }
 function renderDelAsk(){
@@ -13036,6 +13193,7 @@ if (window.KAIROS_APP === "fin") { const fin0 = window.KAIROS_FIN_CHANGED;
   window.KAIROS_FIN_CHANGED = () => { fin0(); const x = apriDopo; if (!x) return; if (x.dati) { apriNotifica(x.tag); return; }
     if (Date.now() - x.at > 60e3 || KF.apri(x.id, true) === true) apriDopo = null; }; }
 window.KAIROS_APRI = apriNotifica;
+window.KAIROS_OK = scadGira; if (window.KAIROS_SYNC === "ok") scadGira();
 if (window.KAIROS_APRI_TAG) apriNotifica(window.KAIROS_APRI_TAG); else if (params.has("apri")) apriNotifica(params.get("apri"));
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(() => {});</script>
