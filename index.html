@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "f156a9f718e3";</script>
+<script>window.KAIROS_VER = "dcbc9c738a39";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2131,6 +2131,7 @@ body.light .qsheet.qfull{background:var(--bg);box-shadow:none}
 .qfback{width:40px;height:40px;border-radius:999px;background:var(--col);color:var(--muted);display:grid;place-items:center;flex:none}
 .qftop .btn.main{height:38px;padding:0 18px;font-size:14px}
 .qfull .qtypes{margin:0 0 12px;padding:0 16px}
+@media (max-width:720px){ .qtypes{flex-wrap:wrap;overflow:visible} }   /* 30 dicembre 2026: i tipi sono sei, col cliente: a capo, così si vedono tutti (prima la fila scorreva e l'ultimo restava fuori) */
 .qftit{display:flex;gap:12px;align-items:flex-start;padding:4px 20px 0}
 .qftit .qfring{width:24px;height:24px;border-width:2px;margin-top:5px;flex:none}
 .qftit textarea,.qftit .qfbt{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.015em;resize:none;padding:0;overflow:hidden}
@@ -2458,7 +2459,7 @@ body[data-ptr=anello] .kptr.press::before{width:12px;height:12px}
   .qback{background:transparent}
   .qsheet{width:448px;border-radius:20px;padding:12px 16px 16px;box-shadow:0 26px 60px rgba(8,8,12,.6),0 0 0 1px rgba(255,255,255,.06)}
   .qsheet .qgrab{display:none}
-  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center}   /* i tipi in una riga, senza scorrere: cinque dal 21 dicembre 2026, senza il traguardo */
+  .qsheet .qtypes{gap:2px} .qsheet .qtypes button{flex:1 1 auto;padding:7px 6px;font-size:12.5px;text-align:center;white-space:nowrap} .qsheet:has(.qtypes){width:500px}   /* i tipi in una riga, senza scorrere: sei dal 30 dicembre 2026, col cliente (cinque, in 448 px, dal 21) */
   .qsheet.dps{max-height:calc(100vh - 140px)}
 }
 /* puntatori come quelli del Mac (freccia, manina, testo, mirino), più grandi; due serie da provare (3 dicembre 2026) */
@@ -11606,8 +11607,8 @@ function renderDatePick(q){
    Sul telefono il "+" parte da un promemoria, con i tipi in alto (25 dicembre 2026).
    Obiettivo e progetto si creano qui con il minimo (3 dicembre 2026): poi "Salva" resta dove sei, "Salva e apri" porta alla loro pagina. */
 // 21 dicembre 2026 (Francesco): il traguardo non c'è più, si crea dentro il suo obiettivo; il promemoria viene prima dell'azione
-const QTYPES = [["promemoria",T("Promemoria", "Reminder")],["azione",T("Azione", "Action")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey",T("Rotta Maggiore", "Journey")]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
-const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey",T("Rotta Maggiore", "Journey"),T("una cosa che continua, senza fine", "something that goes on, with no end"),ICO("compass", 18, 1.8)],"-",
+const QTYPES = [["promemoria",T("Promemoria", "Reminder")],["azione",T("Azione", "Action")],["obiettivo",T("Obiettivo", "Goal")],["progetto",T("Progetto", "Project")],["journey",T("Rotta Maggiore", "Journey")],["cliente",T("Cliente", "Client")]];   // gli eventi si aggiungono dal calendario (2 dicembre 2026)
+const QDIAL = [["progetto",T("Progetto", "Project"),T("un lavoro con una consegna", "work with a due date"),ICO("folder2", 18, 1.8)],["journey",T("Rotta Maggiore", "Journey"),T("una cosa che continua, senza fine", "something that goes on, with no end"),ICO("compass", 18, 1.8)],["cliente",T("Cliente", "Client"),T("con i suoi progetti e le sue scadenze", "with their projects and deadlines"),ICO("tesserino", 18, 1.8)],"-",
   ["obiettivo",T("Obiettivo", "Goal"),T(`un risultato entro il ${showD(SEASON.a)}`, `a result by ${showD(SEASON.a)}`),ICO("target", 18, 1.8)],["azione",T("Azione", "Action"),T("una cosa da fare", "something to do"),ICO("chk", 18, 1.8)],"-",
   ["promemoria",T("Promemoria", "Reminder"),T("una cosa da ricordare a un'ora", "something to remember at a time"),ICO("bell", 18, 1.8)]];   // 25 dicembre 2026 (Francesco: «il promemoria deve stare sotto azione»): da solo, sotto un divisore, il più vicino al "+"; prima lì c'era l'azione
 /* l'invito di una pagina vuota: le parole e l'icona sono quelle del "+", e il pulsante apre la stessa creazione (area già scelta dal filtro) */
@@ -11615,7 +11616,7 @@ const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x =>
   return `<div class="invito">${frase ? `<p class="why">${frase}</p>` : ""}<button class="ghost" data-qnew="${tipo}">${ico}<span>${nuovo}<small>${cosa}</small></span></button></div>`; };
 const JICONS = ["ziggurat","germoglio","route","heart","plane","book","coin","bolt"];   // le icone tra cui scegliere per una Rotta Maggiore; finché non scegli (jico vuota) è quella dell'area
 const qDefaults = type => ({type, t:"", due:"", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
-  area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", cal:"", jico:""});
+  area: state.filter === "P" ? "P" : "L", mis:"traguardi", num:"", unita:"", cliente:"", journey:"", dentro:"", cal:"", ref:"", jico:""});
 /* modificare un'azione già creata (5 dicembre 2026): la stessa finestra del "+", già compilata */
 const linkKey = a => a.ms ? a.ms : a.goal ? "g:" + a.goal : a.cliente ? "c:" + a.cliente : "off:" + areaOf(a);
 const repKeyOf = r => !r || !r.unit ? "" : r.unit === "giorno" ? "g" : r.unit === "mese" ? "m" : r.unit === "anno" ? "a"
@@ -11947,9 +11948,10 @@ function qEsci(){
   state.qadd = null; render();
 }
 const QASK = {azione: T("Salvare l'azione?", "Save this action?"), promemoria: T("Salvare il promemoria?", "Save this reminder?"),
-  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare la Rotta Maggiore?", "Save this journey?")};
+  obiettivo: T("Salvare l'obiettivo?", "Save this goal?"), progetto: T("Salvare il progetto?", "Save this project?"), journey: T("Salvare la Rotta Maggiore?", "Save this journey?"), cliente: T("Salvare il cliente?", "Save this client?")};
 function qAskHtml(q){
-  const riga = !q.t.trim() ? `<p>${T("Manca il titolo: con Salva torni a scriverlo.", "The title is missing: Save takes you back to write it.")}</p>`
+  const riga = !q.t.trim() && q.type === "cliente" ? `<p>${T("Manca il nome: con Salva torni a scriverlo.", "The name is missing: Save takes you back to write it.")}</p>`
+    : !q.t.trim() ? `<p>${T("Manca il titolo: con Salva torni a scriverlo.", "The title is missing: Save takes you back to write it.")}</p>`
     : q.type === "promemoria" && !q.due && !q.senza ? `<p>${T("Manca il giorno: con Salva lo scegli.", "The day is missing: Save lets you pick it.")}</p>`
     : q.type === "progetto" && !q.due ? `<p>${T("Manca la consegna: con Salva la scegli.", "The due date is missing: Save lets you pick it.")}</p>`
     : `<p class="exn"><span>${T("Se elimini, perdi «", "If you delete, you lose “")}</span><span class="nt">${esc(q.t.trim())}</span><span>${T("».", "”.")}</span></p>`;
@@ -12082,7 +12084,7 @@ function renderQuickAdd(){
     renderDatePick(q); return; }
   const chips = (key, opts) => `<div class="qchips">${opts.map(([k, l]) => `<button data-qk="${key}" data-qv="${esc(k)}" class="${q[key] === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
   const areaChips = `<div class="qlab">Area</div>${chips("area", [["L", `${adot("L")}${AREA.L}`], ["P", `${adot("P")}${AREA.P}`]])}`;
-  const big = ["obiettivo","progetto","journey"].includes(q.type);
+  const big = ["obiettivo","progetto","journey","cliente"].includes(q.type);
   const body = q.type === "azione" ? `<input class="qin" id="qt" placeholder="${T("Cosa devi fare?", "What do you need to do?")}" value="${esc(q.t)}" autocomplete="off">
       <div class="qlab">${T("Scadenza", "Deadline")}${q.edit ? "" : ` <span>· ${T("se serve", "if you need one")}</span>`}</div><button class="qdate ${q.due ? "set" : ""}" data-qpick>${ICO("calchk", 17, 1.8)}<span>${dueSummary(q)}</span>${ICO("chev", 15, 2)}</button>${qPassatoP(q, "qnote")}
       ${q.edit && blocksAhead(q.edit).length ? (bs => `<div class="qlab">${T("In calendario", "In the calendar")}</div><div class="qdate set" style="cursor:default">${ICO("clock", 17, 1.8)}<span style="${q.unplan ? "text-decoration:line-through;opacity:.55" : ""}">${bs.map(b => `${dayName(fromKey(b.date))} ${hhmm(b.s)} – ${hhmm(b.s + b.dur)}`).join(", ")}</span><button class="btn ghost" data-qunplan style="flex:none;width:auto;margin-left:auto;padding:5px 12px">${q.unplan ? T("Rimetti", "Put back") : T("Togli", "Remove")}</button></div>${q.unplan ? `<p class="qnote" style="margin:2px 2px 0;font-size:12.5px;color:var(--faint)">${T("Quando salvi esce dal calendario e resta tra le azioni, con la sua scadenza.", "When you save, it leaves the calendar and stays with your actions, keeping its deadline.")}</p>` : ""}`)(blocksAhead(q.edit)) : ""}
@@ -12110,6 +12112,9 @@ function renderQuickAdd(){
       ${areaChips}
       <div class="qlab">${T("Icona", "Icon")}</div><div class="qchips qicons">${JICONS.map(k => `<button data-qk="jico" data-qv="${k}" class="${(q.jico || ICO_AREA[q.area]) === k ? "on" : ""}" aria-label="${k}">${ICO(k, 18, 1.8)}</button>`).join("")}</div>
       <p class="qnote" style="margin:0 2px;font-size:12.5px;color:var(--faint)">${T("Non ha una consegna: raccoglie gli obiettivi e i progetti che ne fanno parte.", "It has no due date: it gathers the goals and projects that belong to it.")}</p>`
+    /* 30 dicembre 2026 (Francesco: «mettiamo la possibilità di creare clienti nel +»): prima un cliente nasceva solo dentro «Nuovo progetto», e finché non ce n'era uno la sua pagina non si vedeva da nessuna parte */
+    : q.type === "cliente" ? `<input class="qin" id="qt" placeholder="${T("Come si chiama il cliente?", "What's the client's name?")}" value="${esc(q.t)}" autocomplete="off">
+      <div class="qlab">${T("Referente", "Contact")} <span>· ${T("se c'è", "if there is one")}</span></div><input class="qsel" id="qref" placeholder="${T("Con chi parli", "Who you talk to")}" value="${esc(q.ref)}" autocomplete="off">`
     : `<input class="qin" id="qt" placeholder="${T("Cosa devi consegnare?", "What do you need to deliver?")}" value="${esc(q.t)}" autocomplete="off">
       ${areaChips}
       ${q.area === "L" ? `<div class="qlab">${T("Cliente", "Client")}</div><select class="qsel" id="qcl"><option value="">${T("Nessun cliente", "No client")}</option>${clients.map(c => `<option value="${esc(c.id)}" ${q.cliente === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}</select>`
@@ -12172,6 +12177,7 @@ function renderQuickAdd(){
   const qu0 = sh.querySelector("[data-qunplan]"); if (qu0) qu0.onclick = () => { q.unplan = !q.unplan; K.suono.scelta(1, 1.3); render(); };
   const qn = $("#qnum"); if (qn) qn.oninput = e => { q.num = e.target.value; };
   const qu = $("#qunit"); if (qu) { qu.oninput = e => { q.unita = e.target.value; }; qu.onkeydown = e => { if (e.key === "Enter") save(e.metaKey || e.ctrlKey); }; }
+  const qrf = $("#qref"); if (qrf) { qrf.oninput = e => { q.ref = e.target.value; }; qrf.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); save(e.metaKey || e.ctrlKey); } }; }
   const qc = $("#qcl"); if (qc) qc.onchange = e => { q.cliente = e.target.value; if (q.cliente && q.journey) { q.journey = ""; render(); $("#qcl")?.focus(); } };
   const qde = $("#qdentro"); if (qde) qde.onchange = e => { q.dentro = e.target.value; };
   const qj = $("#qjo"); if (qj) qj.onchange = e => { q.journey = e.target.value; if (q.journey && q.cliente) { q.cliente = ""; render(); $("#qjo")?.focus(); } };   // di un cliente o di una Rotta Maggiore, non di tutti e due
@@ -12228,12 +12234,13 @@ function renderQuickAdd(){
     // obiettivo e progetto: lo stesso oggetto che crea il modulo completo
     if (q.type === "progetto" && !q.due) { sh.querySelector("[data-qpick]").click(); return; }
     const id = q.type === "journey" ? (journeys.push({id: "j" + (++uid), nome: q.t.trim(), ico: q.jico || ICO_AREA[q.area], area: q.area}), journeys[journeys.length - 1].id)
+      : q.type === "cliente" ? (clients.push({id: newId("c"), nome: q.t.trim(), referente: q.ref.trim() || "—", oreMese: 0}), clients[clients.length - 1].id)
       : q.type === "obiettivo"
       ? createGoal({...newGoalDefaults(), area: q.area, cal: CALS[q.area].includes(q.cal) ? q.cal : CALS[q.area][0], titolo: q.t, mis: q.mis, num: q.num, unita: q.unita, dentro: q.dentro, ms: []})
       : createProj({...newProjDefaults(), area: q.area, cal: CALS[q.area][0], titolo: q.t, cliente: q.area === "L" ? q.cliente : "", journey: q.journey, consLbl: q.due, az: []});
     state.qadd = null;
     if (andOpen) { K.suono.premi(); guardForm(() => openItem(id)); return; }
-    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Rotta Maggiore creata", "Journey created") : T("Progetto creato", "Project created"), q.t.trim());
+    render(); sorrisoMini(q.type === "obiettivo" ? T("Obiettivo creato", "Goal created") : q.type === "journey" ? T("Rotta Maggiore creata", "Journey created") : q.type === "cliente" ? T("Cliente creato", "Client created") : T("Progetto creato", "Project created"), q.t.trim());
   }
   sh.querySelector("[data-qsave]").onclick = () => save(false);
   const qo = sh.querySelector("[data-qopen]"); if (qo) qo.onclick = () => save(true);
@@ -13160,7 +13167,7 @@ renderBar(); render(); if (eraQui) scrRimetti(eraQui.scr);
 /* una scheda aperta e non toccata (anche quella della notifica di prima) si può sostituire; una dove hai cambiato qualcosa no */
 const qPulita = q => { if (!q) return true; if (q.pick || q.unplan) return false; const t = (q.t || "").trim();
   if (!q.edit) return !t && q.due === qDefaults(q.type).due && !((q.type === "azione" ? q.nota : q.type === "promemoria" ? q.desc : "") || "").trim()
-    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim()));   // nuova: niente di scritto e nessun giorno scelto
+    && !(q.type === "obiettivo" && q.mis === "numero" && (q.num || q.unita.trim())) && !(q.type === "cliente" && q.ref.trim());   // nuova: niente di scritto e nessun giorno scelto
   if (q.type === "azione") { const a = A(q.edit); return !!a && t === (a.t || "").trim() && q.due === q.due0 && q.rep === q.rep0 && q.stato === q.stato0
     && q.dur === a.dur && (q.nota || "") === (a.nota || "") && q.link === linkKey(a) && (q.rem || "") === (a.rem || "") && q.time === (a.time != null ? a.time : null); }
   if (q.type === "promemoria") { const p = PR(q.edit); return !!p && t === (p.t || "").trim() && q.due === q.due0 && q.rep === q.rep0
