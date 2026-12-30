@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "dcbc9c738a39";</script>
+<script>window.KAIROS_VER = "d47e7a37dd2f";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,6 +114,7 @@ body.embed .shell{height:100vh}
 .top h1{margin:0;font-size:29px;font-weight:600;letter-spacing:-.015em;line-height:1.1;white-space:nowrap}
 .top .sub{color:var(--faint);font-size:12.5px;white-space:nowrap}
 .top .sp{flex:1}
+@media (min-width:721px){ .kapp > main > .top{padding-top:32px} }   /* 30 dicembre 2026 (Francesco: più spazio sopra il titolo in Promemoria e Azioni): lo stesso per tutte le pagine al centro di Goals sul Mac; prima 18 px */
 .hrs{font-size:12px;color:var(--faint);white-space:nowrap}
 .hrs b{color:var(--ink);font-weight:600}
 .pills,.tabs{display:flex;gap:2px;background:var(--col);border-radius:999px;padding:3px;position:relative;isolation:isolate}
@@ -335,9 +336,13 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .az .go2:hover{background:var(--hover);color:var(--ink)}
 .az .rw:hover .go2,.az .card.rip .go2{opacity:1}
 .az .rw[draggable="true"]{cursor:grab}
-.az .rw + .rw{box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 70%,transparent)}
-.az .rw:hover{background:var(--card);box-shadow:none}
-.az .rw:hover + .rw{box-shadow:none}
+/* 30 dicembre 2026 (Francesco: «voglio un divider dritto»): il filo tra le righe è una linea dritta tra i margini del testo. Prima era l'ombra della riga, e agli estremi seguiva i suoi angoli
+   tondi («la curvina»). Vale per Azioni, Promemoria, Scadenze e Archivio, sul Mac e sul telefono */
+.drow,.az .sum{position:relative}
+.az :is(.rw + .rw,.sum + .sum,.sum + .rw)::before,.drow + .drow::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--filo,color-mix(in srgb,var(--line) 70%,transparent));pointer-events:none}
+.drow + .drow::before{background:var(--line)}
+.az :is(.rw,.sum):hover::before,.az :is(.rw,.sum):hover + :is(.rw,.sum)::before{opacity:0}
+.az .rw:hover{background:var(--card)}
 .az .card.rip .rw:hover{background:color-mix(in srgb,var(--warn) 12%,var(--bg))}
 .az .rw .ring{margin-top:0}
 .az .rw.fatta .tt{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1.5px}
@@ -368,7 +373,6 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:rel
 .az .sum:hover{background:var(--card);color:var(--ink)}
 .az .sum b{color:var(--ink);font-weight:600;margin-right:6px}
 .az .sum .ar2{color:var(--faint)}
-.az .sum + .sum,.az .sum + .rw{box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 70%,transparent)}
 .az .foot{font-size:12px;color:var(--faint);margin:14px 6px 0;line-height:1.55}
 .az .empty{font-size:13px;color:var(--faint);padding:14px}
 
@@ -1615,7 +1619,7 @@ body.light .exconfb{background:#FDFDFE} body.light .exconfa .btn.main{color:#FFF
 @media (max-width:720px){ .top .hchip{display:none} }
 /* le testate dei pannelli laterali sulla stessa riga del titolo */
 .dhead{padding-top:20px}
-.dhead .drow{padding:0;border-radius:0;box-shadow:none}
+.dhead .drow{padding:0;border-radius:0}
 /* "Consegne" nella linea del tempo: carattere dell'interfaccia, più grande e più chiaro (prima Eiko 10,5 px, si leggeva poco) */
 .cons2 .ch .rn{font-family:var(--fui,"K Mori"),system-ui,sans-serif;font-size:11px;color:var(--muted);letter-spacing:.07em}
 /* barra in basso del calendario: ingranaggio e avatar negli stessi punti della barra degli Obiettivi (niente scatto quando si gira) */
@@ -1757,6 +1761,9 @@ body.light .capp .tfold{border-right-color:color-mix(in srgb,var(--c) 55%,#16161
    le barre laterali più chiare e con testo più tenue. Il centro resta un grigio scuro, mai nero */
 body[data-sfo=centro]{--bg:#16161A;--side:#1F1F24;--col:#212127;--card:#2A2A31;--hover:#34343B}
 body[data-sfo=centro] :is(.rail,.csb,.day,.rsb){background:var(--side);--col:#28282E;--hover:#323239}
+/* 30 dicembre 2026 (Francesco, A di mockup/barra-sinistra.html): la barra a sinistra di Goals e quella dei calendari hanno il colore del centro, anche quando compaiono sopra la pagina; le divide il filo.
+   Le barre a destra restano un gradino più chiare */
+body[data-sfo=centro] :is(.kapp > .rail,.capp > .csb){--side:var(--bg)}
 body[data-sfo=centro] .rsb{border-left-color:var(--line)}
 body[data-sfo=centro] .rail .nav:not(.on){color:#75757E}
 body[data-sfo=centro] .csbh{color:var(--muted)}
@@ -1835,6 +1842,9 @@ body.light .wkad:not(.one) .adico{font-weight:600}
 /* l'illustrazione è velata: si intravede e prende il colore della colonna; al passaggio torna piena */
 .board.nocol .pcico{opacity:.26;filter:saturate(.55);transition:opacity 260ms cubic-bezier(.2,0,0,1),filter 260ms cubic-bezier(.2,0,0,1)}
 .board.nocol .pc:hover .pcico{opacity:1;filter:none}
+/* 30 dicembre 2026 (Francesco: con la colonna piena il testo deve restare leggibile sopra la grafica): quando le azioni arrivano sull'illustrazione (.piena, la mette pianoPiene) lei si ritira
+   quasi del tutto nel fondo e non si accende più sotto il mouse. Sul telefono il Piano non ha illustrazioni */
+.board.nocol .pc.piena .pcico,.board.nocol .pc.piena:hover .pcico{opacity:.08;filter:saturate(.55)}
 .board.nocol .pc[data-ar] :is(.act:hover,.act.azq){background:color-mix(in srgb,var(--ac) 20%,rgba(255,255,255,.035))}
 .board.nocol .pc[data-ar=L] .add:hover{background:color-mix(in srgb,var(--ac) 20%,rgba(255,255,255,.035))}   /* sul blu scuro del Lavoro il fondo scuro spariva (3 dicembre 2026) */
 /* Azioni: l'illustrazione piccola dell'area, a destra */
@@ -1935,10 +1945,13 @@ body[data-azi=bordo] .az .rw:hover .aico,body[data-azi=fuori] .az .rw:hover .aic
 .hrow > svg{color:var(--faint);flex:none}
 /* 22 dicembre 2026 (Francesco, mockup/home-telefono.html): due gruppi staccati da uno spazio di 6 px (provati 4 e 8; dal 25 dicembre Piano e Revisione, Obiettivi e Azioni); le icone delle pagine sono corallo; sotto, i progetti con la data di consegna
    nella casellina e le Rotte Maggiori con la loro icona, nel colore dell'area (--a); la foto ha la forma delle caselline; al tocco (.giu) la casellina si accende */
-.hrev{display:flex;flex-direction:column;gap:6px} .hgrp .hrow:not(.cosa) .hic{color:var(--acc)} .hrev .hgrp:first-child{border-radius:16px 16px 4px 4px} .hrev .hgrp:last-child{border-radius:4px 4px 16px 16px}
-.hsec{margin:6px 2px -6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+/* 30 dicembre 2026 (Francesco: «fai angolo puro per la parte bassa di revisione e la parte alta di obiettivi»): i due gruppi sono attaccati, ad angoli dritti, divisi dallo stesso filo delle righe; prima 6 px di spazio e angoli da 4 */
+.hgrp .hrow:not(.cosa) .hic{color:var(--acc)} .hrev .hgrp:first-child{border-radius:16px 16px 0 0} .hrev .hgrp:last-child{border-radius:0 0 16px 16px}
+body:not(.light) .hrev .hgrp + .hgrp .hrow:first-child{box-shadow:inset 0 1px 0 var(--line)} body.light .hrev .hgrp + .hgrp{margin-top:-1px}   /* in chiaro ogni gruppo ha già il suo filo intorno: i due si sovrappongono e ne resta uno */
+/* 30 dicembre 2026 (Francesco: le scritte «Progetti» e «Rotte maggiori» più grandi): titoli in PP Eiko a 22 px, come i nomi delle aree; prima etichette grigie in maiuscolo da 11,5 */
+.hsec{margin:12px 2px -4px;font-family:var(--fd,var(--fui,"K Object")),system-ui,sans-serif;font-size:22px;line-height:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 /* il titolo si tocca (27 dicembre 2026, Francesco: «dal titolo, ma senza chevron»): corallo sotto il dito, come sotto il mouse nella barra del Mac. L'area è più grande della scritta */
-.hsec button{position:relative;display:block;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:color .18s} .hsec button::after{content:"";position:absolute;inset:-20px -14px -8px} .hsec button.giu{color:var(--acc);transition-duration:0s}
+.hsec button{position:relative;display:block;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:color .18s} .hsec button::after{content:"";position:absolute;inset:-14px -14px -8px} .hsec button.giu{color:var(--acc);transition-duration:0s}
 /* le forme vuote di un progetto e di una Rotta Maggiore: stessi angoli, spazi e altezza, coi trattini al posto del fondo */
 .gvuoto,.hrow.hvuoto{border:1.5px dashed color-mix(in srgb,var(--faint) 60%,transparent);color:var(--muted);transition:color .15s,border-color .15s}
 .gvuoto{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:107px;padding:15px 16px 14px;border-radius:14px;text-align:left} .gvuoto.progetto{min-height:161px}
@@ -1959,14 +1972,24 @@ body.light .hrow.cosa .hic,body.light .hgrp .hrow.cosa.giu .hic{color:color-mix(
 .hrow.alert .hic svg{width:18px;height:18px} .hrow.alert{background:color-mix(in srgb,var(--warn) 10%,var(--col));border-radius:16px} .hrow.alert .hic{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)} .hrow.alert .hl b{color:var(--warn)}
   .hrow.alert.gia{background:color-mix(in srgb,var(--wait) 10%,var(--col))} .hrow.alert.gia .hic{background:color-mix(in srgb,var(--wait) 22%,transparent);color:var(--wait)} .hrow.alert.gia .hl b{color:var(--wait)}
 /* Scadenze */
-.dl{padding:0 16px 120px} .dl.prpag{max-width:764px;margin:0 auto;padding:0 22px 110px} .prpag .invito{margin-top:6px}   /* la pagina Promemoria del Mac (25 dicembre 2026) */
+.dl{padding:0 16px 120px} .dl.prpag{max-width:820px;margin:0 auto;padding:0 22px 110px} .prpag .invito{margin-top:6px}   /* la pagina Promemoria del Mac (25 dicembre 2026) */
 /* 26 dicembre 2026 (Francesco: «il centro della pagina essere più centrato rispetto al core della pagina»): la colonna sta in mezzo, e il titolo parte dal suo bordo */
-.top.prtop{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}
+.top.prtop{padding-left:max(22px,calc((100% - 776px)/2));padding-right:max(22px,calc((100% - 776px)/2))}
+/* 30 dicembre 2026 (Francesco: «inserisci la grafica di lavoro o personale per ogni reminder come nella pagina azione», «se serve allunga la riga»): l'illustrazione dell'area
+   sbuca a destra come in Azioni, e la colonna è più larga di 56 px (776, prima 720) per farle posto. Dove la pagina è stretta non c'è: restano il trattino e la parola */
+.prpag .drow .aico{display:none}
+@media (min-width:721px){ .scroll:has(> .prpag){container:prs / inline-size} }
+@media (min-width:721px){ @container prs (min-width:560px){
+  .prpag .drow{padding-right:68px;overflow:hidden}
+  .prpag .drow > *:not(.aico){position:relative;z-index:1}
+  .prpag .drow .aico{display:block;position:absolute;z-index:0;right:-30px;top:50%;width:88px;height:88px;transform:translateY(-34%);pointer-events:none;opacity:.42;filter:saturate(.6);transition:opacity 240ms cubic-bezier(.2,0,0,1),filter 240ms cubic-bezier(.2,0,0,1)}
+  .prpag .drow .aico .aimg{width:100%;height:100%;filter:drop-shadow(-6px 8px 10px rgba(10,10,14,.55))} body.light .prpag .drow .aico .aimg{filter:drop-shadow(-6px 8px 10px rgba(20,20,32,.22))}
+  .prpag .drow:hover .aico{opacity:1;filter:none}
+} }
 .dgh{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)} .dgh span{color:var(--muted)}
 .dcard{background:var(--col);border-radius:16px;padding:4px}
 .dcard.dim{background:color-mix(in srgb,var(--col) 60%,var(--bg))}   /* Senza data (20 dicembre 2026), come «Senza scadenza» delle Azioni sul Mac (.az .card.dim) */
 .drow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px}
-.drow + .drow{box-shadow:0 -1px 0 var(--line)}
 .drow .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .drow .t{font-size:15px;line-height:1.3}
 .drow small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .drow small i{width:3px;height:10px;border-radius:2px;flex:none}
@@ -3058,13 +3081,11 @@ body.light .az .card.rip{background:color-mix(in srgb,var(--warn) 9%,#FFFFFF);bo
 body.light .az .card.rip .gut .s,body.light .az .gut .s{color:#B5322A}
 body.light .az .card.rip .du{background:#FFFFFF;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 22%,transparent)}
 body.light .az .card.rip .rw:hover{background:color-mix(in srgb,var(--warn) 14%,#FFFFFF)}
-body.light .az .card.rip .rw + .rw{box-shadow:0 -1px 0 color-mix(in srgb,var(--warn) 18%,transparent)}
+body.light .az .card.rip{--filo:color-mix(in srgb,var(--warn) 18%,transparent)}
 /* Azioni, variante "grigio": carte grigio pieno, righe divise da una linea bianca */
 body.light[data-azl=grigio] .az .card:not(.rip){background:#E9E9ED}
-body.light[data-azl=grigio] .az .card:not(.rip) .rw + .rw{box-shadow:0 -1.5px 0 #FFFFFF}
 body.light[data-azl=grigio] .az .card:not(.rip) .rw:hover{background:#DFDFE4}
 body.light[data-azl=grigio] .az .card:not(.rip) .du{background:#FFFFFF}
-body.light[data-azl=grigio] .az .card:not(.rip) .sum + .sum,body.light[data-azl=grigio] .az .card:not(.rip) .sum + .rw{box-shadow:0 -1.5px 0 #FFFFFF}
 body.light[data-azl=grigio] .az .card:not(.rip) .sum:hover{background:#DFDFE4}
 /* Azioni, variante "colore": ogni riga col colore della sua area, la carta resta chiara */
 body.light[data-azl=colore] .az .card:not(.rip){background:#F1F1F4;padding:6px}
@@ -3523,7 +3544,7 @@ body.light .capp :is(.wk,.wkb,.wkad,.wkh,.dayv){background-color:var(--foglio)!i
 body.light .capp :is(.wkb .tl.we,.wkb .tl.we.on,.wkad .adsep.we,.wkad .adsep.we.on,.mc.we),body.light .capp .wkh button.we{background-color:var(--festivo)!important}
 body.light .wkad .adico{background:none!important}
 body.light .srow + .srow{border-color:var(--line)!important}
-body.light[data-azl] .az .card:not(.rip) :is(.rw + .rw,.sum + .sum,.sum + .rw){box-shadow:0 -1px 0 var(--line)!important}
+body.light .az .card:not(.rip){--filo:var(--line)} body.light :is(.drow:hover::before,.drow:hover + .drow::before){opacity:0}
 body.light[data-azl] .az .card:not(.rip) :is(.rw,.sum):hover,body.light[data-azl] .az .card:not(.rip) .du,body.light .az .card .rw :is([data-when],.qd){background:var(--col)!important}
 body.light .sset .pills{background:var(--hover)!important} body.light .sset .fi{background-color:var(--foglio)!important;border-color:var(--line)!important}
 body.light :is(.pills,.tabs,.ftabs,.fpills,.hchip,.srch,.hbtn,.nav3.pillola){box-shadow:none!important}
@@ -3538,9 +3559,9 @@ body.light .fapp .pcard{--tc:var(--c)}
 body.light .fapp :is(.pcard,.hero .fc.tin,.hero.e > .kpi.tot.tin),
 :root body :is(.gc.gc.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head){
   --ink:#F7F7FA;--muted:#ECECF1;--faint:#E6E6EC;--line:color-mix(in srgb,#F7F7FA 24%,transparent);--warn:#FFD3CD;--acc:#FFD3CD;--wait:#F6DE9E;--ok:#A6E0B7;--cal:#D6CBFF;color:var(--ink);
-  background:linear-gradient(150deg,oklch(from var(--tc) .49 calc(c * .8) h) 0%,oklch(from var(--tc) .43 calc(c * .8) calc(h - 12)) 50%,oklch(from var(--tc) .36 calc(c * .8) calc(h - 28)) 100%)!important;
+  background:linear-gradient(150deg,oklch(from var(--tc) calc(.49 + var(--su,0)) calc(c * .8) h) 0%,oklch(from var(--tc) calc(.43 + var(--su,0)) calc(c * .8) calc(h - 12)) 50%,oklch(from var(--tc) calc(.36 + var(--su,0)) calc(c * .8) calc(h - 28)) 100%)!important;
   border-color:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)!important}
-:root body .gc.gc.gc[data-ar]:not(.ab):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent)!important}
+@media (hover:hover){ :root body .gc.gc.gc[data-ar]:not(.ab):hover{--su:.02} }   /* 30 dicembre 2026 (Francesco: il bordo non cambia e non si illumina): sotto il mouse solo il fondo, appena più chiaro; prima il filo passava dal 10 al 34% */
 :root body .gc.gc.gc[data-ar].on:not(.ab){box-shadow:inset 0 0 0 2px var(--ink)!important}
 :root body :is(.gc[data-ar]:not(.ab),.board.nocol .pc[data-ar],.plist .goal[data-ar],.arow.rdc .head) :is(.gt,h3,h3 span){color:var(--ink)!important}
 :root body :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .t small{color:var(--wait)!important}
@@ -9793,6 +9814,14 @@ function planGroups(){
 /* il titolo dell'obiettivo fermo in cima mentre scorri le sue azioni (telefono, ed elenco sul Mac). .su: è fermo, e prende un fondo pieno
    perché le azioni ci passano sotto; al suo posto resta trasparente, com'era */
 const titoli = () => { const sc = $("#pscroll"); if (!sc) return; const y = sc.getBoundingClientRect().top; $$("#pscroll .goal").forEach(g => { const r = g.getBoundingClientRect(); g.classList.toggle("su", r.top < y - 1 && r.bottom > y); }); };
+/* una colonna del Piano è «piena» quando le sue righe arrivano sull'illustrazione in fondo (o scorrono): allora l'illustrazione lascia il posto al testo.
+   Si ricalcola quando la colonna o quello che contiene cambia altezza (finestra, pannello del giorno, «+ Azione» aperto) */
+const colPiena = c => { const b = c.querySelector(".pcb"), im = c.querySelector(".pcico"); if (!b || !im) return;
+  const giu = Math.max(0, ...[...b.children].map(x => x.getBoundingClientRect().bottom)), r = im.getBoundingClientRect();
+  c.classList.toggle("piena", b.scrollHeight > b.clientHeight + 1 || giu > r.top); };
+const pienaRO = new ResizeObserver(xs => new Set(xs.map(x => x.target.closest(".pc")).filter(Boolean)).forEach(colPiena));
+function pianoPiene(){ pienaRO.disconnect();
+  $$("#main .board.nocol .pc").forEach(c => { colPiena(c); [c, ...c.querySelectorAll(".pcb > *")].forEach(x => pienaRO.observe(x)); }); }
 function renderPlan(){
   state.propSel = state.propSel || {};
   const [tg, tr] = weekSplit();
@@ -9816,7 +9845,7 @@ function renderPlan(){
     ${!dp.length ? "" : ph ? `<button class="ripban gia" data-s="dapian"><span class="ri">${I.target}</span><b>${DP_LBL}</b><i class="n">${dp.length}</i><span class="sp"></span>${ICO("chev", 16, 2)}</button>` : `<div class="ripbar gia"><b>${DP_LBL}</b>${dp.map(dpRow).join("")}</div>`}
     ${cliPiano(ph)}
     ${body}`;
-  bindPlanProp(); { const sc = $("#pscroll"); if (sc) { sc.onscroll = titoli; titoli(); } }
+  pianoPiene(); bindPlanProp(); { const sc = $("#pscroll"); if (sc) { sc.onscroll = titoli; titoli(); } }
   if (ph) {   // la stagione sta sopra il bordo: compare solo tirando giù dalla cima
     const sc = $("#pscroll"), ps = $("#pseason");
     if (sc && ps) { sc.scrollTop = state.planScroll ?? (ps.offsetHeight + 10); titoli(); sc.onscroll = () => { state.planScroll = sc.scrollTop; titoli(); };
@@ -11484,7 +11513,7 @@ const archRow = x => { if (x.id) return `<div class="act drow" data-aopen="${x.i
   const undo = x.p && (x.p.fatti || []).at(-1) === x.f ? `data-pundo="${x.p.id}" role="checkbox" aria-checked="true" aria-label="${T("Segna come da fare", "Mark as not done")}"` : "";
   const tas = x.p ? promTas(x.p) : "", dd = `<span class="dd">${x.ora ? hhmm(hmOf(x.at)) : ""}</span>`;
   return `<div class="act drow ${tas ? "pt" : ""}"><span class="ring done" ${undo}></span>
-    <span class="dmain"><span class="t">${esc(x.t)}</span><small>${x.p ? `${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}` : `<i style="background:${ar ? areaColor(ar) : "var(--faint)"}"></i>${esc(link)}`}</small></span>
+    <span class="dmain"><span class="t">${esc(x.t)}</span><small>${x.p ? `${promArea(x.p)}${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}` : `<i style="background:${ar ? areaColor(ar) : "var(--faint)"}"></i>${esc(link)}`}</small></span>
     ${tas ? `<span class="ptx">${dd}${tas}</span>` : dd}</div>`; };
 function archHtml(){
   const q = nrm(state.dueQ).trim(), tipo = ARCHV[state.archK] ? state.archK : "tutto", xs = archItems().filter(x => tipo === "tutto" || x.k === tipo).filter(x => !q || nrm(x.t + " " + (x.p && x.p.desc || "")).includes(q));   // anche nella descrizione del promemoria
@@ -12324,11 +12353,13 @@ function promUndo(p){
 }
 /* i tasselli delle proprietà: oggi solo la descrizione (un tocco la copia) */
 const promTas = p => p.desc ? `<span class="ptas"><button class="ptile" data-pcopy="${p.id}" aria-label="${T("Copia la descrizione", "Copy the description")}">${ICO("note", 14, 2)}</button></span>` : "";
+// il trattino del colore dell'area, come sulle azioni: ogni promemoria dice se è Lavoro o Personale (30 dicembre 2026, Francesco); prima in Scadenze e nell'Archivio non si capiva
+const promArea = p => `<i role="img" aria-label="${AREA[p.area || "P"]}" style="background:${areaColor(p.area || "P")}"></i>`;
 // conArea: nella pagina Promemoria «Promemoria» su ogni riga non dice niente, e al suo posto c'è l'area
 const promRow = (p, conArea) => { const dd = !p.due ? "" : `<span class="dd ${promLate(p) ? "late" : ""} ${annoD(promDay(p)) ? "yr" : ""}">${promLbl(p)}${p.rip && p.rip.unit ? ICO("rep", 11, 2.2) : ""}</span>`, tas = promTas(p);
   return `<div class="act drow prom ${tas ? "pt" : ""}" data-pedit="${p.id}"><span class="ring" data-pdone="${p.id}" role="checkbox" aria-checked="false" aria-label="${T("Segna come fatto", "Mark as done")}"></span>
-  <span class="dmain"><span class="t">${esc(p.t)}</span><small>${conArea ? `<i style="background:${areaColor(p.area || "P")}"></i>${AREA[p.area || "P"]}` : `${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}`}</small></span>
-  ${tas ? `<span class="ptx">${dd}${tas}</span>` : dd}</div>`; };
+  <span class="dmain"><span class="t">${esc(p.t)}</span><small>${promArea(p)}${conArea ? AREA[p.area || "P"] : `${ICO("bell", 11, 2)}${T("Promemoria", "Reminder")}`}</small></span>
+  ${tas ? `<span class="ptx">${dd}${tas}</span>` : dd}${conArea ? `<span class="aico" aria-hidden="true">${AICON(p.area || "P", 88)}</span>` : ""}</div>`; };
 /* copiare: dove l'API degli appunti non c'è o rifiuta (una WebView), il vecchio modo */
 function copyText(s){
   const old = () => { const ta = document.createElement("textarea"); ta.value = s; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;opacity:0";
