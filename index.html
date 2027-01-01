@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "988c5ad0d022";</script>
+<script>window.KAIROS_VER = "3eed6aafc0cd";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2123,6 +2123,7 @@ body.light :is(.qfull.qnew,.kapp){--qv:color-mix(in srgb,var(--bg) 70%,transpare
 body .qbbar .btn.main{height:44px;padding:0 18px;border-radius:14px;font-size:14.5px;font-weight:600}
 .qbvelo{position:fixed;inset:0;z-index:2;background:color-mix(in srgb,var(--bg) 45%,transparent);opacity:0;pointer-events:none;transition:opacity 160ms} .qbvelo.su{opacity:1;pointer-events:auto}
 .qbsu > .qbpan:not(.su){pointer-events:none}   /* mentre si chiude non prende i tocchi */
+.qbsu > .qbvelo:not(.su){pointer-events:none} .qbsu > .qbvelo{z-index:1} .qbsu > .qbpan{z-index:2} .qbbar{transition:opacity 160ms} .qbvelo.su ~ .qbbar{opacity:.6}   /* coi tipi aperti il velo copre anche la barra e i tempi pronti: in primo piano resta una finestra sola (Francesco, 1 gennaio 2027) */
 .qbpan{position:absolute;left:14px;right:14px;bottom:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-radius:24px;max-height:calc(100vh - var(--kb,0px) - 96px);overflow-y:auto;scrollbar-width:none;background:var(--qv);-webkit-backdrop-filter:var(--qs);backdrop-filter:var(--qs);box-shadow:var(--qo);
   opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:22% 100%;transition:opacity 120ms,transform 150ms,visibility 0s 150ms}
 .qbpan.su{opacity:1;visibility:visible;transform:none;transition:opacity 150ms,transform 280ms cubic-bezier(.2,.8,.2,1)}
@@ -2130,13 +2131,14 @@ body .qbbar .btn.main{height:44px;padding:0 18px;border-radius:14px;font-size:14
 .qbcas.lar{grid-column:1/-1;height:50px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:0 10px} .qbpan hr{grid-column:1/-1;width:100%;height:1px;margin:2px 0;border:0;background:var(--ql2)}
 body.light .qbcas:not(.avv,.vuo){box-shadow:inset 0 0 0 1px var(--line)}   /* come le caselle del Mac: il velo bianco sul vetro bianco non si vedeva */
 /* 1 gennaio 2027 (Francesco, F di mockup/menu-telefono.html): via la Home. A sinistra la barra dice la pagina in cui sei, e toccandola salgono le altre (.kmenu), in ordine
-   per il pollice: in basso le pagine, sopra un divisore progetti e Rotte Maggiori, in cima la foto e l'ingranaggio. Solo Goals: la barra di Finance resta la .tabbar.t3 */
+   per il pollice: in basso le pagine, nell'ordine del Mac, sopra tra due divisori progetti e Rotte Maggiori, in cima la foto e l'ingranaggio. Solo Goals: la barra di Finance resta la .tabbar.t3 */
 .kmenu,.kmvelo{display:none}
 @media (max-width:720px){
   .kapp > .tabbar.t3{background:var(--qv);-webkit-backdrop-filter:var(--qs);backdrop-filter:var(--qs);box-shadow:var(--qo)}
   html:not(.kvt) .kapp > .tabbar{view-transition-name:none} html.kvt .kapp{--qv:var(--float)}   /* come la barra del Mac: con un nome il vetro non sfoca più, quindi lo ha solo mentre si cambia pagina */
   .kapp > .tabbar.t3 .navind{background:var(--ql2)}
-  .kapp > .tabbar.t3 .fab{flex-basis:50px;height:50px;margin:-1px 10px;box-shadow:none}
+  .kapp > .tabbar.t3 .fab{flex-basis:66px;height:66px;margin:-16px 9px;box-shadow:0 0 0 5px var(--bg),0 10px 22px color-mix(in srgb,var(--acc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .kapp > .tabbar.t3 .fab svg{width:26px;height:26px}   /* esce dalla barra sopra e sotto (Francesco, 1 gennaio 2027: «mi piace di più quando usciva»); l'anello del colore della pagina lo stacca dal vetro, il filo di luce è quello della barra */
   .kapp > .tabbar.t3 button:not(.fab){min-width:0} .tabbar .qui svg{width:23px;height:23px} .tabbar .qui .qnm{max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .kmvelo{display:block;z-index:28;touch-action:none}
   .kmenu{display:grid;position:fixed;bottom:92px;z-index:29;max-height:calc(100dvh - 104px)} .kmenu:not(.su){pointer-events:none}
@@ -2144,10 +2146,11 @@ body.light .qbcas:not(.avv,.vuo){box-shadow:inset 0 0 0 1px var(--line)}   /* co
 }
 ::view-transition-old(kmenu){animation:km-menu-out 130ms cubic-bezier(.55,0,.9,.35) both} ::view-transition-old(kmvelo){animation:km-velo-out 130ms both}
 @keyframes km-menu-out{to{opacity:0;transform:translateY(14px) scale(.96)}} @keyframes km-velo-out{to{opacity:0}}
-.kmcima{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-left:6px} .kmcima > span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--muted)} .kmcima b{font-size:14px;font-weight:600;color:var(--ink)}
-.kmcima button{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ql);color:var(--muted);transition:transform 120ms} .kmcima button:active{transform:scale(.94)} .kmcima button.on{background:var(--acc);color:var(--bg)}
+.kmcima{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-left:6px} .kmcima > span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:var(--muted)} .kmcima > span:first-child b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--fd,"K Eiko"),serif;font-size:20px;line-height:24px;font-weight:600;color:var(--ink)}
+.kmcima button{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ql);color:var(--muted);transition:transform 120ms} .kmcima button:active{transform:scale(.94)} .kmcima button.on{background:var(--acc);color:var(--bg)}
+.kmcima button::after{content:"";position:absolute;inset:-6px -4px}   /* si toccano bene anche a 36 px */
 .kmcima .avt b{font-size:inherit;color:inherit} .kmcima button.av.on{background:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)}
-.kmliste{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:max(96px,min(286px,calc(100dvh - 480px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:16px} .kmliste::-webkit-scrollbar{display:none}
+.kmliste{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:max(96px,min(286px,calc(100dvh - 490px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:16px} .kmliste::-webkit-scrollbar{display:none}
 .kmliste.giu{-webkit-mask:linear-gradient(transparent,#1C1C21 26px);mask:linear-gradient(transparent,#1C1C21 26px)}
 .kmtit{position:relative;grid-column:1/-1;justify-self:start;padding:6px 8px 0;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)} .kmtit::after{content:"";position:absolute;inset:-6px -12px -6px 0} .kmtit:active,.kmtit.on{color:var(--acc)}
 .qbcas.bas{height:44px;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;min-width:0;padding:0 10px 0 11px;font-size:13.5px} .qbcas.bas.tut{grid-column:1/-1;padding-left:7px}
@@ -11434,9 +11437,9 @@ function menuPan(){
   const el = (k, t, tipo, l) => `<button class="kmtit ${qui === k ? "on" : ""}" data-s="${k}">${t}</button>${l.join("") || `<button class="qbcas bas tut vuo" data-qnew="${tipo}"><span class="ric">${QDIAL.find(x => x[0] === tipo)[3]}</span><span>${creaPR[tipo]}</span></button>`}`;
   const avv = (k, cls, ic, l, n) => n ? `<button class="qbcas bas tut avv ${cls} ${qui === k ? "on" : ""}" data-s="${k}"><span class="qbic">${ic}</span><span>${l}</span><small>${az(n)}</small></button>` : "";
   return `<div class="qbvelo kmvelo ${su}" data-mvia></div><nav class="qbpan kmenu ${su}" id="kmenu" aria-label="Menu">
-    <div class="kmcima"><span><b>${esc(SEASON.nome)}</b>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span><button class="av ${qui === "profilo" ? "on" : ""}" data-s="profilo" aria-label="${T("Profilo", "Profile")}">${AVATAR(44)}</button><button class="${qui === "impostazioni" ? "on" : ""}" data-s="impostazioni" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 20, 2.1)}</button></div>
+    <div class="kmcima"><span><b>${esc(SEASON.nome)}</b>${T(`Settimana ${seasonWeek(TD)} di ${SN}`, `Week ${seasonWeek(TD)} of ${SN}`)}</span><button class="av ${qui === "profilo" ? "on" : ""}" data-s="profilo" aria-label="${T("Profilo", "Profile")}">${AVATAR(36)}</button><button class="${qui === "impostazioni" ? "on" : ""}" data-s="impostazioni" aria-label="${T("Impostazioni", "Settings")}">${ICO("gear", 17, 2.1)}</button></div><hr>
     <div class="kmliste">${el("rotte", T("Rotte Maggiori", "Journeys"), "journey", rotteVive().map(j => cosa(j.id, areaJ(j), rottaIco(j), j.nome)))}${el("progetti", T("Progetti", "Projects"), "progetto", progVivi().map(m => cosa(m.id, m.area, ICO_AREA[m.area] || "germoglio", m.breve || m.titolo)))}</div><hr>
-    ${avv("ripianifica", "", I.calIn, T("Da ripianificare", "To reschedule"), rip)}${avv("dapian", "gia", I.target, DP_LBL, dp)}${["revisione", "obiettivi", "piano", "azioni"].map(pag).join("")}</nav>`;
+    ${avv("ripianifica", "", I.calIn, T("Da ripianificare", "To reschedule"), rip)}${avv("dapian", "gia", I.target, DP_LBL, dp)}${["piano", "revisione", "obiettivi", "azioni"].map(pag).join("")}</nav>`;
 }
 const MENUT = {top: null};   // a che punto sono gli elenchi, se la pagina si ridisegna a menu aperto
 function menuTel(su){ state.menu = su; MENUT.top = null;
@@ -11664,7 +11667,7 @@ const qIco = k => `<span class="qbic">${{obiettivo: I.target, azione: I.list}[k]
 /* in ordine per il pollice (1 gennaio 2027): in basso quelli che crei di più. Progetto e Rotta Maggiore insieme, tra due divisori (Francesco: «metti insieme progetti e rotte
    maggiori e separale dal resto con un divisore»), come nel menu del "+" del Mac */
 const QPOLL = ["cliente", "-", "progetto", "journey", "-", "obiettivo", "azione", "-", "promemoria"];   // Obiettivo e Azione sulla stessa riga, Promemoria da solo (Francesco, 1 gennaio 2027): i gruppi del + del Mac
-const qBarra = (q, pronti) => `<div class="qbvelo ${q.tipi ? "su" : ""}" data-qbvia></div><div class="qbsu">${pronti}
+const qBarra = (q, pronti) => `<div class="qbsu">${pronti}<div class="qbvelo ${q.tipi ? "su" : ""}" data-qbvia></div>
   <div class="qbpan ${q.tipi ? "su" : ""}" id="qbpan" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}">${QPOLL.map(k => k === "-" ? k : QTYPES.find(x => x[0] === k)).map(x => x === "-" ? `<hr>` : `<button role="menuitemradio" aria-checked="${q.type === x[0]}" data-qtype="${x[0]}" class="qbcas ${["promemoria", "cliente"].includes(x[0]) ? "lar" : ""} ${q.type === x[0] ? "on" : ""}">${qIco(x[0])}${x[1]}</button>`).join("")}</div>
   <div class="qbbar"><button class="qbtip" data-qbtip aria-haspopup="menu" aria-expanded="${!!q.tipi}" aria-controls="qbpan" aria-label="${T("Tipo", "Type")}: ${QTYPES.find(x => x[0] === q.type)[1]}">${qIco(q.type)}${QTYPES.find(x => x[0] === q.type)[1]}</button><button class="btn main" data-qsave>${T("Aggiungi", "Add")}</button></div></div>`;
 const JICONS = ["ziggurat","germoglio","route","heart","plane","book","coin","bolt"];   // le icone tra cui scegliere per una Rotta Maggiore; finché non scegli (jico vuota) è quella dell'area
