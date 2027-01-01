@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "653d46bd3e3f";</script>
+<script>window.KAIROS_VER = "def73bb1a4f0";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3526,19 +3526,20 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 /* in mezzo scorre, e finisce sotto i vetri di sopra e di sotto, che lo sfocano: le pagine, il mese, Impostazioni e Profilo restano in vista anche in una finestra bassa.
    Niente sfumatura con una maschera: dentro una maschera il vetro non sfoca più quello che ha dietro */
 :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs){position:relative;flex:1 1 0;min-height:160px;display:flex;flex-direction:column;gap:10px;margin:-36px -24px -36px -10px;padding:36px 24px 36px 10px;overflow:hidden auto;scrollbar-width:none;scroll-padding:42px 0;pointer-events:none}
-:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs)::-webkit-scrollbar{display:none} :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .vet{z-index:2} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .rfon{margin-top:auto;padding:5px;border:0;display:block}
+:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs)::-webkit-scrollbar{display:none} :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .vet{z-index:2} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .rfon{margin-top:auto;padding:8px;border:0;display:flex;flex-direction:column;gap:6px}
 /* a scomparsa: esce sopra la pagina, dal bordo o dal pulsante; dietro i vetri la pagina si sfoca, se no tra un modulo e l'altro si leggevano pezzi di scritte */
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb){position:fixed;left:0;top:56px;bottom:0;z-index:90;pointer-events:auto;transform:translateX(calc(-100% - 40px));transition:transform .2s ease .3s}
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s}
 :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
-/* le righe: progetti, rotte, spese, Impostazioni e Profilo */
-:root body :where(.kapp,.capp,.fapp).nb.nb > .rail .nav{position:relative;z-index:auto;width:100%;height:36px;flex:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:0;padding:0 10px;border-radius:11px;background:none;color:var(--ink);font-size:13px;font-weight:500}
+/* le righe: progetti, rotte, spese, Impostazioni e Profilo. Come le caselle: a 8 px dal bordo del vetro, angoli 14 (22 - 8), 6 px tra l'una e l'altra
+   (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse) */
+:root body :where(.kapp,.capp,.fapp).nb.nb > .rail .nav{position:relative;z-index:auto;width:100%;height:36px;flex:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;margin:0;padding:0 8px;border-radius:14px;background:none;color:var(--ink);font-size:13px;font-weight:500}
 :where(.kapp,.capp,.fapp).nb > .rail .nav[data-tip]:hover::after{content:none} :root body :where(.kapp,.capp,.fapp).nb > .rail .nav:not(.on):hover{background:var(--lastra)} :where(.kapp,.capp,.fapp).nb > .rail .nav > *{position:relative}
 :where(.kapp,.capp,.fapp).nb > .rail .nav .nl{display:inline;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} :where(.kapp,.capp,.fapp).nb > .rail .nav .nci{width:20px;height:20px;border-radius:0;background:none;color:var(--muted);display:grid;place-items:center;flex:none} :where(.kapp,.capp,.fapp).nb > .rail .avt{margin:0 -1px 0 0}
-:root body :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa{height:34px;gap:9px;padding:0 8px;font-weight:400} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .nl{flex:1;text-align:left} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .ric{width:20px}
-:where(.kapp,.capp,.fapp).nb > .rail .bol{margin:0;padding:0;gap:1px} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) :is(.bol,.bolc,.bolm){background:none!important;box-shadow:none!important}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa{height:34px;font-weight:400} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .nl{flex:1;text-align:left} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .ric{width:20px}
+:where(.kapp,.capp,.fapp).nb > .rail .bol{margin:0;padding:0;gap:6px} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) :is(.bol,.bolc,.bolm){background:none!important;box-shadow:none!important}
 :where(.kapp,.capp,.fapp).nb > .rail .rtit,:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) .vet > h4{width:max-content;margin:0 0 6px;padding:2px 8px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)} :where(.kapp,.capp,.fapp).nb > .rail .rtit:is(:hover,.on){color:var(--vacc)}
-:where(.kapp,.capp,.fapp).nb > .rail .navind{border-radius:11px;background:var(--lastra-su)} :where(.kapp,.capp,.fapp).nb > .rail .vet:has(.rtit.on) > .navind{background:none}
+:where(.kapp,.capp,.fapp).nb > .rail .navind{border-radius:14px;background:var(--lastra-su)} :where(.kapp,.capp,.fapp).nb > .rail .vet:has(.rtit.on) > .navind{background:none}
 /* le caselle delle pagine: quella larga in testa dice la settimana o il mese; il tondo in alto, il numero nell'angolo, il nome sotto. L'angolo segue quello del vetro (22 - 8) */
 :where(.kapp,.capp,.fapp).nb > .rail .ncas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
 :root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav{height:74px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 6px 10px 10px;border-radius:14px;background:var(--lastra)}
@@ -3559,7 +3560,7 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 .capp.nb > .csb .bolc .nm{flex:none;max-width:100%;white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .capp.nb > .csb .bolc .eye{display:none}
 .capp.nb > .csb .bolc .shr{position:absolute;right:11px;top:16px;margin:0;color:var(--muted)}
 :root body .capp.nb > .csb .bolc .crow:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:0 34px 0 10px} .capp.nb > .csb .bolc .crow:last-child:nth-child(odd) .nm{-webkit-line-clamp:1;flex:0 1 auto;max-width:none}
-.capp.nb > .csb .rfon .crow{height:36px;gap:10px;padding:0 10px;border-radius:11px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--lastra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
+.capp.nb > .csb .rfon .crow{height:36px;gap:9px;padding:0 8px;border-radius:14px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--lastra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
 /* in chiaro le caselle hanno il filo: il velo bianco sul vetro bianco non si vedeva */
 body.light :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on),body.light .capp.nb > .csb .bolc .crow.off{box-shadow:inset 0 0 0 1px var(--line)}
 @media (prefers-reduced-transparency:reduce){ body,body.light{--vetro:var(--float);--sfoca:none} }
