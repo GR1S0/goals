@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "7dd1536c6e1f";</script>
+<script>window.KAIROS_VER = "653d46bd3e3f";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -897,7 +897,8 @@ body.light .azm > *{box-shadow:0 0 0 1px rgba(20,20,30,.08),0 14px 34px rgba(20,
 ::view-transition-group(kmain){animation:none}
 ::view-transition-old(kmain),::view-transition-new(kmain){inline-size:auto;block-size:auto;max-inline-size:none}
 /* la barra delle sezioni a scomparsa sta sopra la pagina anche durante il passaggio (29 dicembre 2026) */
-.kapp.nb:not(.ko) > .rail{view-transition-name:kbarra}
+html.kvt .kapp.nb > .rail{view-transition-name:kbarra}   /* dal 1 gennaio 2027 anche bloccata (il Piano le passa sotto), ma solo mentre si cambia pagina: con un nome il vetro non sfoca più quello che ha dietro */
+html.kvt .kapp.nb:not(.ko) > .rail{--vetro:var(--float)}   /* e in quel momento, sopra la pagina, è pieno: se no si leggevano le scritte sotto */
 ::view-transition-group(kbarra),::view-transition-new(kbarra){animation:none} ::view-transition-old(kbarra){display:none}
 /* la giornata accanto al Piano entra ed esce in dissolvenza, invece di sparire di colpo */
 .kapp.withday #day{view-transition-name:kday}
@@ -2668,8 +2669,7 @@ body.nbar .lg{display:none}
 /* 26 dicembre 2026 (Francesco: «vedo soprattutto gli elementi sulla destra molto soffocati», B di mockup/bacheca-giro-5.html): alta 56 px (era 48), 14 tra i pezzi (8) e 20 dal bordo destro (13), nelle tre app.
    Le barre che spuntano stanno 8 px più sotto, a 64; l'app per Mac legge l'altezza da --tb e ci centra i tre pallini */
 .capp.nb,.kapp.nb{grid-template-rows:56px minmax(0,1fr)}
-.capp.nb{grid-template-columns:232px minmax(0,1fr)} .capp.nb.rs{grid-template-columns:232px minmax(0,1fr) 268px}
-.capp.nb.min{grid-template-columns:minmax(0,1fr)} .capp.nb.min.rs{grid-template-columns:minmax(0,1fr) 268px}
+.capp.nb,.capp.nb.min{grid-template-columns:minmax(0,1fr)} .capp.nb.rs,.capp.nb.min.rs{grid-template-columns:minmax(0,1fr) 268px}
 .ntb{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:14px;padding:0 20px 0 0;height:56px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:20}
 /* 8 dicembre 2026: dal bordo al primo pulsante 13 px (dal 26 dicembre 1 + i 14 dello spazio tra i pezzi, meno i 2 che il pulsante si riprende).
    Così la prima icona sta a 19 px, in colonna con le icone della barra di Kairos sotto e con «Dicembre» nella barra del Calendario.
@@ -2716,13 +2716,8 @@ body.light .ntsr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 
 /* sul chiaro l'oro di Finance sotto il mouse è più scuro: il giallo di Finance sul grigio chiaro del pulsante si perdeva (scelto il 2 di 4 ori intermedi) */
 body.light .ntb .ntf:hover{color:#E8B023}
 .capp.nb > .csb,.capp.nb > .cmain,.capp.nb > .rsb,.kapp.nb > .rail,.kapp.nb > main,.kapp.nb > .day,.kapp.nb > .gside{border-top:0!important;grid-row:2}
-.capp.nb > .csb{padding-top:14px}
 .capp.nb > .csb .csbh,.capp.nb > .csb .csbt{display:none}
-.kapp.nb > .rail{padding-top:16px}
-/* chiusa: la barra dei calendari compare sopra, passandoci col mouse (sul pulsante o sul bordo sinistro) */
-.capp.nb.min > .csb{position:fixed;left:8px;top:64px;bottom:8px;width:232px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
-  transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-.capp.nb.min:has(.ntsb:hover) > .csb,.capp.nb.min > .csb:hover,.capp.nb.min > .csb.resta,.capp.nb.min:has(.nbedge:hover) > .csb{transform:none;opacity:1;transition-delay:0s}
+/* chiusa, la barra di sinistra compare sopra passandoci col mouse (sul pulsante o sul bordo): sta nel blocco della barra di vetro, in fondo. Questi sono i bordi che la chiamano */
 .nbedge{position:fixed;left:0;top:56px;bottom:0;width:10px;z-index:89} .nbedge.r{left:auto;right:0}
 /* Da ripianificare chiusa: esce da destra come la barra dei calendari da sinistra */
 .capp.nb > .rsb .rsbh [data-rsb]{display:none}
@@ -2731,17 +2726,8 @@ body.light .ntb .ntf:hover{color:#E8B023}
 .capp.nb:not(.rs):has(.ntrs:hover) > .rsb,.capp.nb:not(.rs) > .rsb:hover,.capp.nb:not(.rs) > .rsb.resta,.capp.nb:not(.rs):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
 /* Kairos con la stessa barra (prova, ?kbarra=notion): la barra delle sezioni coi nomi, la giornata che esce da destra */
 .nl{display:none}
-.kapp.nb{grid-template-columns:minmax(0,1fr)} .kapp.nb.ko{grid-template-columns:152px minmax(0,1fr)}
-.kapp.nb.withday{grid-template-columns:minmax(0,1fr) 280px} .kapp.nb.ko.withday{grid-template-columns:152px minmax(0,1fr) 280px}
-.kapp.nb > .rail{align-items:stretch;gap:2px;padding:14px 8px 12px;overflow-y:auto}
-.kapp.nb > .rail .nav{width:auto;height:34px;flex:none;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 9px;font-size:13.5px;color:var(--muted)}
-.kapp.nb > .rail .nav.on{color:var(--ink)} .kapp.nb > .rail .nav .nl{display:inline}
+.kapp.nb{grid-template-columns:minmax(0,1fr)} .kapp.nb.withday{grid-template-columns:minmax(0,1fr) 280px}
 .kapp.nb > .rail .nav[data-tip]:hover::after{content:none}
-.kapp.nb > .rail .nav .b{position:relative;top:auto;right:auto;margin-left:auto}
-.kapp.nb > .rail .nav.av{height:40px;padding-left:6px}
-.kapp.nb:not(.ko) > .rail{position:fixed;left:8px;top:64px;bottom:8px;width:152px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
-  transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-.kapp.nb:not(.ko):has(.ntsb:hover) > .rail,.kapp.nb:not(.ko) > .rail:hover,.kapp.nb:not(.ko) > .rail.resta,.kapp.nb:not(.ko):has(.nbedge:hover) > .rail{transform:none;opacity:1;transition-delay:0s}
 .kapp.nb > #day .dayx,.kapp.nb main .top .pills,.kapp.nb main #tr{display:none}
 .kapp.nb:not(.withday) > #day.day{position:fixed;right:8px;top:64px;bottom:8px;width:280px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
@@ -3074,7 +3060,7 @@ body.light .wkb .tl.we{background-color:#F4F4F7}
    (anche nell'intestazione, nel mese e nella fila del tutto il giorno), le due barre laterali #F7F7F9 col filo della barra in alto,
    uguali incollate e quando compaiono; quando compaiono, l'ombra leggera della scheda. mockup/grigi-chiaro-pagina.html, mockup/barre-*.html */
 body.light :is(.wkh button.we,.mc.we,.wkad .adsep.we){background-color:#F4F4F7}
-body.light :is(.capp.nb.min > .csb,.capp.nb:not(.rs) > .rsb,.kapp.nb:not(.ko) > .rail,.kapp.nb:not(.withday) > #day.day){box-shadow:0 12px 32px rgba(20,20,32,.13),0 1px 3px rgba(20,20,32,.08)}
+body.light :is(.capp.nb:not(.rs) > .rsb,.kapp.nb:not(.withday) > #day.day){box-shadow:0 12px 32px rgba(20,20,32,.13),0 1px 3px rgba(20,20,32,.08)}
 /* Eventi "tenui": pastello più carico, testo scuro nel tono del calendario */
 body.light[data-evl=tenui] :is(.ev.g.cc,.ev.k.cc):not(.da_ripianificare):not(.ghost){background:color-mix(in srgb,var(--c) 30%,#FFFFFF);color:color-mix(in srgb,var(--c) 28%,#121216)}
 body.light[data-evl=tenui] :is(.ev.g.cc,.ev.k.cc):not(.da_ripianificare):not(.ghost) .n{font-weight:600}
@@ -3201,44 +3187,15 @@ body.light #day .wstrip button.today b{color:#FFFFFF}
 /* la barra di sinistra coi colori di quella del Calendario: scritte chiare e ogni sezione con la sua tessera colorata
    (?rail=neutra: le scritte chiare, le icone senza colore) */
 .nci{display:grid;place-items:center;flex:none}
-/* 210 px dal 21 dicembre 2026 (era 188), per i nomi lunghi. Più larga no: su tablet i titoli delle azioni scenderebbero sotto i 160 px */
-.kapp.nb.ko{grid-template-columns:210px minmax(0,1fr)} .kapp.nb.ko.withday{grid-template-columns:210px minmax(0,1fr) 280px}
-.kapp.nb:not(.ko) > .rail{width:210px}
-.kapp.nb > .rail .nav .nl{white-space:nowrap;margin-right:-6px}
-.kapp.nb > .rail{gap:3px;padding-top:8px}   /* 8 px come ai lati, dalle caselle in poi: erano 14 (mockup/caselle-visibili.html) */
 .rail .nsep{flex:none;width:28px;height:1px;margin:6px 0;border:0;background:var(--line)}   /* solo con la barra stretta (?kbar): in quella coi nomi i gruppi li dicono le caselle */
-.kapp.nb > .rail .nav,body[data-sfo] .kapp.nb > .rail .nav:not(.on){height:40px;padding:0 6px 0 5px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 60%,var(--muted))}
-.kapp.nb > .rail .nav.on{color:var(--ink)}
-.kapp.nb > .rail .nav .nci{width:30px;height:30px;border-radius:9px;color:color-mix(in srgb,var(--ink) 45%,var(--muted))}
-.kapp.nb > .rail .nav.av{padding-left:5px;gap:6px;margin-top:0} .kapp.nb > .rail .nav.av .avt{margin:0 5px}   /* la foto in colonna con le icone. 25 dicembre 2026, sera (Francesco: «sistemare l'allineamento dell'immagine del profilo con l'icona che c'è sopra»): 20 px, era 28; il centro era già quello delle icone, ma il disco pieno sporgeva di 7 px a sinistra. Stesso passo delle altre voci; l'ingranaggio è a 15 px perché il suo disegno riempie il riquadro più degli altri */
 /* 22 dicembre 2026 (Francesco, mockup/barra-sezioni.html, «D1» con «Solo il segno»): via le tessere colorate, resta il segno, corallo dove sei. Sotto le
    quattro voci ci sono gli elenchi Progetti e Rotte Maggiori, col pallino dell'area. Scorrono solo loro: Impostazioni e Profilo restano in fondo */
-.kapp.nb > .rail .nav:not(.av){gap:6px} .kapp.nb > .rail .nav.on .nci{color:var(--acc)}
-/* Le caselle hanno un fondo più chiaro della barra e quella scelta un velo di corallo, se no si confonderebbe con le altre (A di mockup/caselle-visibili.html; scartata la C: «le bolle incavate non mi piacciono») */
-.rail:has(.ncas .nav.on) > .navind{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
-/* 25 dicembre 2026, sera (Francesco: «caselle mi gasa tantissimo», C di mockup/barra-divisa.html): le pagine sono caselle, le Rotte e i progetti restano righe; la forma
-   dice che sono due cose diverse. Ogni riga è un gruppo (Piano e Revisione, Obiettivi e Azioni, Promemoria), quindi niente filetti. Il fondo della voce scelta (.navind)
-   passa sopra il fondo delle caselle e sotto icone e nomi, per questo la casella non ha un suo livello e quello che contiene sì. .ncas non ha position: navInd misura dalla barra */
-.kapp.nb > .rail .ncas{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px} .rail > .navind{z-index:1}
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav{z-index:auto;height:58px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 0 0 11px;font-size:12.5px;background:var(--card);transition:background-color 140ms}
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))} .ncas .nav > *{position:relative;z-index:2}
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .ncas.ncas .nav.nav.lar{grid-column:1/-1;height:40px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding-right:11px} .kapp.nb > .rail .ncas .nav.nav .nci{width:18px;height:18px}
 /* 25 dicembre 2026, notte (Francesco, B e 2 di mockup/promemoria-numero.html; prima un pallino da 6 px): un numero, la stessa pastiglia della barra del telefono. In Azioni sta a
    destra a metà casella, in colonna con quello di Promemoria. Conta quello che si vede col filtro Lavoro / Personale: navNum */
-.kapp.nb > .rail .ncas .nav.nav:not(.lar) .b{position:absolute;top:21px;right:11px}
 .season + .cons2w{margin-top:14px}
-/* 25 dicembre 2026, sera (Francesco: «Rotte Maggiori è troppo vicina a Promemoria», «un divisorio sopra Impostazioni… le cose scorrono sotto»):
-   .rdiv.giu va da bordo a bordo e sta fuori dall'elenco, che scorrendo finisce lì. Tra Rotte Maggiori e Progetti ce n'era un altro: tolto la stessa sera, le bolle li separano già */
-.rdiv{flex:none;height:1px;width:auto;border:0;background:var(--line)} .rdiv.giu{margin:-3px -8px 5px}
-.rlist{position:relative;flex:1 1 0;min-height:104px;margin:10px -8px 0;padding:0 8px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
-/* 25 dicembre 2026, notte (Francesco: «metterei un fade per tutti gli elementi che stanno finendo sotto la sezione impostazioni e profilo»): le righe svaniscono negli ultimi 36 px prima del divisore.
-   --fb la scrive bindRail: è quanto manca alla fine, al massimo 36, quindi in fondo all'elenco l'ultima riga è intera. In alto, sotto Promemoria, lo stesso con --ft,
-   20 px (Francesco: «Sfuma anche sopra»). Il margine di scorrimento tiene fuori dalle sfumature la riga raggiunta con Tab */
-.rlist{scroll-padding:28px 0 44px;--fade:linear-gradient(to bottom,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .rtit{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:4px;margin-top:16px;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left}
 /* 27 dicembre 2026 (Francesco): le etichette Progetti e Rotte Maggiori sono quelle di Lavoro e Personale nel Calendario (.csb h4): 11,5 px, 600, .08em, a 6 px dalla bolla; erano 11 px, peso 400, a 10. L'area da toccare resta quella di prima */
 .rtit::after{content:"";position:absolute;inset:-4px 0 -2px}
-.rlist:has(.rtit.on) > .navind{background:none}   /* nella pagina aperta il titolo è corallo e basta: il fondo grigio finiva attaccato alla bolla, e nel Calendario non c'è (27 dicembre 2026) */
 .rtit:hover,.rtit.on{color:var(--acc)}   /* 25 dicembre 2026: il titolo porta alla sua pagina; corallo sotto il mouse, senza sottolineatura, e nella pagina in cui sei */
 /* 31 dicembre 2026 (Francesco): sotto il mouse, o col fuoco della tastiera, compare anche una freccia a fine parola, quella di «Archivio ›» */
 .rtit .ico{flex:none;margin-left:-1px;opacity:0;transform:translateX(-3px);transition:opacity 140ms cubic-bezier(.2,0,0,1),transform 140ms cubic-bezier(.2,0,0,1)} .rtit:is(:hover,:focus-visible) .ico{opacity:1;transform:none}
@@ -3267,13 +3224,10 @@ body.light .ripbar.cli,body.light .ripbar.cli .act{box-shadow:inset 0 0 0 1px va
 .prpg .gc{padding-left:16px;min-height:0} .prpg .gc::before{display:none} .gc .gfin{margin-top:auto}
 .prfin{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 10px;border-radius:8px;text-align:left} .prfin:hover{background:var(--hover)} .prfin b{font-weight:400;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prfin span:not(.ric){flex:none;font-size:12.5px;color:var(--faint)} .prfin small{margin-left:auto;padding-left:12px;flex:none;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
-.kapp.nb > .rail .nav.cosa,body[data-sfo] .kapp.nb > .rail .nav.cosa:not(.on){height:32px;gap:11px;padding:0 8px 0 9px}
-.kapp.nb > .rail .nav.cosa .nl{min-width:0;margin-right:0;overflow:hidden;text-overflow:ellipsis}
 /* le Rotte Maggiori con la loro icona, i progetti che contengono rientrati sotto di loro, il giorno di consegna a destra (25 dicembre 2026) */
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.rot.rot{gap:12px;padding-left:11px;height:34px} .kapp.nb > .rail .nav.rot .nl{color:var(--ink)} :is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .nav.cosa.solo.solo{gap:12px;padding-left:11px} .ric{display:grid;place-items:center;flex:none;width:18px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna con quelli di Piano, Revisione…, tutte da 18 px */
+.ric{display:grid;place-items:center;flex:none;width:18px}   /* 25 dicembre 2026 (Francesco): icone e nomi in colonna, tutte da 18 px */
 /* le bolle: il titolo fuori, le righe in un riquadro dello stesso fondo delle caselle. 4 px dentro, come i selettori (26 dicembre 2026, Francesco, A di mockup/bacheca-giro-5.html; erano 3), tolti alle righe: icone e nomi restano in colonna. .bol non ha position, navInd misura da .rlist */
-.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:-1px;padding:4px;border-radius:10px;background:var(--card)} .rlist:has(.bol .nav.on) > .navind{border-radius:6px;background:color-mix(in srgb,var(--acc) 18%,var(--card))}
-:is(.kapp.nb,body[data-sfo] .kapp.nb) > .rail .bol.bol .nav.cosa.cosa.cosa{padding:0 4px 0 7px;border-radius:6px} .rail .bol.bol .nav.cosa:not(.on):hover{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.bol{flex:none;display:flex;flex-direction:column;gap:2px;margin-top:-1px;padding:4px;border-radius:10px;background:var(--card)}
 .rfin{margin-left:auto;padding-left:6px;flex:none;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:721px){
   /* schede e pulsanti delle Impostazioni più grandi */
@@ -3549,6 +3503,72 @@ body.light :is(.board.nocol .pc[data-ar],.plist .goal[data-ar]) .aadd :is(.aain,
 :root body .gc[data-ar]:not(.ab) .ric{color:var(--ink)!important}
 body.light .fapp .pcard .nci,body.light .fapp .pcard .nci *{color:var(--ink)!important} body.light .fapp .pcard .nci{background:color-mix(in srgb,#F7F7FA 18%,transparent)!important}
 body.light .fapp .pcard .pn{border-top-color:color-mix(in srgb,var(--ink) 20%,transparent)!important}
+}
+/* ===== 1 gennaio 2027: la barra a sinistra di vetro, nelle tre app (Francesco: P1 per Goals, K2 per il Calendar, F3 per Finance, e si può ancora bloccare).
+   mockup/senza-barra-plancia.html, senza-barra-calendar.html, senza-barra-finance.html, senza-barra-blocco.html. Non è più una colonna: sono moduli staccati
+   (.vet) sopra la pagina, che le lascia il posto col margine (--lato); nel Piano le colonne le passano sotto. Solo dal tablet in su: il telefono non ha questa barra ===== */
+@media (min-width:721px){
+body{--lato:258px;--vetro:color-mix(in srgb,var(--float) 62%,transparent);--sfoca:blur(28px) saturate(170%);--lastra:color-mix(in srgb,var(--ink) 7%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 13%,transparent);
+  --filo:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.16);--orlo:var(--filo),0 2px 6px rgba(8,8,12,.24),0 16px 40px rgba(8,8,12,.42);--orlo-barra:var(--filo),0 2px 5px rgba(8,8,12,.2),0 5px 18px rgba(8,8,12,.3)}
+body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(255,255,255,.55);--lastra-su:color-mix(in srgb,var(--ink) 9%,transparent);
+  --filo:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(20,20,32,.07);--orlo:var(--filo),0 2px 6px rgba(20,20,32,.06),0 16px 40px rgba(20,20,32,.16);--orlo-barra:var(--filo),0 2px 5px rgba(20,20,32,.04),0 5px 18px rgba(20,20,32,.07)}
+.kapp{--vacc:var(--acc)} .capp{--vacc:var(--cal)} .fapp{--vacc:#F7C948} body.light .fapp{--vacc:#A9790A}
+.vet{position:relative;flex:none;padding:10px 8px 8px;border-radius:22px;background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo-barra);pointer-events:auto}
+/* la barra: 248 px di moduli, più il posto per le ombre. Tra un modulo e l'altro si clicca la pagina */
+:root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb){grid-row:2;grid-column:1;justify-self:start;position:relative;z-index:6;width:282px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:8px 24px 10px 10px;overflow:visible;border:0;background:none;pointer-events:none}
+:where(.kapp,.capp,.fapp).nb > :is(main,.cmain){grid-column:1;grid-row:2;min-height:0} :is(.kapp,.fapp).nb.ko > main,.capp.nb:not(.min) > .cmain{padding-left:var(--lato)}
+.kapp.nb.ko > main > .board{margin-left:calc(-1*var(--lato));padding-left:calc(var(--lato) + 22px);scroll-padding-left:calc(var(--lato) + 22px)}
+/* su un tablet con la giornata aperta la barra torna stretta com'era (210 px): se no alla pagina restavano meno di 300 px */
+@media (max-width:1000px){ .kapp.nb.ko.withday{--lato:210px} :root body .kapp.nb.ko.withday > .rail{width:234px} .kapp.nb.ko.withday > .rail .nsm{display:none} :root body .kapp.nb.ko.withday > .rail .ncas .nav:not(.lar){padding-left:8px;padding-right:6px} }
+/* lo stesso in Finance, coi nomi delle caselle su due righe, e nel Calendario, che torna ai suoi 232 px */
+@media (max-width:1000px){ .fapp.nb.ko.withday{--lato:210px} :root body .fapp.nb.ko.withday > .rail{width:234px} .fapp.nb.ko.withday > .rail .nsm{display:none} .fapp.nb.ko.withday > .rail .ncas .nav:not(.lar) .nl{white-space:normal;line-height:1.1}
+  .capp.nb.rs:not(.min){--lato:232px} :root body .capp.nb.rs:not(.min) > .csb{width:256px} }
+/* in mezzo scorre, e finisce sotto i vetri di sopra e di sotto, che lo sfocano: le pagine, il mese, Impostazioni e Profilo restano in vista anche in una finestra bassa.
+   Niente sfumatura con una maschera: dentro una maschera il vetro non sfoca più quello che ha dietro */
+:root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs){position:relative;flex:1 1 0;min-height:160px;display:flex;flex-direction:column;gap:10px;margin:-36px -24px -36px -10px;padding:36px 24px 36px 10px;overflow:hidden auto;scrollbar-width:none;scroll-padding:42px 0;pointer-events:none}
+:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs)::-webkit-scrollbar{display:none} :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .vet{z-index:2} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .rfon{margin-top:auto;padding:5px;border:0;display:block}
+/* a scomparsa: esce sopra la pagina, dal bordo o dal pulsante; dietro i vetri la pagina si sfoca, se no tra un modulo e l'altro si leggevano pezzi di scritte */
+:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb){position:fixed;left:0;top:56px;bottom:0;z-index:90;pointer-events:auto;transform:translateX(calc(-100% - 40px));transition:transform .2s ease .3s}
+:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s}
+:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
+/* le righe: progetti, rotte, spese, Impostazioni e Profilo */
+:root body :where(.kapp,.capp,.fapp).nb.nb > .rail .nav{position:relative;z-index:auto;width:100%;height:36px;flex:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:0;padding:0 10px;border-radius:11px;background:none;color:var(--ink);font-size:13px;font-weight:500}
+:where(.kapp,.capp,.fapp).nb > .rail .nav[data-tip]:hover::after{content:none} :root body :where(.kapp,.capp,.fapp).nb > .rail .nav:not(.on):hover{background:var(--lastra)} :where(.kapp,.capp,.fapp).nb > .rail .nav > *{position:relative}
+:where(.kapp,.capp,.fapp).nb > .rail .nav .nl{display:inline;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} :where(.kapp,.capp,.fapp).nb > .rail .nav .nci{width:20px;height:20px;border-radius:0;background:none;color:var(--muted);display:grid;place-items:center;flex:none} :where(.kapp,.capp,.fapp).nb > .rail .avt{margin:0 -1px 0 0}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa{height:34px;gap:9px;padding:0 8px;font-weight:400} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .nl{flex:1;text-align:left} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .ric{width:20px}
+:where(.kapp,.capp,.fapp).nb > .rail .bol{margin:0;padding:0;gap:1px} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) :is(.bol,.bolc,.bolm){background:none!important;box-shadow:none!important}
+:where(.kapp,.capp,.fapp).nb > .rail .rtit,:where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) .vet > h4{width:max-content;margin:0 0 6px;padding:2px 8px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)} :where(.kapp,.capp,.fapp).nb > .rail .rtit:is(:hover,.on){color:var(--vacc)}
+:where(.kapp,.capp,.fapp).nb > .rail .navind{border-radius:11px;background:var(--lastra-su)} :where(.kapp,.capp,.fapp).nb > .rail .vet:has(.rtit.on) > .navind{background:none}
+/* le caselle delle pagine: quella larga in testa dice la settimana o il mese; il tondo in alto, il numero nell'angolo, il nome sotto. L'angolo segue quello del vetro (22 - 8) */
+:where(.kapp,.capp,.fapp).nb > .rail .ncas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav{height:74px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 6px 10px 10px;border-radius:14px;background:var(--lastra)}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav.lar{grid-column:1/-1;height:50px;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0 12px 0 10px}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on):hover{background:var(--lastra-su)} :root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav.on{background:none;box-shadow:none!important} :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:active,.capp.nb > .csb .bolc .crow:active{transform:scale(.98)}
+:where(.kapp,.capp,.fapp).nb > .rail .ncas .nci{width:30px;height:30px;border-radius:50%;background:var(--lastra-su);color:var(--ink)} :where(.kapp,.capp,.fapp).nb > .rail .ncas .nci svg{width:17px;height:17px} :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav.on .nci{background:var(--vacc);color:var(--bg)}
+:root body :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav .b{position:absolute;top:14px;right:10px;margin:0} :where(.kapp,.capp,.fapp).nb > .rail .nsm{margin-left:auto;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+:where(.kapp,.capp,.fapp).nb > .rail .ncas > .navind{border-radius:14px;background:color-mix(in srgb,var(--vacc) 20%,transparent)}
+/* Finance: il tondo ha il colore della pagina; sotto, le prossime spese */
+.fapp.nb > .rail .ncas .nav:not(.lar) .nl{font-size:12.5px} .fapp.nb > .rail .ncas .nci{background:color-mix(in srgb,var(--c) 24%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--ink))} .fapp.nb > .rail .ncas .nav.on .nci{background:var(--c);color:var(--bg)}
+.fapp.nb > .rail .ncas > .navind{background:color-mix(in srgb,var(--c) 26%,transparent)} .fapp.nb > .rail .ncas .nav:not(.lar){padding-left:9px} .fapp.nb > .rail .cosa .pd{width:8px;height:8px;flex:none;border-radius:50%;background:var(--c)}
+/* il Calendario: il mese, poi ogni calendario una casella accesa del suo colore. Spento perde il colore */
+:root body .capp.nb > .csb .cgrp{padding:10px 8px 8px;border:0} .capp.nb > .csb .mmin{display:block;padding:10px 8px 8px} .capp.nb > .csb .mmin .mmpop{padding:0;border:0;background:none;box-shadow:none} .capp.nb > .csb .mmin .bolm{margin:0;padding:0} .capp.nb > .csb .mmin .mmh{padding:0 0 4px 8px}
+.capp.nb > .csb .bolc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0}
+:root body .capp.nb > .csb .bolc .crow{position:relative;min-width:0;min-height:74px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:9px 10px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--ink);font-size:13px;font-weight:500;text-align:left}
+:root body .capp.nb > .csb .bolc .crow:hover{background:color-mix(in srgb,var(--c) 28%,transparent)} :root body .capp.nb > .csb .bolc .crow.off{background:var(--lastra);color:var(--faint)} :root body .capp.nb > .csb .bolc .crow.off:hover{background:var(--lastra-su)}
+.capp.nb > .csb .bolc .crow .ci{width:30px;height:30px;border-radius:50%;opacity:1} .capp.nb > .csb .bolc .crow .ci svg{width:17px;height:17px} .capp.nb > .csb .bolc .crow.off .ci{background:var(--lastra-su)}
+.capp.nb > .csb .bolc .nm{flex:none;max-width:100%;white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .capp.nb > .csb .bolc .eye{display:none}
+.capp.nb > .csb .bolc .shr{position:absolute;right:11px;top:16px;margin:0;color:var(--muted)}
+:root body .capp.nb > .csb .bolc .crow:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:0 34px 0 10px} .capp.nb > .csb .bolc .crow:last-child:nth-child(odd) .nm{-webkit-line-clamp:1;flex:0 1 auto;max-width:none}
+.capp.nb > .csb .rfon .crow{height:36px;gap:10px;padding:0 10px;border-radius:11px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--lastra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
+/* in chiaro le caselle hanno il filo: il velo bianco sul vetro bianco non si vedeva */
+body.light :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on),body.light .capp.nb > .csb .bolc .crow.off{box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-reduced-transparency:reduce){ body,body.light{--vetro:var(--float);--sfoca:none} }
+/* ----- il vetro nel resto dell'app, come nei mockup: una luce tenue del colore dell'app dietro la pagina, e di vetro i pannelli a destra e i menu. Sta da solo: si può togliere senza toccare la barra ----- */
+:is(.kapp,.capp,.fapp).nb{background:radial-gradient(56% 60% at 8% -8%,color-mix(in srgb,var(--vacc) 13%,transparent),transparent 72%),radial-gradient(50% 60% at 104% 104%,color-mix(in srgb,var(--vacc) 9%,transparent),transparent 72%),var(--bg)}
+:root body :where(.kapp,.capp,.fapp).nb > .ntb{background:none;border-bottom-color:transparent} :root body :where(.kapp,.capp,.fapp).nb > :is(main,.cmain){background:none}
+:root body :is(.kapp.withday > #day.day,.capp.rs > .rsb,.fapp.withday > .rsb){margin:8px 10px 10px 0;border:0!important;border-radius:22px;background:var(--lastra);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)} #day.day{--side:transparent}
+:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,.fapp.nb:not(.withday) > .rsb,:where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop),:where(.kapp,.capp,.fapp).nb .kpanel){background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo);border-color:transparent}
+:root body :is(.kapp.nb:not(.withday) > #day.day,.capp.nb:not(.rs) > .rsb,.fapp.nb:not(.withday) > .rsb,:where(.kapp,.capp,.fapp).nb .kpanel){border-radius:22px} :root body :where(.kapp,.capp,.fapp).nb .pmenu:not(.mmpop){border-radius:16px}
 }
 </style>
 </head>
@@ -5230,24 +5250,15 @@ window.KF = (() => {
   --c-pan:#5FBF8C;--c-ent:#2C9C93;--c-spese:#D9718B;--c-tasse:#7462D6;--c-anni:#8E9AAB;
   position:relative;height:100%;display:grid;grid-template-rows:56px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .fapx{--fin:#F7C948;--fin-g:linear-gradient(150deg,#FFEBA6 0%,#F7C948 45%,#D9951A 100%);--fin-gl:linear-gradient(180deg,#FCE3A1 0%,#F7C948 45%,#E8AF31 100%);--fin-on:#452A08;--fin-hi:.55;--line2:color-mix(in srgb,var(--line) 70%,transparent)}
-&.ko{grid-template-columns:188px minmax(0,1fr)} &.withday{grid-template-columns:minmax(0,1fr) 300px} &.ko.withday{grid-template-columns:188px minmax(0,1fr) 300px}
+&.withday{grid-template-columns:minmax(0,1fr) 300px}
 & > .ntb{grid-column:1/-1}
 & > .rail,& > main,& > .rsb{grid-row:2;min-height:0}
-& > .rail{width:auto;align-items:stretch;gap:2px;padding:14px 8px 12px;overflow-y:auto;border-right:1px solid var(--line)}
-& > .rail .nav{width:auto;height:34px;flex:none;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 9px 0 5px;font-size:13.5px;color:var(--muted);border-radius:10px}
-& > .rail .nav.on{color:var(--ink)} & > .rail .nav:hover{color:var(--ink)}
-& > .rail .nav .nci{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
-& > .rail .nav.set{margin-top:auto} & > .rail .nav.set .nci,& > .rail .nav.av .nci{color:inherit;background:none}
-& > .rail .nav.av{height:40px} & > .rail .nav .nl{display:inline}
 .ntb .fsel .dot{width:10px;height:10px;border-radius:34%;background:var(--c)} .ntb .fsel .fall{background:linear-gradient(90deg,var(--pers) 50%,var(--lav) 50%)}
 & > .rsb{width:auto;padding:18px 16px 40px;overflow-y:auto;border-left:1px solid var(--line);background:var(--side);display:block}
-&:not(.ko) > .rail{position:fixed;left:8px;top:64px;bottom:8px;width:188px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
-  transform:translateX(calc(-100% - 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
-&:not(.ko):has(.ntsb:hover) > .rail,&:not(.ko) > .rail:hover,&:not(.ko) > .rail.resta,&:not(.ko):has(.nbedge:hover) > .rail{transform:none;opacity:1;transition-delay:0s}
 &:not(.withday) > .rsb{position:fixed;right:8px;top:64px;bottom:8px;width:300px;z-index:90;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);
   transform:translateX(calc(100% + 16px));opacity:0;transition:transform .2s ease .3s,opacity .2s ease .3s}
 &:not(.withday):has(.ntrs:hover) > .rsb,&:not(.withday) > .rsb:hover,&:not(.withday) > .rsb.resta,&:not(.withday):has(.nbedge.r:hover) > .rsb{transform:none;opacity:1;transition-delay:0s}
-& > main{grid-column:1/-1;display:block;overflow:hidden} &.ko > main{grid-column:2/-1} &.withday > main{grid-column-end:-2}
+& > main{grid-column:1;display:block;overflow:hidden}   /* la barra a sinistra è quella di vetro delle tre app: le sue regole stanno in index.html (1 gennaio 2027) */
 .fscroll{height:100%;overflow-y:auto;overscroll-behavior:contain}
 .ntb .ntf:hover{color:var(--fin)}
 .avt{background:var(--fin-g);color:var(--fin-on)}   /* senza foto, l'iniziale sull'oro, come sul corallo in Goals e sul viola nel Calendario (26 dicembre 2026) */
@@ -5889,6 +5900,9 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
   const quando = x => x.nod ? `${MES3[x.dt.getMonth()]}, giorno da definire` : fD(x.dt);
   const sub = r => `${r.cat} · ${pluri(r) && !r.y ? ogniTxt(r.ogni).toLowerCase() + ", anno da confermare" : ogniTxt(r.ogni).toLowerCase()}`;
   const piHTML = x => `<button class="pi" data-id="${x.r.id}" style="--c:${DOM[x.r.dom].c}"><b>${esc(x.r.t)}${usdT(x.r)}</b><span class="a">${x.r.c ? eurS(x.r) : "—"}</span><small>${esc(sub(x.r))}</small></button>`;
+  // le prime cinque nella barra di sinistra, sotto le caselle (1 gennaio 2027, F3 di mockup/senza-barra-finance.html): le stesse della colonna a destra, prima quelle con un giorno
+  const barraSpese = ps => { const x = [...ps.filter(x => !x.nod), ...ps.filter(x => x.nod)].slice(0, 5);
+    return x.length ? `<div class="rlist"><div class="vet"><h4>Prossime spese</h4><div class="bol">${x.map(x => `<button class="nav cosa" data-id="${x.r.id}" data-tip="${esc(x.r.t)}" style="--c:${DOM[x.r.dom].c}"><i class="pd"></i><span class="nl">${esc(x.r.t)}</span><span class="rfin">${x.nod ? MES3[x.dt.getMonth()] : fD(x.dt)}</span></button>`).join("")}</div></div></div>` : ""; };
   function listaProssimi() {
     const ps = prossimi(), by = {}; ps.filter(x => !x.nod).forEach(x => (by[x.dt.toDateString()] ||= []).push(x));
     const nod = ps.filter(x => x.nod);
@@ -6394,7 +6408,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
     if (S.anno == null) S.anno = TODAY.getFullYear();
     const old = face.querySelector(".fscroll"), keep = old && !S.top ? old.scrollTop : 0; S.top = false;
     const fsel = `<div class="cvsel fsel" style="${SENZA_FILTRO.includes(S.sez) ? "visibility:hidden" : ""}"><button class="cvbtn" aria-haspopup="menu" aria-label="Filtro: ${esc(filName())}">${S.dom !== "tutto" ? `<span class="dot" style="background:${DOM[S.dom].c}"></span>` : ""}${esc(filName())}${H.FIC}</button><div class="pmenu cvmenu" role="menu">${FIL().map(([k, l]) => `<span role="menuitem" tabindex="0" data-dom="${k}" class="${S.dom === k ? "on" : ""}">${k === "tutto" ? `<span class="dot fall"></span>` : `<span class="dot" style="background:${DOM[k].c}"></span>`}${esc(l)}</span>`).join("")}</div></div>`;
-    const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span></button>`;
+    const nav = (k, n, ic, cls = "") => `<button class="nav ${cls} ${onSez(k) ? "on" : ""}" data-s="${k}"><span class="nci">${ic}</span><span class="nl">${n}</span>${k === "pan" ? `<span class="nsm">${MESI[TODAY.getMonth()]} ${TODAY.getFullYear()}</span>` : ""}</button>`;
     const tb = (k, ic, n) => `<button class="${onSez(k) ? "on" : ""}" data-s="${k}">${ic}${n}</button>`;
     const sola = ["set", "prof"].includes(S.sez), pr = S.pr && !sola,
       pl = sola ? (S.setBarra ??= {aperta: true}).aperta : (S.setBarra = null, S.pl);   // 26 dicembre 2026 (Francesco): lì la barra di sinistra è aperta, come nelle altre due app; uscendo torna com'era. 21 dicembre 2026 (Francesco): in Impostazioni e nel Profilo niente filtro né prossimi 30 giorni; S.pr non si tocca, uscendo torna com'era
@@ -6408,7 +6422,7 @@ body:not(.light) .fi,body:not(.light) .fld .in{color-scheme:dark}
         <button class="ibtn ntrs ${S.pr ? "on" : ""}" data-fpin="r" title="${S.pr ? "Chiudi i prossimi 30 giorni" : "I prossimi 30 giorni: passaci sopra per vederli, clicca per tenerli aperti"}" aria-label="I prossimi 30 giorni">${H.PANEL(false, S.pr, 18)}</button>`}
       </div>
       ${pl ? "" : `<span class="nbedge"></span>`}${S.pr || sola ? "" : `<span class="nbedge r"></span>`}
-      <nav class="rail">${SEZ.map(([k, n]) => nav(k, n, IC[k])).join("")}${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", H.avatar(20), "av")}</nav>
+      <nav class="rail"><div class="ncas vet">${SEZ.map(([k, n]) => nav(k, n, IC[k], k === "pan" ? "lar" : "")).join("")}</div>${barraSpese(ps)}<div class="rfon vet">${nav("set", "Impostazioni", IC.gear, "set")}${nav("prof", "Profilo", H.avatar(20), "av")}</div></nav>
       <main><div class="fscroll">${!loaded ? `<div class="page"><p class="note">Apro i dati di Finance…</p></div>` : ({pan: vPan, scad: vScad, ent: vEnt, spese: vSpese, arch: vArch, tasse: vTax, anni: vAnni, set: vSet, prof: vProf})[S.sez]()}</div></main>
       ${sola ? "" : `<aside class="rsb"><h4>Prossimi 30 giorni<span class="num">${eur(sum(ps.map(x => x.r.c)))}</span></h4><div class="sub">Dal ${TODAY.getDate()} ${MESI[TODAY.getMonth()]} al ${fine.getDate()} ${MESI[fine.getMonth()]}</div>${listaProssimi()}</aside>`}
       <div class="kfabw" id="ffabw"><div class="kdial" id="ffdial"></div><button class="kfab" id="ffab" aria-label="Aggiungi" aria-haspopup="menu">${H.PLUS}</button></div>
@@ -7568,7 +7582,7 @@ const CPAL = { v: "bc" };   // "Blu e caldi" scelto il 1 dicembre 2026
 document.addEventListener("mouseover", e => {
   const t = e.target.closest && e.target.closest(".csb [data-tip], .aago[data-tip], .rlist [data-tip], .azs3 [data-tip], .luna[data-tip]"); let tip = document.getElementById("ktip");
   const n = t && (t.closest(".rlist") && t.querySelector(".nl") || t.closest(".csb:not(.min)") && t.querySelector(".nm"));   // un progetto col nome che ci sta non ha bisogno del fumetto (22 dicembre 2026); un calendario nemmeno (26 dicembre 2026)
-  if (!t || n && n.scrollWidth <= n.clientWidth) { if (tip) tip.hidden = true; return; }
+  if (!t || n && n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight + 1) { if (tip) tip.hidden = true; return; }
   if (!tip) { tip = document.createElement("div"); tip.id = "ktip"; tip.className = "ktip"; document.body.appendChild(tip); }
   const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.hidden = false;
   if (t.closest(".azs3")) { const s = AZM.el.classList.contains("su"), h = tip.offsetHeight / 2 + 8;   // nella striscia sotto (o sopra) l'icona: di fianco coprirebbe le altre
@@ -7576,7 +7590,7 @@ document.addEventListener("mouseover", e => {
   /* 26 dicembre 2026: accanto alla barra, mai sotto. Il bordo si prende dal layout e non da dove si vede: la barra a scomparsa può stare
      ancora scorrendo dentro. I pezzi piccoli della barra dei calendari (settimane, il segno dei condivisi) hanno l'etichetta sopra; niente esce dallo schermo */
   const bar = t.matches(".nav, .crow") && t.closest(".rail, .csb"), w = tip.offsetWidth, h = tip.offsetHeight / 2;
-  const su = !bar && t.closest(".csb, .luna"), x = bar ? bar.offsetLeft + bar.offsetWidth + 4 : su ? r.left + r.width / 2 - w / 2 : r.right + 8, y = su ? r.top - h - 6 : r.top + r.height / 2;
+  const su = !bar && t.closest(".csb, .luna"), x = bar ? bar.offsetLeft + bar.offsetWidth - (bar.parentNode.matches(".nb") ? 24 : 0) + 4 : su ? r.left + r.width / 2 - w / 2 : r.right + 8, y = su ? r.top - h - 6 : r.top + r.height / 2;
   tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + "px"; tip.style.top = Math.max(h + 8, Math.min(innerHeight - h - 8, y)) + "px";
 });
 /* 7 dicembre 2026: il titolo intero di un evento che non ci sta (troppo corto o troppo stretto), sopra l'evento, subito */
@@ -7654,8 +7668,9 @@ function vt(dir, axis, fn, seq){
   r.setProperty("--vt-in", inn + "ms"); r.setProperty("--vt-out", out + "ms"); r.setProperty("--vt-delay", out + "ms");
   // la barra aperta si guarda adesso: durante il passaggio il browser non sa più dov'è il mouse (29 dicembre 2026, barreAperte)
   BARRE.prima = phoneMQ.matches ? null : barreAperte(); BARRE.passa = true;
+  document.documentElement.classList.add("kvt");
   const t = document.startViewTransition(fn); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p && p.catch(() => {}));
-  const fine = () => { if (BARRE.t === t) BARRE.passa = false; }; BARRE.t = t; t.finished.then(fine, fine);
+  const fine = () => { if (BARRE.t === t) { BARRE.passa = false; document.documentElement.classList.remove("kvt"); } }; BARRE.t = t; t.finished.then(fine, fine);
 }
 const navKey = () => state.screen === "obiettivi" ? (state.projOpen ? "progetto" : state.gtab) : state.screen;
 const NAVORD = () => phoneMQ.matches ? ["home","ripianifica","dapian","obiettivi","progetti","rotte","progetto","piano","azioni","revisione","impostazioni","profilo","promemoria","scadenze"] : ["piano","revisione","obiettivi","azioni","promemoria","rotte","progetti","progetto","impostazioni","profilo"];
@@ -7682,26 +7697,29 @@ const dBreve = s => { const d = pD(s); return !d ? "" : Math.abs(d - TD) < 300 *
 const cliPag = id => id === "__clienti" || !!C(id);
 const haPagina = id => isProj(id) || !!J(id) || (id === "__clienti" ? clients.length > 0 : !!C(id));   // l'elenco dei clienti e ogni cliente, dal 29 dicembre 2026
 const navOn = k => ["obiettivi", "progetti", "rotte"].includes(k) ? state.screen === "obiettivi" && state.gtab === k && !railOn() : state.screen === k;
+// la settimana del Piano sulla sua casella: «28 dic – 3 gen» (1 gennaio 2027, P1 di mockup/senza-barra-plancia.html)
+const settPiano = () => { const a = WEEK0, b = addD(a, 6), g = (d, m) => !m ? d.getDate() : EN ? `${MS3[d.getMonth()]} ${d.getDate()}` : `${d.getDate()} ${MS3[d.getMonth()]}`, due = a.getMonth() !== b.getMonth();
+  return `${g(a, EN || due)} – ${g(b, !EN || due)}`; };
 function railListe(){
   const on = railOn();
   const riga = (id, n, segno, cls = "", fine = "") => `<button class="nav cosa ${cls} ${id === on ? "on" : ""}" data-rv="${esc(id)}" data-tip="${esc(n)}">${segno}<span class="nl">${esc(n)}</span>${fine ? `<span class="rfin">${fine}</span>` : ""}</button>`;
   const prog = m => riga(m.id, m.breve || m.titolo, `<span class="ric" style="color:${areaColor(m.area)}">${ICO(ICO_AREA[m.area] || "germoglio", 18, 1.8)}</span>`, "solo", dBreve(m.a));   // 25 dicembre 2026 (Francesco: «anche i progetti devono avere iconcina per personale e lavoro»): prima un pallino
   // 25 dicembre 2026 (Francesco, A di mockup/pagine-progetti.html): il titolo apre la pagina con quelli in corso e i finiti; prima comprimeva l'elenco.
   // Il titolo resta anche quando sotto non c'è niente (tutti finiti, o tutti dentro una Rotta): è la strada per la pagina
-  const el = (k, t, ce, righe) => ce ? `<button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}${ICO("chev", 13, 2.2)}</button>${righe}` : "";
+  const el = (k, t, ce, righe) => ce ? `<div class="vet"><button class="rtit ${navOn(k) ? "on" : ""}" data-s="${k}">${t}${ICO("chev", 13, 2.2)}</button>${righe}</div>` : "";
   const righeR = rotteVive().map(j => riga(j.id, j.nome, `<span class="ric" style="color:${areaColor(areaJ(j))}">${ICO(rottaIco(j), 18, 1.8)}</span>`, "rot")).join("");
   const prg = milestones.some(m => !m.goal), bol = x => x && `<div class="bol">${x}</div>`;
-  return `<div class="rlist">${el("progetti", T("Progetti", "Projects"), prg, bol(progVivi().map(prog).join("")))}${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, bol(righeR))}</div><hr class="rdiv giu">`;
+  return `<div class="rlist">${el("progetti", T("Progetti", "Projects"), prg, bol(progVivi().map(prog).join("")))}${el("rotte", T("Rotte Maggiori", "Journeys"), journeys.length, bol(righeR))}</div>`;
 }
 function bindRail(){
   const l = $(".rlist"), tip = $("#ktip"); if (tip) tip.hidden = true;
   if (!l) return;
-  const px = (n, max) => Math.max(0, Math.min(max, n)) + "px", fb = () => { l.style.setProperty("--ft", px(l.scrollTop, 20)); l.style.setProperty("--fb", px(l.scrollHeight - l.clientHeight - l.scrollTop, 36)); };   // le sfumature in alto e in fondo
-  l.scrollTop = RAIL.top; l.onscroll = () => { RAIL.top = l.scrollTop; fb(); }; new ResizeObserver(fb).observe(l);
+  l.scrollTop = RAIL.top; l.onscroll = () => { RAIL.top = l.scrollTop; };
   // aperto da un'altra parte (il +, le Consegne): la sua riga si porta in vista, una volta sola
   const on = l.querySelector(".nav.on"), id = on && on.dataset.rv;
-  if (on && RAIL.on !== id) { const y = on.offsetTop, h = on.offsetHeight; if (y < l.scrollTop) l.scrollTop = y - 34; else if (y + h > l.scrollTop + l.clientHeight) l.scrollTop = y + h - l.clientHeight + 44; RAIL.top = l.scrollTop; }   // 44: fuori dalla sfumatura
-  RAIL.on = id || null; fb();
+  if (on && RAIL.on !== id) { const r = on.getBoundingClientRect(), b = l.getBoundingClientRect(), c = getComputedStyle(l), su = b.top + parseFloat(c.paddingTop) + 34, giu = b.bottom - parseFloat(c.paddingBottom) - 8;   // i margini dentro l'elenco stanno sotto i vetri; 34 è il titolo
+    if (r.top < su) l.scrollTop -= su - r.top; else if (r.bottom > giu) l.scrollTop += r.bottom - giu; RAIL.top = l.scrollTop; }
+  RAIL.on = id || null;
   // solo quelli della barra: anche il selettore della Revisione ha data-rv, e dal 22 al 25 dicembre 2026 sul Mac «La domenica» non si apriva
   $$(".rail [data-rv]").forEach(b => b.onclick = () => guardForm(() => { const id = b.dataset.rv, from = navKey(), prima = railOn();
     if (prima === id && !state.gopen) return;
@@ -7948,8 +7966,9 @@ function navInd(){
   [["rail", ".rail", ".nav.on,.rtit.on", .7], ["tab", ".tabbar", "button.on", .7]].forEach(([k, sel, onSel, w]) => {
     const c = $(sel); if (!c || getComputedStyle(c).display === "none") { delete NAVPREV[k]; return; }
     const on = c.querySelector(onSel); if (!on) { delete NAVPREV[k]; return; }
-    const dove = on.closest(".rlist") || c, ind = document.createElement("div"); ind.className = "navind"; dove.prepend(ind);   // negli elenchi della barra scorre con la riga
-    const r = {l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight, in: dove !== c};
+    const dove = on.closest(".vet") || c, ind = document.createElement("div"); ind.className = "navind"; dove.prepend(ind);   // ogni vetro della barra ha il suo, e scorre con lui
+    const r = {l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight, in: [...c.querySelectorAll(".vet")].indexOf(dove)};
+    ind.style.setProperty("--c", getComputedStyle(on).getPropertyValue("--c"));   // in Finance ha il colore della pagina
     Object.assign(ind.style, {left: r.l + "px", top: r.t + "px", width: r.w + "px", height: r.h + "px"});
     const pr = NAVPREV[k]; NAVPREV[k] = r;
     if (!pr || pr.in !== r.in || (pr.l === r.l && pr.t === r.t) || K.ridotto()) return;
@@ -8599,8 +8618,8 @@ function renderCalFace(){
       return `<div class="rsi" draggable="true" data-a="${a.id}" data-fam="${calFam(c)}" style="--c:${calCol(c)}"><div class="rt"><b>${emo(a)}${esc(a.t)}</b></div>
         <div class="rm">${dur(a.dur)} · ${esc(lbl)}${a.rip && a.rip.unit ? ICO("rep", 11, 2) : ""}</div>
         <div class="rgo">${sl.map(x => `<button data-rsgo="${a.id}|${x.d}|${x.s}">${whenTxt(x.d, x.s)}</button>`).join("") || `<span class="none">${T("Nessuno spazio libero questa settimana", "No free slot this week")}</span>`}<button data-rsalt="${a.id}">${T("altro momento", "another time")}</button></div></div>`; }).join("") || `<div class="rse">${T("Niente da ripianificare. Tutto ha il suo posto.", "Nothing to reschedule. Everything has its place.")}</div>`}</div></aside>` : "";
-  const side = `<aside class="csb ${sideMin ? "min" : ""}">${sideMin ? "" : `<div class="csbt">Kairos</div>`}<div class="csbh"><button class="ibtn" data-csb title="${sideMin ? T("Mostra i calendari", "Show calendars") : T("Riduci alle icone", "Collapse to icons")}">${PANEL(true, !sideMin, 18)}</button><div class="mmw"><button class="ibtn" data-mmb aria-label="${T("Il mese in breve", "Month at a glance")}">${TODAYIC()}</button><div class="pmenu mmpop">${MINIM(state.anchor)}</div></div></div>${NB ? `<div class="mmw mmin"><div class="mmpop">${MINIM(state.anchor)}</div></div>` : ""}<div class="csbs">${[["L",T("Lavoro", "Work")],["P",T("Personale", "Personal")]].map(([f,l]) => `<div class="cgrp"><h4>${l}</h4><div class="bolc">${GCALS.filter(c => c.fam === f).map(c => { const off = state.calHide && state.calHide[c.id], n = nCal(c.id);
-    return `<button class="crow ${off ? "off" : ""}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" data-tip="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div></div>`).join("")}</div><div class="csbf"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(20)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
+  const side = `<aside class="csb ${sideMin ? "min" : ""}">${sideMin ? "" : `<div class="csbt">Kairos</div>`}<div class="csbh"><button class="ibtn" data-csb title="${sideMin ? T("Mostra i calendari", "Show calendars") : T("Riduci alle icone", "Collapse to icons")}">${PANEL(true, !sideMin, 18)}</button><div class="mmw"><button class="ibtn" data-mmb aria-label="${T("Il mese in breve", "Month at a glance")}">${TODAYIC()}</button><div class="pmenu mmpop">${MINIM(state.anchor)}</div></div></div>${NB ? `<div class="mmw mmin vet"><div class="mmpop">${MINIM(state.anchor)}</div></div>` : ""}<div class="csbs">${[["L",T("Lavoro", "Work")],["P",T("Personale", "Personal")]].map(([f,l]) => `<div class="cgrp ${NB ? "vet" : ""}"><h4>${l}</h4><div class="bolc">${GCALS.filter(c => c.fam === f).map(c => { const off = state.calHide && state.calHide[c.id], n = nCal(c.id);
+    return `<button class="crow ${off ? "off" : ""}" aria-pressed="${!off}" data-calh="${esc(c.id)}" data-tip="${esc(calName(c.id))}${c.shared ? T(" · condiviso", " · shared") : ""}${off ? T(" · nascosto", " · hidden") : ""}" style="--c:${calCol(c.id)}"><span class="ci">${CALIC(c.id, 18)}</span><span class="nm">${esc(calName(c.id))}</span>${c.shared ? `<span class="shr" data-tip="${T("Condiviso: è una bacheca", "Shared: it's a board")}">${PPL}</span>` : ""}<span class="eye" aria-label="${off ? T("Nascosto", "Hidden") : T("Visibile", "Visible")}">${ICO(off ? "eyeoff" : "eye", 17, 1.7)}</span></button>`; }).join("")}</div></div>`).join("")}</div><div class="csbf ${NB ? "rfon vet" : ""}"><button class="crow sf ${state.calScreen === "impostazioni" ? "on" : ""}" data-calset="impostazioni" data-tip="${T("Impostazioni", "Settings")}"><span class="ci">${ICO("gear", 18, 1.7)}</span><span class="nm">${T("Impostazioni", "Settings")}</span></button><button class="crow sf ${state.calScreen === "profilo" ? "on" : ""}" data-calset="profilo" data-tip="${T("Profilo", "Profile")}"><span class="ci">${AVATAR(20)}</span><span class="nm">${esc(ME.nome)}</span></button></div></aside>`;
   const rsbBtn = !ph && !rsbOpen ? `<button class="ibtn rsbo" data-rsb title="${T("Da ripianificare", "To reschedule")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>` : "";
   /* la barra in alto alla Notion: il pulsante di Da ripianificare resta sempre lì, aperta o chiusa; accanto la faccina porta a Kairos */
   const ntrs = `<button class="ibtn rsbo ntrs ${rsbOpen ? "on" : ""}" data-rsb title="${rsbOpen ? T("Chiudi Da ripianificare", "Close To reschedule") : T("Da ripianificare: passaci sopra per vederla, clicca per tenerla aperta", "To reschedule: hover to see it, click to keep it open")}" aria-label="${T("Da ripianificare", "To reschedule")}${rip.length ? `: ${rip.length}` : ""}">${ICO("rep", 17, 1.9)}${rip.length ? `<em>${rip.length}</em>` : ""}</button>`;
@@ -9532,7 +9551,7 @@ function renderKaiFace(){
   const CAL31 = FIN_31;
   const kntb = KNB ? `<div class="ntb"><span class="ntl"></span><button class="ibtn ntsb" data-ksb title="${ksbOpen ? T("Chiudi la barra", "Close the sidebar") : T("Tienila aperta", "Keep it open")}" aria-label="${T("Barra delle sezioni", "Sections sidebar")}">${PANEL(true, ksbOpen, 18)}</button><button class="ibtn ntk ntc" data-flip title="${T("Apri Kairos Calendar", "Open Kairos Calendar")}" aria-label="${T("Apri Kairos Calendar", "Open Kairos Calendar")}">${CAL31}</button>${FINBTN()}<span class="sp"></span>${sola ? "" : `${FSEL()}<button class="ibtn ntrs ntday ${withDay ? "on" : ""}" data-kday title="${withDay ? T("Chiudi la giornata", "Close your day") : T("La giornata: passaci sopra per vederla, clicca per tenerla aperta", "Your day: hover to see it, click to keep it open")}" aria-label="${T("La giornata", "Your day")}">${PANEL(false, withDay, 18)}</button>`}</div>` : "";
   $("#face").innerHTML = `<div class="kapp ${withDay?"withday":""} ${KNB ? "nb" : ""} ${KNB && ksbOpen ? "ko" : ""}">${kntb}${KNB && !ksbOpen ? `<span class="nbedge"></span>` : ""}${KNB && !withDay && !withDet && !sola ? `<span class="nbedge r"></span>` : ""}
-    <nav class="rail">${KNB ? `<div class="ncas">` : ""}${NAV.filter(x => !KNB || (x[0] !== "progetti" && x !== "-")).map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x, n = navNum(k); return `<button class="nav ${KNB && k === "promemoria" ? "lar" : ""} ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${navDice(k, l, n)}"><span class="nci">${ic}</span>${nl(l)}${n ? `<span class="b">${n}</span>` : ""}</button>`; }).join("")}${KNB ? `</div>${railListe()}` : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 15, 2.1)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(20)}${nl(T("Profilo", "Profile"))}</button></nav>
+    <nav class="rail">${KNB ? `<div class="ncas vet">` : ""}${NAV.filter(x => !KNB || (x[0] !== "progetti" && x !== "-")).map(x => { if (x === "-") return `<hr class="nsep">`; const [k,l,ic] = x, n = navNum(k); return `<button class="nav ${KNB && k === "piano" ? "lar" : ""} ${navOn(k)?"on":""}" data-s="${k}" data-tip="${l}" aria-label="${navDice(k, l, n)}"><span class="nci">${ic}</span>${nl(l)}${KNB && k === "piano" ? `<span class="nsm">${settPiano()}</span>` : ""}${n ? `<span class="b">${n}</span>` : ""}</button>`; }).join("")}${KNB ? `</div>${railListe()}<div class="rfon vet">` : ""}<button class="nav set ${state.screen === "impostazioni" ? "on" : ""}" data-s="impostazioni" data-tip="${T("Impostazioni", "Settings")}" aria-label="${T("Impostazioni", "Settings")}"><span class="nci">${ICO("gear", 15, 2.1)}</span>${nl(T("Impostazioni", "Settings"))}</button><button class="nav av ${state.screen === "profilo" ? "on" : ""}" data-s="profilo" data-tip="${T("Profilo", "Profile")}" aria-label="${T("Profilo", "Profile")}">${AVATAR(20)}${nl(T("Profilo", "Profile"))}</button>${KNB ? "</div>" : ""}</nav>
     <main id="main"></main>
     <div class="kfabw" id="kfabw"><div class="kdial"><div class="kpanel" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}"><div class="kphead">${T("Cosa vuoi creare?", "What do you want to create?")}</div>${QDIAL.map(d => d === "-" ? `<div class="ksep"></div>` : `<button class="kit" role="menuitem" data-qnew="${d[0]}"><span class="ic">${d[3]}</span><span class="tx"><b>${d[1]}${d[0] === "azione" ? "<kbd>N</kbd>" : ""}</b><small>${d[2]}</small></span></button>`).join("")}</div></div><button class="kfab ${state.qadd ? "open" : ""}" id="kfab" data-qadd aria-label="${T("Aggiungi (N)", "Add (N)")}" aria-haspopup="menu">${ICO("plus", 22, 2.4)}</button></div>
     ${sola && !withDet ? "" : `<aside class="${withDet?"gside "+state.peekSide+(state.peekIn?" enter":""):"day"}" id="day"></aside>`}
