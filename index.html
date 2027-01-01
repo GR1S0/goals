@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "29b0be0218bb";</script>
+<script>window.KAIROS_VER = "3a85b0450d77";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3540,10 +3540,12 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
    Niente sfumatura con una maschera: dentro una maschera il vetro non sfoca più quello che ha dietro */
 :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs){position:relative;flex:1 1 0;min-height:160px;display:flex;flex-direction:column;gap:10px;margin:-36px -24px -36px -10px;padding:36px 24px 36px 10px;overflow:hidden auto;scrollbar-width:none;scroll-padding:42px 0;pointer-events:none}
 :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > :is(.rlist,.csbs)::-webkit-scrollbar{display:none} :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .vet{z-index:2} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) > .rfon{margin-top:auto;padding:8px;border:0;display:flex;flex-direction:column;gap:6px}
-/* a scomparsa: esce sopra la pagina, dal bordo o dal pulsante; dietro i vetri la pagina si sfoca, se no tra un modulo e l'altro si leggevano pezzi di scritte */
-:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb){position:fixed;left:0;top:56px;bottom:0;z-index:90;pointer-events:auto;transform:translateX(calc(-100% - 40px));transition:transform .2s ease .3s}
-:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s}
-:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
+/* a scomparsa: esce sopra la pagina, dal bordo o dal pulsante; dietro i vetri la pagina si sfoca, se no tra un modulo e l'altro si leggevano pezzi di scritte.
+   Lo strato sfocato non scivola via con la barra: va al contrario di lei (322 px), quindi sullo schermo sta fermo, e svanisce; la pagina torna nitida tutta insieme
+   (1 gennaio 2027, Francesco, A di mockup/sfocatura-uscita.html). Prende i tempi della barra (inherit), anche quando lo script le toglie il movimento */
+:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb){position:fixed;left:0;top:56px;bottom:0;z-index:90;pointer-events:auto;transform:translateX(calc(-100% - 40px));transition:transform .2s ease .3s,opacity .2s ease .3s,visibility .2s ease .3s;--vx:322px;--vo:0;--vv:hidden}
+:root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s;--vx:0px;--vo:1;--vv:visible}
+:is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;transform:translateX(var(--vx));opacity:var(--vo);visibility:var(--vv);transition:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
 /* le righe: progetti, rotte, spese, Impostazioni e Profilo. Come le caselle: a 8 px dal bordo del vetro, angoli 14 (22 - 8), 6 px tra l'una e l'altra
    (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse).
    Sotto il mouse --sopra: in chiaro un grigio al 5 %, perché il bianco di --lastra sul vetro chiaro non si vedeva (Francesco: «Sì, grigia») */
