@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "def73bb1a4f0";</script>
+<script>window.KAIROS_VER = "bcce4389a1cf";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3508,9 +3508,9 @@ body.light .fapp .pcard .pn{border-top-color:color-mix(in srgb,var(--ink) 20%,tr
    mockup/senza-barra-plancia.html, senza-barra-calendar.html, senza-barra-finance.html, senza-barra-blocco.html. Non è più una colonna: sono moduli staccati
    (.vet) sopra la pagina, che le lascia il posto col margine (--lato); nel Piano le colonne le passano sotto. Solo dal tablet in su: il telefono non ha questa barra ===== */
 @media (min-width:721px){
-body{--lato:258px;--vetro:color-mix(in srgb,var(--float) 62%,transparent);--sfoca:blur(28px) saturate(170%);--lastra:color-mix(in srgb,var(--ink) 7%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 13%,transparent);
+body{--lato:258px;--vetro:color-mix(in srgb,var(--float) 62%,transparent);--sfoca:blur(28px) saturate(170%);--lastra:color-mix(in srgb,var(--ink) 7%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 13%,transparent);--sopra:var(--lastra);
   --filo:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.16);--orlo:var(--filo),0 2px 6px rgba(8,8,12,.24),0 16px 40px rgba(8,8,12,.42);--orlo-barra:var(--filo),0 2px 5px rgba(8,8,12,.2),0 5px 18px rgba(8,8,12,.3)}
-body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(255,255,255,.55);--lastra-su:color-mix(in srgb,var(--ink) 9%,transparent);
+body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(255,255,255,.55);--sopra:color-mix(in srgb,var(--ink) 5%,transparent);--lastra-su:color-mix(in srgb,var(--ink) 9%,transparent);
   --filo:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(20,20,32,.07);--orlo:var(--filo),0 2px 6px rgba(20,20,32,.06),0 16px 40px rgba(20,20,32,.16);--orlo-barra:var(--filo),0 2px 5px rgba(20,20,32,.04),0 5px 18px rgba(20,20,32,.07)}
 .kapp{--vacc:var(--acc)} .capp{--vacc:var(--cal)} .fapp{--vacc:#F7C948} body.light .fapp{--vacc:#A9790A}
 .vet{position:relative;flex:none;padding:10px 8px 8px;border-radius:22px;background:var(--vetro);-webkit-backdrop-filter:var(--sfoca);backdrop-filter:var(--sfoca);box-shadow:var(--orlo-barra);pointer-events:auto}
@@ -3532,9 +3532,10 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 :root body :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb):is(:hover,.resta),:root body :is(.kapp,.fapp).nb:not(.ko):has(.ntsb:hover,.nbedge:not(.r):hover) > .rail,:root body .capp.nb.min:has(.ntsb:hover,.nbedge:not(.r):hover) > .csb{transform:none;transition-delay:0s}
 :is(:is(.kapp,.fapp).nb:not(.ko) > .rail,.capp.nb.min > .csb)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:320px;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 46%,transparent) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
 /* le righe: progetti, rotte, spese, Impostazioni e Profilo. Come le caselle: a 8 px dal bordo del vetro, angoli 14 (22 - 8), 6 px tra l'una e l'altra
-   (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse) */
+   (1 gennaio 2027, Francesco, A di mockup/angoli-righe-barra.html; erano 11, a 5 px in fondo, e quella accesa toccava quella sotto il mouse).
+   Sotto il mouse --sopra: in chiaro un grigio al 5 %, perché il bianco di --lastra sul vetro chiaro non si vedeva (Francesco: «Sì, grigia») */
 :root body :where(.kapp,.capp,.fapp).nb.nb > .rail .nav{position:relative;z-index:auto;width:100%;height:36px;flex:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;margin:0;padding:0 8px;border-radius:14px;background:none;color:var(--ink);font-size:13px;font-weight:500}
-:where(.kapp,.capp,.fapp).nb > .rail .nav[data-tip]:hover::after{content:none} :root body :where(.kapp,.capp,.fapp).nb > .rail .nav:not(.on):hover{background:var(--lastra)} :where(.kapp,.capp,.fapp).nb > .rail .nav > *{position:relative}
+:where(.kapp,.capp,.fapp).nb > .rail .nav[data-tip]:hover::after{content:none} :root body :where(.kapp,.capp,.fapp).nb > .rail .nav:not(.on):hover{background:var(--sopra)} :where(.kapp,.capp,.fapp).nb > .rail .nav > *{position:relative}
 :where(.kapp,.capp,.fapp).nb > .rail .nav .nl{display:inline;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} :where(.kapp,.capp,.fapp).nb > .rail .nav .nci{width:20px;height:20px;border-radius:0;background:none;color:var(--muted);display:grid;place-items:center;flex:none} :where(.kapp,.capp,.fapp).nb > .rail .avt{margin:0 -1px 0 0}
 :root body :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa{height:34px;font-weight:400} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .nl{flex:1;text-align:left} :where(.kapp,.capp,.fapp).nb > .rail .nav.cosa .ric{width:20px}
 :where(.kapp,.capp,.fapp).nb > .rail .bol{margin:0;padding:0;gap:6px} :root body :where(.kapp,.capp,.fapp).nb > :is(.rail,.csb) :is(.bol,.bolc,.bolm){background:none!important;box-shadow:none!important}
@@ -3560,7 +3561,7 @@ body.light{--vetro:color-mix(in srgb,var(--bg) 70%,transparent);--lastra:rgba(25
 .capp.nb > .csb .bolc .nm{flex:none;max-width:100%;white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .capp.nb > .csb .bolc .eye{display:none}
 .capp.nb > .csb .bolc .shr{position:absolute;right:11px;top:16px;margin:0;color:var(--muted)}
 :root body .capp.nb > .csb .bolc .crow:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:0 34px 0 10px} .capp.nb > .csb .bolc .crow:last-child:nth-child(odd) .nm{-webkit-line-clamp:1;flex:0 1 auto;max-width:none}
-.capp.nb > .csb .rfon .crow{height:36px;gap:9px;padding:0 8px;border-radius:14px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--lastra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
+.capp.nb > .csb .rfon .crow{height:36px;gap:9px;padding:0 8px;border-radius:14px;color:var(--ink);font-size:13px;font-weight:500} .capp.nb > .csb .rfon .crow:hover{background:var(--sopra)} .capp.nb > .csb .rfon .crow.on{background:var(--lastra-su)} .capp.nb > .csb .rfon .ci{width:20px;height:20px;background:none}
 /* in chiaro le caselle hanno il filo: il velo bianco sul vetro bianco non si vedeva */
 body.light :where(.kapp,.capp,.fapp).nb > .rail .ncas .nav:not(.on),body.light .capp.nb > .csb .bolc .crow.off{box-shadow:inset 0 0 0 1px var(--line)}
 @media (prefers-reduced-transparency:reduce){ body,body.light{--vetro:var(--float);--sfoca:none} }
