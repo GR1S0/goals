@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "3a85b0450d77";</script>
+<script>window.KAIROS_VER = "a140b1492d61";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11660,9 +11660,9 @@ const invito = (tipo, nuovo, frase) => { const [, , cosa, ico] = QDIAL.find(x =>
 const qIco = k => `<span class="qbic">${{obiettivo: I.target, azione: I.list}[k] || QDIAL.find(x => x[0] === k)[3]}</span>`;   // Obiettivo e Azione con l'icona che hanno nel menu del telefono e nella barra del Mac
 /* in ordine per il pollice (1 gennaio 2027): in basso quelli che crei di più. Progetto e Rotta Maggiore insieme, tra due divisori (Francesco: «metti insieme progetti e rotte
    maggiori e separale dal resto con un divisore»), come nel menu del "+" del Mac */
-const QPOLL = ["cliente", "-", "progetto", "journey", "-", "obiettivo", "promemoria", "azione"];
+const QPOLL = ["cliente", "-", "progetto", "journey", "-", "obiettivo", "azione", "-", "promemoria"];   // Obiettivo e Azione sulla stessa riga, Promemoria da solo (Francesco, 1 gennaio 2027): i gruppi del + del Mac
 const qBarra = (q, pronti) => `<div class="qbvelo ${q.tipi ? "su" : ""}" data-qbvia></div><div class="qbsu">${pronti}
-  <div class="qbpan ${q.tipi ? "su" : ""}" id="qbpan" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}">${QPOLL.map(k => k === "-" ? k : QTYPES.find(x => x[0] === k)).map(x => x === "-" ? `<hr>` : `<button role="menuitemradio" aria-checked="${q.type === x[0]}" data-qtype="${x[0]}" class="qbcas ${["obiettivo", "cliente"].includes(x[0]) ? "lar" : ""} ${q.type === x[0] ? "on" : ""}">${qIco(x[0])}${x[1]}</button>`).join("")}</div>
+  <div class="qbpan ${q.tipi ? "su" : ""}" id="qbpan" role="menu" aria-label="${T("Cosa vuoi creare?", "What do you want to create?")}">${QPOLL.map(k => k === "-" ? k : QTYPES.find(x => x[0] === k)).map(x => x === "-" ? `<hr>` : `<button role="menuitemradio" aria-checked="${q.type === x[0]}" data-qtype="${x[0]}" class="qbcas ${["promemoria", "cliente"].includes(x[0]) ? "lar" : ""} ${q.type === x[0] ? "on" : ""}">${qIco(x[0])}${x[1]}</button>`).join("")}</div>
   <div class="qbbar"><button class="qbtip" data-qbtip aria-haspopup="menu" aria-expanded="${!!q.tipi}" aria-controls="qbpan" aria-label="${T("Tipo", "Type")}: ${QTYPES.find(x => x[0] === q.type)[1]}">${qIco(q.type)}${QTYPES.find(x => x[0] === q.type)[1]}</button><button class="btn main" data-qsave>${T("Aggiungi", "Add")}</button></div></div>`;
 const JICONS = ["ziggurat","germoglio","route","heart","plane","book","coin","bolt"];   // le icone tra cui scegliere per una Rotta Maggiore; finché non scegli (jico vuota) è quella dell'area
 const qDefaults = type => ({type, t:"", due:"", time:null, rep:"", rem:"", link: type === "azione" ? (state.filter === "L" ? "off:L" : "off:P") : "",
