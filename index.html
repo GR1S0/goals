@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.png?v=13" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=13">
 <script>window.KAIROS_APP = "kai"; window.KAIROS_OTHER = "https://calendar.francescogrisoni.com/";</script>
-<script>window.KAIROS_VER = "a140b1492d61";</script>
+<script>window.KAIROS_VER = "988c5ad0d022";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -899,6 +899,9 @@ body.light .azm > *{box-shadow:0 0 0 1px rgba(20,20,30,.08),0 14px 34px rgba(20,
 /* la barra delle sezioni a scomparsa sta sopra la pagina anche durante il passaggio (29 dicembre 2026) */
 html.kvt .kapp.nb > .rail{view-transition-name:kbarra}   /* dal 1 gennaio 2027 anche bloccata (il Piano le passa sotto), ma solo mentre si cambia pagina: con un nome il vetro non sfoca più quello che ha dietro */
 html.kvt .kapp.nb:not(.ko) > .rail{--vetro:var(--float)}   /* e in quel momento, sopra la pagina, è pieno: se no si leggevano le scritte sotto */
+/* e la sfocatura si spegne finché dura il passaggio: nell'app del Mac (WebKit), se restava accesa col nome, alla fine non tornava più e sotto i pulsanti
+   si leggeva la pagina (1 gennaio 2027, segnalato da Francesco) */
+html.kvt .kapp.nb > .rail{--sfoca:none} html.kvt .kapp.nb > .rail::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 ::view-transition-group(kbarra),::view-transition-new(kbarra){animation:none} ::view-transition-old(kbarra){display:none}
 /* la giornata accanto al Piano entra ed esce in dissolvenza, invece di sparire di colpo */
 .kapp.withday #day{view-transition-name:kday}
